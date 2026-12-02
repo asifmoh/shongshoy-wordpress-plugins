@@ -1,0 +1,142 @@
+.ss-pll-translator {
+	--ss-pll-border: #c3c4c7;
+	--ss-pll-surface: #f6f7f7;
+	--ss-pll-text: #1d2327;
+	--ss-pll-muted: #50575e;
+	color: var(--ss-pll-text);
+	overflow-wrap: anywhere;
+}
+
+.ss-pll-translator [hidden] {
+	display: none !important;
+}
+
+.ss-pll-translator__existing {
+	margin: 0 0 14px;
+	padding: 10px 12px;
+	border-left: 3px solid #2271b1;
+	background: var(--ss-pll-surface);
+}
+
+.ss-pll-translator__controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.ss-pll-translator__controls select {
+	min-width: 0;
+	max-width: 100%;
+}
+
+.ss-pll-translator__controls .button {
+	white-space: normal;
+	height: auto;
+}
+
+.ss-pll-translator__scope {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 18px;
+	margin: 12px 0 0;
+	padding: 10px 12px;
+	border: 1px solid var(--ss-pll-border);
+	background: var(--ss-pll-surface);
+}
+
+.ss-pll-translator__scope legend {
+	padding: 0 5px;
+}
+
+.ss-pll-translator__scope a {
+	margin-left: auto;
+}
+
+.ss-pll-translator__status {
+	min-height: 20px;
+	margin-top: 12px;
+	font-weight: 600;
+}
+
+.ss-pll-translator__status.is-success {
+	color: #087f23;
+}
+
+.ss-pll-translator__status.is-error {
+	color: #b32d2e;
+}
+
+.ss-pll-translator__status.is-notice,
+.ss-pll-translator__status.is-working {
+	color: #50575e;
+}
+
+.ss-pll-translator__progress {
+	display: block;
+	width: min(100%, 680px);
+	height: 12px;
+	margin-top: 8px;
+}
+
+.ss-pll-translator__preview {
+	margin-top: 16px;
+	padding-top: 14px;
+	border-top: 1px solid var(--ss-pll-border);
+}
+
+.ss-pll-translator__preview p {
+	margin: 12px 0 5px;
+}
+
+.ss-pll-translator__preview textarea.code {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 13px;
+	line-height: 1.55;
+	resize: vertical;
+}
+
+.ss-pll-translator__quality {
+	margin-top: 12px;
+	padding: 10px 12px;
+	border-left: 4px solid var(--ss-pll-border);
+	background: var(--ss-pll-surface);
+	white-space: pre-line;
+}
+
+.ss-pll-translator__quality.is-clean {
+	border-left-color: #00a32a;
+	color: #087f23;
+}
+
+.ss-pll-translator__quality.has-warnings {
+	border-left-color: #dba617;
+	color: #6e4f00;
+}
+
+.ss-pll-translator__quality.has-errors {
+	border-left-color: #d63638;
+	color: #8a2424;
+}
+
+@media (max-width: 782px) {
+	.ss-pll-translator__controls {
+		align-items: stretch;
+		flex-direction: column;
+	}
+
+	.ss-pll-translator__controls select,
+	.ss-pll-translator__controls .button {
+		width: 100%;
+	}
+
+	.ss-pll-translator__scope {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	.ss-pll-translator__scope a {
+		margin-left: 0;
+	}
+}

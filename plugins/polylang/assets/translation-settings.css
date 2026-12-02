@@ -1,0 +1,19 @@
+.ss-pll-translation-settings {
+	max-width: 1100px;
+	overflow-wrap: anywhere;
+}
+.ss-pll-translation-settings input:not([type="checkbox"]):not([type="hidden"]),
+.ss-pll-translation-settings select,
+.ss-pll-translation-settings textarea {
+	box-sizing: border-box;
+	max-width: 100%;
+	min-width: 0;
+}
+.ss-pll-translation-settings .widefat {
+	table-layout: fixed;
+}
+.ss-pll-translation-settings .button {
+	white-space: normal;
+	height: auto;
+	margin-bottom: 4px;
+}

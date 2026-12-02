@@ -1,0 +1,51 @@
+.shongshoy-core-ext-fi-wrap{display:block;width:100%}
+.shongshoy-core-ext-fi{display:block;width:100%;height:auto}
+#toc_container.shongshoy-core-toc{box-sizing:border-box;width:100%;margin:24px 0;padding:0;color:#1f2937;background:#f8fafc;border:1px solid #dbeafe;border-radius:12px;box-shadow:0 10px 24px rgba(15,23,42,.08);overflow:hidden}
+#toc_container.shongshoy-core-toc .ss-toc-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px 10px;border-bottom:1px solid #dbeafe}
+#toc_container.shongshoy-core-toc .toc_title{margin:0;padding:0;color:#0f172a;font-size:2.2rem;font-weight:700;line-height:1.25}
+#toc_container.shongshoy-core-toc .ss-toc-toggle{flex:0 0 auto;padding:5px 10px;color:#1d6fa5;background:rgba(14,165,233,.08);border:1px solid rgba(14,165,233,.24);border-radius:999px;font-size:13px;font-weight:700;line-height:1.2;cursor:pointer}
+#toc_container.shongshoy-core-toc .ss-toc-list{display:block;margin:0;padding:12px 18px 16px;list-style:none}
+#toc_container.shongshoy-core-toc.is-collapsed .ss-toc-list{display:none}
+#toc_container.shongshoy-core-toc li{margin:0;padding:0;line-height:1.32;list-style:none}
+#toc_container.shongshoy-core-toc li[style]{margin-left:calc(var(--ss-toc-depth,0) * 16px)}
+#toc_container.shongshoy-core-toc a{display:flex;align-items:flex-start;gap:4px;padding:3px 0;color:#1d6fa5;text-decoration:none;border-radius:6px}
+#toc_container.shongshoy-core-toc a:hover{color:#0ea5e9}
+.shongshoy-core-toc .toc_number{flex:0 0 auto;min-width:1.45em;color:#0ea5e9;font-weight:700}
+.ss-fn-footnote-list{padding:0 0 0 20px;margin:0 0 0 20px}
+.ss-fn-footnote-item{margin:0 0 .6em}
+.ss-fn-footnote-backref{margin-left:.35em;text-decoration:none}
+.shongshoy-opinion-disclaimer{margin:32px 0 0;padding:20px 24px;border:1px solid #dbeafe;border-left:4px solid #247fb8;border-radius:8px;background:#f7fbff;color:#334155}
+.shongshoy-opinion-disclaimer h2{margin:0 0 10px;color:#0f172a;font-size:1.25rem}
+.shongshoy-opinion-disclaimer p{margin:0;line-height:1.75}
+.shongshoy-preferred-sources{margin:32px 0 0;padding:20px 24px;border:1px solid #dbeafe;border-left:4px solid #0f766e;border-radius:8px;background:#f8fffd;color:#334155}
+.shongshoy-preferred-sources h2{margin:0 0 12px;color:#0f172a;font-size:1.25rem}
+.shongshoy-preferred-sources ul{margin:0;padding-left:20px}
+.shongshoy-preferred-sources li{margin:0 0 7px}
+.shongshoy-preferred-sources a{color:#0f766e;font-weight:600}
+.shongshoy-preferred-sources li span{color:#64748b}
+html.ss-dark-mode #toc_container.shongshoy-core-toc{background:var(--ss-surface,#182230);border-color:var(--ss-border,#334155);color:var(--ss-text,#e5edf6)}
+html.ss-dark-mode #toc_container.shongshoy-core-toc .toc_title{color:var(--ss-text,#e5edf6)}
+html.ss-dark-mode #toc_container.shongshoy-core-toc a{color:var(--ss-accent-dark,#7dd3fc)}
+html.ss-dark-mode .shongshoy-opinion-disclaimer{background:#172635;border-color:#38536b;color:#e5edf6}
+html.ss-dark-mode .shongshoy-opinion-disclaimer h2{color:#f5f7fa}
+html.ss-dark-mode .shongshoy-preferred-sources{background:#172c2b;border-color:#385b59;color:#e5edf6}
+html.ss-dark-mode .shongshoy-preferred-sources h2{color:#f5f7fa}
+html.ss-dark-mode .shongshoy-preferred-sources a{color:#7dd3c7}
+html.ss-dark-mode .shongshoy-preferred-sources li span{color:#b4c5cf}
+/* MathJax output is LTR even inside Bengali articles. Long formulae scroll
+   horizontally instead of widening or clipping the article column. */
+.shongshoy-math{color:inherit;direction:ltr;unicode-bidi:isolate}
+.shongshoy-math--inline{display:inline;white-space:normal}
+.shongshoy-math--block{display:block;margin:1.5rem 0;padding:.75rem 1rem;overflow-x:auto;overflow-y:hidden;text-align:center;background:#f8fafc;border:1px solid #dbeafe;border-radius:8px;scrollbar-width:thin}
+.shongshoy-math--block mjx-container[display="true"]{margin:0!important}
+.entry-content mjx-container[display="true"],.wp-block-post-content mjx-container[display="true"]{display:block;max-width:100%;margin:1.25rem 0!important;padding:.35rem 0;overflow-x:auto;overflow-y:hidden;direction:ltr;text-align:center;scrollbar-width:thin}
+html.ss-dark-mode .shongshoy-math--block{background:#172635;border-color:#38536b}
+@media(max-width:768px){
+ #toc_container.shongshoy-core-toc{margin:18px 0;border-radius:10px}
+ #toc_container.shongshoy-core-toc .ss-toc-header{padding:12px 14px 9px}
+ #toc_container.shongshoy-core-toc .ss-toc-list{padding:10px 14px 14px}
+ #toc_container.shongshoy-core-toc .toc_title{font-size:1.9rem}
+ #toc_container.shongshoy-core-toc li[style]{margin-left:calc(var(--ss-toc-depth,0) * 10px)}
+ .shongshoy-math--block{margin:1.15rem 0;padding:.65rem .75rem;border-radius:6px}
+ .entry-content mjx-container[display="true"],.wp-block-post-content mjx-container[display="true"]{margin:1rem 0!important}
+}

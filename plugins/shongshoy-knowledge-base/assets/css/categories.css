@@ -1,0 +1,4 @@
+.ss-kb-select-image { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; height: 36px; padding: 4px; }
+.ss-kb-category-field input[type="number"] { width: 120px; }
+.ss-kb-category-field input, .ss-kb-category-field textarea { max-width: 100%; }
+.column-ss_kb_position { width: 65px; }

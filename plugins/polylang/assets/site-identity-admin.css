@@ -1,0 +1,121 @@
+.ss-pll-identity-grid {
+	display: grid;
+	gap: 18px;
+	max-width: 1180px;
+	margin-top: 20px;
+}
+
+.ss-pll-identity-card {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 6px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.ss-pll-identity-card__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 14px 18px;
+	border-bottom: 1px solid #dcdcde;
+}
+
+.ss-pll-identity-card__head h2 { margin: 0; }
+
+.ss-pll-identity-card__body {
+	display: grid;
+	grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+	gap: 24px;
+	padding: 18px;
+}
+
+.ss-pll-identity-copy {
+	display: grid;
+	gap: 15px;
+}
+
+.ss-pll-identity-copy label > span,
+.ss-pll-media-field > strong {
+	display: block;
+	margin-bottom: 6px;
+	font-weight: 600;
+}
+
+.ss-pll-identity-media {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 16px;
+}
+
+.ss-pll-media-field {
+	min-width: 0;
+	padding: 12px;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+}
+
+.ss-pll-media-field__preview {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 116px;
+	overflow: hidden;
+	background: #fff;
+	border: 1px dashed #a7aaad;
+	color: #646970;
+}
+
+.ss-pll-media-field__preview img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.ss-pll-logo-size {
+	min-width: 0;
+	margin: 0;
+	padding: 12px;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+}
+
+.ss-pll-logo-size legend {
+	padding: 0 4px;
+	font-weight: 600;
+}
+
+.ss-pll-logo-size__fields {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 10px;
+}
+
+.ss-pll-logo-size__fields label > span:first-child {
+	display: block;
+	margin-bottom: 5px;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.ss-pll-number {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+}
+
+.ss-pll-number input {
+	width: 88px;
+}
+
+@media (max-width: 1000px) {
+	.ss-pll-identity-card__body { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+	.ss-pll-identity-media { grid-template-columns: 1fr; }
+	.ss-pll-logo-size__fields { grid-template-columns: 1fr; }
+}
