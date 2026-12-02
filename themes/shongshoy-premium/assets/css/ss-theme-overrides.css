@@ -1,0 +1,36 @@
+/* Shongshoy-only presentation fixes kept outside the legacy compatibility sheet. */
+.cm-header .cm-menu-toggle{width:60px;height:60px}
+
+/* Keep article reading rhythm consistent on small screens. */
+body.single-post .entry-content p,body.single-post .entry-content li,body.single-post .entry-content blockquote,
+body.single-page .entry-content p,body.single-page .entry-content li,body.single-page .entry-content blockquote{font-size:20px;line-height:1.85}
+body.single-post .entry-content p,body.single-page .entry-content p{text-align:justify}
+.entry-content blockquote{font-size:1em;line-height:1.85}
+
+/* Keep references readable and aligned with the article text. */
+.ss-fn-footnote-list{padding:0 0 0 20px!important;margin-left:0!important}
+
+/* Dark mode: authored tables and custom HTML should retain readable contrast. */
+html.ss-dark-mode .entry-content table,html[data-wp-dark-mode-active] .entry-content table{color:#e5edf6;background:#172534;border-color:#475569}
+html.ss-dark-mode .entry-content th,html.ss-dark-mode .entry-content td,html[data-wp-dark-mode-active] .entry-content th,html[data-wp-dark-mode-active] .entry-content td{color:inherit;background-color:inherit;border-color:#475569}
+html.ss-dark-mode .entry-content tr:nth-child(even)>*,html[data-wp-dark-mode-active] .entry-content tr:nth-child(even)>*{background:#223447;color:#f1f5f9}
+html.ss-dark-mode .entry-content [style*="background"],html[data-wp-dark-mode-active] .entry-content [style*="background"]{color:#e5edf6}
+html.ss-dark-mode .entry-content [style*="color: #000"],html.ss-dark-mode .entry-content [style*="color:#000"],html[data-wp-dark-mode-active] .entry-content [style*="color: #000"],html[data-wp-dark-mode-active] .entry-content [style*="color:#000"]{color:#e5edf6!important}
+
+/* Dark mode readability for authored blockquotes and highlighted text. */
+html.ss-dark-mode blockquote.wp-block-quote,html.ss-dark-mode .entry-content blockquote,body.wp-dark-mode-active blockquote.wp-block-quote,body.wp-dark-mode-active .entry-content blockquote{background-color:#1b2a35!important;color:#f5f7fa!important;border-left-color:#66c7ee!important}
+html.ss-dark-mode blockquote.wp-block-quote p,html.ss-dark-mode .entry-content blockquote p,body.wp-dark-mode-active blockquote.wp-block-quote p,body.wp-dark-mode-active .entry-content blockquote p{color:#f5f7fa!important}
+html.ss-dark-mode blockquote mark.has-vivid-red-color,body.wp-dark-mode-active blockquote mark.has-vivid-red-color{color:#ff9b9b!important;background-color:transparent!important}
+html.ss-dark-mode blockquote mark[style*="#a8fc00"],body.wp-dark-mode-active blockquote mark[style*="#a8fc00"]{background-color:#a8fc00!important;color:#152000!important}
+html.ss-dark-mode blockquote a,html.ss-dark-mode blockquote em,html.ss-dark-mode blockquote i,body.wp-dark-mode-active blockquote a,body.wp-dark-mode-active blockquote em,body.wp-dark-mode-active blockquote i{color:inherit!important}
+
+/* Books table of contents remains readable in both dark-mode implementations. */
+html.ss-dark-mode .ss-books-toc,body.wp-dark-mode-active .ss-books-toc{background:#172635!important;border-color:rgba(155,200,218,.22)!important;color:#edf7fb!important}
+html.ss-dark-mode .ss-books-toc h2,body.wp-dark-mode-active .ss-books-toc h2{color:#edf7fb!important}
+html.ss-dark-mode .ss-books-toc a,body.wp-dark-mode-active .ss-books-toc a{color:#7bd8ff!important}
+html.ss-dark-mode .ss-books-toc li,body.wp-dark-mode-active .ss-books-toc li{color:#edf7fb!important}
+html.ss-dark-mode .ss-books-toc button,body.wp-dark-mode-active .ss-books-toc button{background:#20394d!important;border-color:#4d7a98!important;color:#edf7fb!important}
+
+/* Article title and headings must not inherit dark text on a dark surface. */
+html.ss-dark-mode .cm-entry-header .cm-entry-title,html.ss-dark-mode .cm-entry-header .cm-entry-title a,body.wp-dark-mode-active .cm-entry-header .cm-entry-title,body.wp-dark-mode-active .cm-entry-header .cm-entry-title a{color:#f5f7fa!important;text-shadow:none!important}
+html.ss-dark-mode .entry-content h2,html.ss-dark-mode .entry-content h3,html.ss-dark-mode .entry-content h4,html.ss-dark-mode .entry-content h5,html.ss-dark-mode .entry-content h6,body.wp-dark-mode-active .entry-content h2,body.wp-dark-mode-active .entry-content h3,body.wp-dark-mode-active .entry-content h4,body.wp-dark-mode-active .entry-content h5,body.wp-dark-mode-active .entry-content h6{color:#f5f7fa!important}

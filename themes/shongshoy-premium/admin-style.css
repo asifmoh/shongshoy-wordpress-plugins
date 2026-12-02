@@ -1,0 +1,105 @@
+/* ১. গ্লোবাল ফন্ট এবং ব্যাকগ্রাউন্ড */
+body.wp-admin {
+    background-color: #f3f4f6;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+/* ২. টপ অ্যাডমিন বার কাস্টমাইজেশন (সাদা মডার্ন লুক) */
+#wpadminbar {
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    color: #333;
+}
+#wpadminbar .ab-item, #wpadminbar a.ab-item, #wpadminbar > #wp-toolbar span.ab-label, #wpadminbar > #wp-toolbar span.noticon {
+    color: #4b5563;
+}
+#wpadminbar .ab-top-menu > li.hover > .ab-item, #wpadminbar:not(.mobile) .ab-top-menu > li:hover > .ab-item, #wpadminbar:not(.mobile) .ab-top-menu > li > .ab-item:focus {
+    background-color: #f3f4f6;
+    color: #2563eb;
+}
+
+/* ৩. সাইডবার মেনু এনিমেশন */
+#adminmenu a {
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+#adminmenu a:hover, #adminmenu li.menu-top:hover, #adminmenu li.opensub > a.menu-top {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+    border-radius: 8px;
+    transform: translateX(4px);
+}
+/* হোভারের সময় আইকনের রঙ সাদা করা */
+#adminmenu a:hover div.wp-menu-image:before, #adminmenu li.menu-top:hover div.wp-menu-image:before {
+    color: #ffffff !important;
+}
+
+/* ৪. ড্যাশবোর্ড কার্ড/উইজেটের মডার্ন লুক (Light Border + Hover Lift) */
+.postbox {
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    border: 1px solid #e5e7eb;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.postbox:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+}
+
+/* ৫. প্রাইমারি বাটন (TranslateY এনিমেশন) */
+.button-primary {
+    border-radius: 8px !important;
+    background: #2563eb !important;
+    border: none !important;
+    box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2) !important;
+    transition: all 0.3s ease !important;
+    padding: 4px 16px !important; 
+}
+.button-primary:hover {
+    transform: translateY(-2px); 
+    background: #1d4ed8 !important;
+    box-shadow: 0 6px 12px rgba(37, 99, 235, 0.3) !important;
+}
+
+/* ৬. ইনপুট ফিল্ড ও ফর্মের মডার্ন ফোকাস ইফেক্ট */
+input[type="text"], input[type="email"], input[type="password"], select, textarea {
+    border-radius: 6px !important;
+    border: 1px solid #d1d5db !important;
+    padding: 6px 12px !important;
+    transition: all 0.2s ease !important;
+}
+input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus, select:focus, textarea:focus {
+    border-color: #2563eb !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2) !important;
+    outline: none !important;
+}
+
+/* ৭. লিস্ট টেবিল (পোস্ট/পেজ দেখার তালিকা) */
+.wp-list-table {
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border-collapse: separate;
+    border-spacing: 0;
+}
+.wp-list-table tr {
+    transition: background-color 0.2s ease;
+}
+.wp-list-table tr:hover {
+    background-color: #f8fafc;
+}
+
+/* ৮. কাস্টম মডার্ন স্ক্রলবার */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f1f1; 
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1; 
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8; 
+}
