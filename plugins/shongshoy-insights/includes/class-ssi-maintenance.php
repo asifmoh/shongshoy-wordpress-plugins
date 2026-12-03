@@ -5,6 +5,8 @@ defined( 'ABSPATH' ) || exit;
 final class SSI_Maintenance {
 	private const HOOK = 'ssi_retired_storage_cleanup';
 	private const JOB = 'ssi_retired_storage_job';
+	private const CACHE_HOOK = 'ssi_cleanup_owned_cache';
+	private const CACHE_JOB = 'ssi_owned_cache_job';
 	private const MAX_APPROVAL = 5000;
 
 	private const RETIRED_OPTIONS = array( 'ssi_daily_queue_v1', 'ssi_connector_retries_v1' );
@@ -31,10 +33,14 @@ final class SSI_Maintenance {
 		add_action( 'admin_post_ssi_storage_preview', array( __CLASS__, 'preview' ) );
 		add_action( 'admin_post_ssi_storage_backup', array( __CLASS__, 'backup' ) );
 		add_action( 'admin_post_ssi_storage_cleanup', array( __CLASS__, 'approve' ) );
+		add_action( 'admin_post_ssi_cleanup_owned_cache', array( __CLASS__, 'clear_cache' ) );
+		add_action( self::CACHE_HOOK, array( __CLASS__, 'cache_batch' ), 10, 2 );
+		add_action( 'admin_init', array( __CLASS__, 'schedule_cache' ) );
 	}
 
 	public static function stop() {
 		wp_clear_scheduled_hook( self::HOOK );
+		wp_unschedule_hook( self::CACHE_HOOK );
 	}
 
 	private static function predicate( $name ) {
@@ -206,7 +212,83 @@ final class SSI_Maintenance {
 		self::schedule();
 	}
 
+	public static function clear_cache() {
+		self::guard( 'ssi_cleanup_owned_cache' );
+		$result = SSI_Scheduler::locked( static function () {
+			$job = self::cache_job();
+			if ( 'queued' === ( $job['status'] ?? '' ) ) {
+				return self::schedule_cache();
+			}
+			$job = array( 'id' => wp_generate_uuid4(), 'index' => 0, 'status' => 'queued',
+				'deleted' => 0, 'transients' => 0 );
+			if ( ! update_option( self::CACHE_JOB, $job, false ) ) {
+				return new WP_Error( 'ssi_cache_cleanup_save', 'The cleanup job could not be saved.' );
+			}
+			return self::schedule_cache();
+		} );
+		if ( is_wp_error( $result ) ) {
+			wp_die( esc_html( $result->get_error_message() ) );
+		}
+		self::finish();
+	}
+
+	private static function cache_job() {
+		$job = get_option( self::CACHE_JOB, array() );
+		return is_array( $job ) ? $job : array();
+	}
+
+	public static function schedule_cache( $delay = 20 ) {
+		$job = self::cache_job();
+		if ( 'queued' !== ( $job['status'] ?? '' ) ) {
+			return true;
+		}
+		$args = array( $job['id'], $job['index'] );
+		if ( wp_next_scheduled( self::CACHE_HOOK, $args ) ) {
+			return true;
+		}
+		return wp_schedule_single_event( time() + $delay, self::CACHE_HOOK, $args, true );
+	}
+
+	public static function cache_batch( $id, $index ) {
+		$result = SSI_Scheduler::locked( static function () use ( $id, $index ) {
+			$job = self::cache_job();
+			if ( 'queued' !== ( $job['status'] ?? '' ) || $id !== $job['id'] || (int) $index !== $job['index'] ) {
+				return;
+			}
+			$args = array( $id, (int) $index );
+			wp_clear_scheduled_hook( self::CACHE_HOOK, $args );
+			self::schedule_cache( 12 * MINUTE_IN_SECONDS );
+			if ( 0 === $job['index'] ) {
+				delete_transient( 'ssi_sitemap_diagnostic' );
+				// Clear a stale copy left by a previous non-persistent cache configuration as well.
+				if ( wp_using_ext_object_cache() ) {
+					delete_option( '_transient_ssi_sitemap_diagnostic' );
+					delete_option( '_transient_timeout_ssi_sitemap_diagnostic' );
+				}
+			}
+			$pass = SSI_DB::cleanup( microtime( true ) + 3 );
+			$job['deleted'] += $pass['deleted'] ?? 0;
+			$job['transients'] += $pass['transients'] ?? 0;
+			$job['index']++;
+			$job['status'] = 'partial' === $pass['state'] ? ( $job['index'] < 100 ? 'queued' : 'paused' ) : $pass['state'];
+			if ( ! update_option( self::CACHE_JOB, $job, false ) ) {
+				return new WP_Error( 'ssi_cache_cleanup_save', 'The cleanup checkpoint could not be saved.' );
+			}
+			wp_clear_scheduled_hook( self::CACHE_HOOK, $args );
+		} );
+		self::schedule_cache( is_wp_error( $result ) ? 12 * MINUTE_IN_SECONDS : 20 );
+	}
+
 	public static function render() {
+		echo '<h2>Clear Insights caches and expired data</h2><p>Remove the cached sitemap diagnostics, expired temporary entries, and records past their retention period. WordPress files, redirect rules, rollback backups, active data and other plugins are protected.</p>';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="ssi_cleanup_owned_cache">';
+		wp_nonce_field( 'ssi_cleanup_owned_cache' );
+		submit_button( 'Clear Insights caches and expired data', 'secondary', 'submit', false );
+		echo '</form>';
+		$cache = self::cache_job();
+		if ( $cache ) {
+			echo '<p>' . esc_html( sprintf( 'Last cache cleanup: %s. %d expired temporary entries and %d database records removed.', $cache['status'], $cache['transients'], $cache['deleted'] ) ) . '</p>';
+		}
 		$rows = SSI_DB::table_sizes();
 		$purposes = array(
 			'daily' => 'Legacy traffic metrics and diagnostic snapshots',

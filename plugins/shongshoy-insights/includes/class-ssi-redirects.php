@@ -441,12 +441,12 @@ final class SSI_Redirects {
 		) );
 	}
 
-	public static function verify_target( $target ) {
+	public static function verify_target( $target, $deadline = 0 ) {
 		$target = self::validate_target( $target );
 		if ( is_wp_error( $target ) ) {
 			return $target;
 		}
-		$result = SSI_Link_Checker::inspect_url( $target, microtime( true ) + 10 );
+		$result = SSI_Link_Checker::inspect_url( $target, min( $deadline ?: INF, microtime( true ) + 10 ) );
 		$code = (int) ( $result['code'] ?? 0 );
 		return 200 === $code && ! empty( $result['final_url'] )
 			? self::validate_target( $result['final_url'] )

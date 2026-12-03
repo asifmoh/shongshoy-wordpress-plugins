@@ -539,22 +539,24 @@ final class SSI_DB {
 			'insights' => array( 'last_seen', SSI_Utils::days_ago( SSI_Settings::get( 'resolved_retention_days', 30 ) ), " AND status='resolved'" ),
 			'not_found' => array( 'event_date', $cutoff, " AND request_kind<>'probe'" ),
 			'http_errors' => array( 'event_date', $cutoff ),
-			'jobs' => array( 'started_at', SSI_Utils::days_ago( SSI_Settings::get( 'job_retention_days', 14 ) ), " AND status<>'running' AND job_key<>'redirect_backup'" ),
+			'jobs' => array( 'started_at', SSI_Utils::days_ago( SSI_Settings::get( 'job_retention_days', 14 ) ), " AND status<>'running' AND job_key NOT IN ('redirect_backup','link_repair_backup')" ),
 		);
 		$probe_table = self::table( 'not_found' );
-		$wpdb->query( $wpdb->prepare( "DELETE FROM {$probe_table} WHERE event_date<%s AND request_kind='probe' LIMIT 100", SSI_Utils::days_ago( 7 ) ) );
+		$deleted = $wpdb->query( $wpdb->prepare( "DELETE FROM {$probe_table} WHERE event_date<%s AND request_kind='probe' LIMIT 100", SSI_Utils::days_ago( 7 ) ) );
+		if ( false === $deleted ) {
+			return array( 'state' => 'error', 'message' => 'Sampled probe cleanup could not complete.' );
+		}
 		$rotation = absint( get_option( 'ssi_cleanup_rotation', 0 ) ) % count( $tasks );
 		$tasks = array_slice( $tasks, $rotation, null, true ) + array_slice( $tasks, 0, $rotation, true );
 		update_option( 'ssi_cleanup_rotation', ( $rotation + 1 ) % count( $tasks ), false );
-		$state = 'complete';
-		$deleted = 0;
+		$state = 100 === $deleted ? 'partial' : 'complete';
 		foreach ( $tasks as $name => $task ) {
 			if ( microtime( true ) >= $deadline ) {
 				return array( 'state' => 'partial', 'deleted' => $deleted );
 			}
 			$result = $wpdb->query( $wpdb->prepare( 'DELETE FROM ' . self::table( $name ) . " WHERE {$task[0]} < %s" . ( $task[2] ?? '' ) . ' LIMIT 500', $task[1] ) );
 			if ( false === $result ) {
-				return array( 'state' => 'error', 'message' => 'Retention cleanup could not complete.' );
+				return array( 'state' => 'error', 'deleted' => $deleted, 'message' => 'Retention cleanup could not complete.' );
 			}
 			$deleted += $result;
 			if ( 500 === $result ) {
@@ -565,7 +567,7 @@ final class SSI_DB {
 			return array( 'state' => 'partial', 'deleted' => $deleted );
 		}
 		$links = self::table( 'links' );
-		$ids = $wpdb->get_col( "SELECT l.id FROM {$links} l LEFT JOIN {$wpdb->posts} p ON p.ID=l.source_post_id WHERE p.ID IS NULL OR p.post_status<>'publish' LIMIT 100" );
+		$ids = $wpdb->get_col( "SELECT l.id FROM {$links} l LEFT JOIN {$wpdb->posts} p ON p.ID=l.source_post_id WHERE p.ID IS NULL OR p.post_status<>'publish' OR p.post_password<>'' LIMIT 100" );
 		if ( $wpdb->last_error || ! is_array( $ids ) ) { return array( 'state' => 'error', 'deleted' => $deleted ); }
 		if ( $ids ) {
 			$resolved_ids = array();
@@ -576,7 +578,9 @@ final class SSI_DB {
 			}
 			if ( $resolved_ids ) {
 				$marks = implode( ',', array_fill( 0, count( $resolved_ids ), '%d' ) );
-				if ( false === $wpdb->query( $wpdb->prepare( "DELETE FROM {$links} WHERE id IN ({$marks})", $resolved_ids ) ) ) { return array( 'state' => 'error', 'deleted' => $deleted ); }
+				$removed = $wpdb->query( $wpdb->prepare( "DELETE FROM {$links} WHERE id IN ({$marks})", $resolved_ids ) );
+				if ( false === $removed ) { return array( 'state' => 'error', 'deleted' => $deleted ); }
+				$deleted += $removed;
 			}
 			if ( count( $ids ) === 100 ) { $state = 'partial'; }
 		}
@@ -586,7 +590,9 @@ final class SSI_DB {
 		if ( $wpdb->last_error || ! is_array( $ids ) ) { return array( 'state' => 'error', 'deleted' => $deleted ); }
 		if ( $ids ) {
 			$marks = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
-			if ( false === $wpdb->query( $wpdb->prepare( "DELETE FROM {$targets} WHERE id IN ({$marks})", $ids ) ) ) { return array( 'state' => 'error', 'deleted' => $deleted ); }
+			$removed = $wpdb->query( $wpdb->prepare( "DELETE FROM {$targets} WHERE id IN ({$marks})", $ids ) );
+			if ( false === $removed ) { return array( 'state' => 'error', 'deleted' => $deleted ); }
+			$deleted += $removed;
 			if ( count( $ids ) === 100 ) { $state = 'partial'; }
 		}
 		if ( microtime( true ) >= $deadline ) { return array( 'state' => 'partial', 'deleted' => $deleted ); }
@@ -598,8 +604,10 @@ final class SSI_DB {
 			if ( false === $wpdb->query( $wpdb->prepare( "UPDATE {$insights} SET status='resolved' WHERE id IN ({$marks})", $ids ) ) ) { return array( 'state' => 'error', 'deleted' => $deleted ); }
 			if ( count( $ids ) === 100 ) { $state = 'partial'; }
 		}
-		if ( ! self::delete_owned_transients( $deadline ) ) { $state = 'partial'; }
-		return array( 'state' => $state, 'deleted' => $deleted );
+		$transients = self::delete_owned_transients( $deadline );
+		if ( false === $transients ) { $state = 'error'; }
+		elseif ( ! $transients['complete'] ) { $state = 'partial'; }
+		return array( 'state' => $state, 'deleted' => $deleted, 'transients' => $transients['deleted'] ?? 0 );
 	}
 
 	private static function delete_owned_transients( $deadline ) {
@@ -612,13 +620,21 @@ final class SSI_DB {
 				$now
 			)
 		);
-		if ( ! is_array( $timeouts ) ) { return false; }
+		if ( $wpdb->last_error || ! is_array( $timeouts ) ) { return false; }
+		$deleted = 0;
 		foreach ( $timeouts as $timeout_name ) {
-			if ( microtime( true ) >= $deadline ) { return false; }
+			if ( microtime( true ) >= $deadline ) { return array( 'complete' => false, 'deleted' => $deleted ); }
+			$expires = (int) get_option( $timeout_name, 0 );
+			if ( $expires >= $now ) { continue; }
 			$key = substr( $timeout_name, strlen( '_transient_timeout_' ) );
-			delete_transient( $key );
+			// These are expired database copies. A live external cache entry may have a newer value.
+			delete_option( '_transient_' . $key );
+			if ( $wpdb->last_error ) { return false; }
+			$removed = delete_option( $timeout_name );
+			if ( $wpdb->last_error ) { return false; }
+			$deleted += (int) $removed;
 		}
-		return count( $timeouts ) < 100;
+		return array( 'complete' => count( $timeouts ) < 100, 'deleted' => $deleted );
 	}
 
 	public static function table_sizes() {

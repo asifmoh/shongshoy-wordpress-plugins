@@ -73,6 +73,7 @@ final class SSI_Admin {
 	public static function errors() {
 		self::guard( self::CAP_VIEW );
 		self::header( 'HTTP Error Monitor', 'WordPress-origin observations. Requests answered entirely by the edge or web server are outside this report.' );
+		SSI_Error_Transfer::render();
 		global $wpdb;
 		$from = SSI_Utils::days_ago( min( 30, max( 1, absint( $_GET['days'] ?? 14 ) ) ) );
 		$code = absint( $_GET['status'] ?? 404 );
@@ -143,7 +144,8 @@ final class SSI_Admin {
 		$where = $internal ? "l.is_internal=1 AND t.status IN ('broken','redirect')" : "t.status='broken'";
 		$rows = self::db_rows( $wpdb->prepare(
 			"SELECT l.id,l.source_post_id,l.target_url,t.final_url,t.status,t.http_code,t.redirect_hops FROM {$links} l
-			INNER JOIN {$targets} t ON t.target_hash=l.target_hash WHERE {$where} ORDER BY l.id DESC LIMIT 50 OFFSET %d",
+			INNER JOIN {$targets} t ON t.target_hash=l.target_hash INNER JOIN {$wpdb->posts} p ON p.ID=l.source_post_id
+			WHERE p.post_status='publish' AND p.post_password='' AND {$where} ORDER BY l.id DESC LIMIT 50 OFFSET %d",
 			( $paged - 1 ) * 50
 		) );
 		$can_edit = current_user_can( 'manage_options' ) || current_user_can( self::CAP_MANAGE );
@@ -154,6 +156,9 @@ final class SSI_Admin {
 				echo '<p class="notice notice-info">' . esc_html( $message ) . '</p>';
 				delete_transient( $key );
 			}
+		}
+		if ( ! $internal ) {
+			self::link_status( $targets, $can_edit );
 		}
 		if ( $can_edit && $internal ) {
 			echo '<form id="ssi-link-bulk" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="ssi_bulk_links">';
@@ -196,7 +201,7 @@ final class SSI_Admin {
 		echo '</tbody></table>';
 		self::next_page( $internal ? 'references' : 'links', $paged, count( $rows ) );
 		if ( $internal && get_option( 'ssi_link_inventory_complete_at' ) ) {
-			$candidates = self::db_rows( "SELECT p.ID,p.post_title FROM {$wpdb->posts} p WHERE p.post_status='publish'
+			$candidates = self::db_rows( "SELECT p.ID,p.post_title FROM {$wpdb->posts} p WHERE p.post_status='publish' AND p.post_password=''
 				AND p.post_type IN ('post','page','knowledgebase','opinion') AND NOT EXISTS
 				(SELECT t.id FROM {$targets} t JOIN {$links} l ON l.target_hash=t.target_hash
 				WHERE t.target_post_id=p.ID AND l.source_post_id<>p.ID) ORDER BY p.ID DESC LIMIT 30" );
@@ -204,6 +209,35 @@ final class SSI_Admin {
 			self::simple_table( array( 'Post ID', 'Title' ), array_map( 'array_values', $candidates ) );
 		}
 		echo '</div>';
+	}
+
+	private static function link_status( $targets, $can_edit ) {
+		global $wpdb;
+		$sql = "SELECT t.status,COUNT(*) AS total FROM {$targets} t WHERE " . SSI_Link_Checker::eligible_targets() . ' GROUP BY t.status';
+		$counts = array_column( self::db_rows( $sql ), 'total', 'status' );
+		if ( ! $wpdb->last_error ) {
+			echo '<p>' . esc_html( sprintf(
+				'%d targets indexed. %d waiting for a first check, %d temporary failures or rate limits, %d restricted, %d confirmed broken.',
+				array_sum( $counts ), $counts['pending'] ?? 0, ( $counts['temporary'] ?? 0 ) + ( $counts['rate_limited'] ?? 0 ),
+				$counts['restricted'] ?? 0, $counts['broken'] ?? 0
+			) ) . '</p>';
+		}
+		$inventory = get_option( 'ssi_link_inventory_complete_at' );
+		if ( $inventory ) {
+			echo '<p>' . esc_html( 'Last completed content inventory: ' . $inventory ) . '</p>';
+		}
+		$review = SSI_Link_Scan::review();
+		if ( $review ) {
+			echo '<p>' . esc_html( sprintf( 'Last requested scan: %s. %d posts scanned, %d checks run.', $review['status'], $review['posts'], $review['checked'] ) ) . '</p>';
+			if ( 'queued' === $review['status'] ) {
+				echo '<p>The next batch runs through WordPress cron. Reload this page to see the progress.</p>';
+			}
+		}
+		if ( $can_edit ) {
+			self::form_start( 'ssi_retry_link_scan' );
+			submit_button( ! empty( $review ) && 'paused' === $review['status'] ? 'Resume link scan' : 'Run link scan now', 'secondary', 'submit', false );
+			echo '</form>';
+		}
 	}
 
 	public static function audit() {
@@ -277,6 +311,11 @@ final class SSI_Admin {
 			echo '<p><label>' . esc_html( $label ) . ' <input type="number" name="' . esc_attr( $name ) . '" min="' . esc_attr( $min ) . '" max="' . esc_attr( $max ) . '" value="' . esc_attr( min( $max, max( $min, (int) $s[ $name ] ) ) ) . '"></label></p>';
 		}
 		echo '<p><label>Trusted media origin <input type="url" name="media_redirect_base_url" value="' . esc_attr( $s['media_redirect_base_url'] ) . '"></label></p>';
+		echo '<h2>Google Analytics 4</h2>';
+		echo '<p><label><input type="checkbox" name="ga4_collection_enabled" value="1"' . checked( ! empty( $s['ga4_collection_enabled'] ), true, false ) . '> Send GA4 page views after analytics cookie consent</label></p>';
+		echo '<p><label>Measurement ID <input name="ga4_measurement_id" maxlength="22" placeholder="G-XXXXXXXXXX" value="' . esc_attr( $s['ga4_measurement_id'] ) . '"></label></p>';
+		echo '<p class="description">Reuse the existing G- ID. The Google tag loads only after Pressidium analytics consent. Clear cached public pages after changing these settings.</p>';
+
 		submit_button();
 		echo '</form></div>';
 	}

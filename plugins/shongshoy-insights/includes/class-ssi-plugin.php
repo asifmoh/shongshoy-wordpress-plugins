@@ -47,6 +47,9 @@ final class SSI_Plugin {
 			SSI_Redirects::boot();
 		}
 		SSI_Error_Monitor::boot();
+		if ( ! is_admin() && ! $worker && SSI_Settings::get( 'ga4_collection_enabled' ) ) {
+			add_action( 'wp_enqueue_scripts', array( 'SSI_GA4', 'enqueue' ) );
+		}
 		if ( SSI_DB_VERSION !== $version ) {
 			return;
 		}
@@ -54,6 +57,7 @@ final class SSI_Plugin {
 			SSI_Link_Scan::boot();
 			SSI_Scheduler::boot();
 			SSI_Maintenance::boot();
+			SSI_Error_Transfer::boot();
 		}
 		if ( $admin_screen ) {
 			SSI_Redirect_Importer::boot();
@@ -92,6 +96,7 @@ final class SSI_Plugin {
 		SSI_Scheduler::stop_schedule();
 		SSI_Link_Scan::stop();
 		SSI_Maintenance::stop();
+		SSI_Error_Transfer::stop();
 		delete_option( 'ssi_daily_sync_lock' );
 	}
 }

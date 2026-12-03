@@ -1,5 +1,12 @@
 # Shongshoy Insights Changelog
 
+## 1.3.1 - 2026-12-03
+
+- Adds optional GA4 tracking with the previous Measurement ID, Pressidium analytics consent, and duplicate-tag checks. Reports stay in Google Analytics.
+- Exports the full retained HTTP error inventory as JSON. Imports reviewed corrections as exact 301 redirects after source and destination checks, keeping HTTP observations intact.
+- Adds one-click Insights cache and retention cleanup. Protects redirects, rollback records, active import previews, and unrelated storage.
+- Prioritizes due rechecks ahead of new targets, verifies failed HEAD requests with a bounded GET, and adds scan status and a background run action. Excludes password-protected content from link scanning and results.
+
 ## 1.3.0 - 2026-12-02
 
 - Removes Insights traffic and search analytics, consent reporting, provider sync jobs, the keyword editor, and tracking scripts. Retains saved credentials and retired data for administrator review.

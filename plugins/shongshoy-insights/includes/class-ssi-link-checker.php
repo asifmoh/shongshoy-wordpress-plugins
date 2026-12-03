@@ -8,13 +8,13 @@
 defined( 'ABSPATH' ) || exit;
 
 final class SSI_Link_Checker {
-	public static function run( $deadline = 0 ) {
+	public static function run( $deadline = 0, $discover = true ) {
 		$deadline   = $deadline ?: microtime( true ) + 15;
-		$discovered = self::discover_batch( min( $deadline - 5, microtime( true ) + 8 ) );
+		$discovered = $discover ? self::discover_batch( min( $deadline - 5, microtime( true ) + 8 ) ) : array( 'state' => 'complete', 'posts' => 0, 'links' => 0 );
 		$checked    = self::check_due_links( $deadline );
 		$states     = array( $discovered['state'], $checked['state'] );
 		$state      = in_array( 'error', $states, true ) ? 'error' : ( in_array( 'partial', $states, true ) ? 'partial' : ( in_array( 'deferred', $states, true ) ? ( 2 === count( array_filter( $states, static fn( $item ) => 'deferred' === $item ) ) ? 'deferred' : 'partial' ) : 'complete' ) );
-		return array( 'state' => $state, 'posts_scanned' => $discovered['posts'], 'links_discovered' => $discovered['links'], 'links_checked' => $checked['checked'] );
+		return array( 'state' => $state, 'posts_scanned' => $discovered['posts'], 'links_discovered' => $discovered['links'], 'links_checked' => $checked['checked'], 'discovery_state' => $discovered['state'], 'check_state' => $checked['state'] );
 	}
 
 	public static function discover_batch( $deadline ) {
@@ -33,15 +33,12 @@ final class SSI_Link_Checker {
 		$limit        = min( 50, max( 1, absint( SSI_Settings::get( 'link_posts_per_run', 25 ) ) ) );
 		$placeholders = implode( ',', array_fill( 0, count( $post_types ), '%s' ) );
 		$args         = array_merge( $post_types, array( $cursor, $limit ) );
-		$sql          = "SELECT ID FROM {$wpdb->posts} WHERE post_status='publish' AND post_type IN ({$placeholders}) AND ID > %d ORDER BY ID ASC LIMIT %d";
+		$sql          = "SELECT ID FROM {$wpdb->posts} WHERE post_status='publish' AND post_password='' AND post_type IN ({$placeholders}) AND ID > %d ORDER BY ID ASC LIMIT %d";
 		$post_ids     = $wpdb->get_col( $wpdb->prepare( $sql, $args ) );
 		if ( $wpdb->last_error || ! is_array( $post_ids ) ) { return array( 'state' => 'error', 'posts' => 0, 'links' => 0 ); }
-		if ( empty( $post_ids ) && $cursor ) {
+		if ( empty( $post_ids ) ) {
 			update_option( 'ssi_link_scan_cursor', 0, false );
 			update_option( 'ssi_link_inventory_complete_at', current_time( 'mysql' ), false );
-			return array( 'state' => 'complete', 'posts' => 0, 'links' => 0 );
-		}
-		if ( empty( $post_ids ) ) {
 			return array( 'state' => 'complete', 'posts' => 0, 'links' => 0 );
 		}
 
@@ -52,7 +49,7 @@ final class SSI_Link_Checker {
 				break;
 			}
 			$post = get_post( $post_id );
-			if ( ! $post ) {
+			if ( ! $post || 'publish' !== $post->post_status || '' !== $post->post_password ) {
 				$processed[] = absint( $post_id );
 				continue;
 			}
@@ -72,6 +69,7 @@ final class SSI_Link_Checker {
 		$state = count( $processed ) < count( $post_ids ) ? ( $processed ? 'partial' : 'deferred' ) : ( count( $post_ids ) < $limit ? 'complete' : 'partial' );
 		if ( 'complete' === $state ) {
 			update_option( 'ssi_link_scan_cursor', 0, false );
+			update_option( 'ssi_link_inventory_complete_at', current_time( 'mysql' ), false );
 		}
 		return array( 'state' => $state, 'posts' => count( $processed ), 'links' => $link_count );
 	}
@@ -98,7 +96,7 @@ final class SSI_Link_Checker {
 	public static function refresh_post_links( $post_id, $deadline = 0 ) {
 		$deadline = $deadline ?: microtime( true ) + 10;
 		$post = get_post( absint( $post_id ) );
-		if ( ! $post instanceof WP_Post ) {
+		if ( ! $post instanceof WP_Post || '' !== $post->post_password || 'publish' !== $post->post_status ) {
 			return false;
 		}
 		$links = self::extract_links( $post->post_content, get_permalink( $post ), $deadline );
@@ -245,19 +243,40 @@ final class SSI_Link_Checker {
 		return true;
 	}
 
+	public static function eligible_targets() {
+		global $wpdb;
+		$links = SSI_DB::table( 'links' );
+		return "EXISTS (SELECT 1 FROM {$links} l INNER JOIN {$wpdb->posts} p ON p.ID=l.source_post_id
+			WHERE l.target_hash=t.target_hash AND p.post_status='publish' AND p.post_password='')";
+	}
+
+	public static function next_confirmation() {
+		global $wpdb;
+		$table = SSI_DB::table( 'targets' );
+		$next = $wpdb->get_var( "SELECT MIN(t.next_check) FROM {$table} t WHERE t.status='temporary' AND t.consecutive_failures=1 AND " . self::eligible_targets() );
+		return $next ? ( new DateTimeImmutable( $next, wp_timezone() ) )->getTimestamp() : 0;
+	}
+
 	private static function check_due_links( $deadline ) {
 		global $wpdb;
 		$table = SSI_DB::table( 'targets' );
 		$limit = min( 30, max( 1, absint( SSI_Settings::get( 'links_per_run', 20 ) ) ) );
-		$rows  = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT id,target_url,consecutive_failures FROM {$table} WHERE next_check IS NULL OR next_check <= %s ORDER BY next_check ASC,id ASC LIMIT %d",
-				current_time( 'mysql' ), $limit
-			),
-			ARRAY_A
-		);
-		$checked = 0;
+		$columns = 't.id,t.target_url,t.consecutive_failures';
+		$eligible = self::eligible_targets();
+		$rows = $wpdb->get_results( $wpdb->prepare(
+			"SELECT {$columns} FROM {$table} t WHERE t.next_check <= %s AND {$eligible} ORDER BY t.next_check,t.id LIMIT %d",
+			current_time( 'mysql' ), $limit
+		), ARRAY_A );
 		if ( $wpdb->last_error || ! is_array( $rows ) ) { return array( 'state' => 'error', 'checked' => 0 ); }
+		if ( count( $rows ) < $limit ) {
+			$pending = $wpdb->get_results( $wpdb->prepare(
+				"SELECT {$columns} FROM {$table} t WHERE t.next_check IS NULL AND {$eligible} ORDER BY t.id LIMIT %d",
+				$limit - count( $rows )
+			), ARRAY_A );
+			if ( $wpdb->last_error || ! is_array( $pending ) ) { return array( 'state' => 'error', 'checked' => 0 ); }
+			$rows = array_merge( $rows, $pending );
+		}
+		$checked = 0;
 
 		foreach ( $rows as $row ) {
 			if ( microtime( true ) > $deadline - 2 ) {
@@ -273,7 +292,8 @@ final class SSI_Link_Checker {
 				$status = 'temporary';
 			}
 			$days = in_array( $status, array( 'ok', 'redirect' ), true ) ? 14 : ( 'restricted' === $status ? 7 : min( 7, max( 1, $failures ) ) );
-			$next_check = ! empty( $result['retry_after'] ) ? wp_date( 'Y-m-d H:i:s', $result['retry_after'] ) : wp_date( 'Y-m-d H:i:s', time() + DAY_IN_SECONDS * $days );
+			$delay = 1 === $failures ? 10 * MINUTE_IN_SECONDS : DAY_IN_SECONDS * $days;
+			$next_check = wp_date( 'Y-m-d H:i:s', ( $result['retry_after'] ?? 0 ) ?: time() + $delay );
 			$target_written = $wpdb->update(
 				$table,
 				array(
@@ -329,13 +349,13 @@ final class SSI_Link_Checker {
 				return array( 'code' => 0, 'final_url' => $current, 'hops' => $hops, 'status' => 'temporary', 'error' => $response->get_error_message(), 'retry_after' => 0 );
 			}
 			$code = (int) wp_remote_retrieve_response_code( $response );
-			if ( 405 === $code ) {
+			if ( in_array( $code, array( 404, 405, 410, 501 ), true ) ) {
 				if ( $deadline && microtime( true ) > $deadline - 1 ) {
 					return array( 'status' => 'deferred' );
 				}
 				$response = wp_safe_remote_get(
 					$current,
-					array( 'timeout' => self::request_timeout( $deadline ), 'redirection' => 0, 'limit_response_size' => 1024, 'headers' => array( 'Range' => 'bytes=0-1023' ) )
+					array( 'timeout' => self::request_timeout( $deadline ), 'redirection' => 0, 'limit_response_size' => 1024 )
 				);
 				if ( is_wp_error( $response ) ) {
 					return array( 'code' => 0, 'final_url' => $current, 'hops' => $hops, 'status' => 'temporary', 'error' => $response->get_error_message(), 'retry_after' => 0 );

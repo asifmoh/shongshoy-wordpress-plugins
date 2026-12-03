@@ -6,12 +6,14 @@ This repository contains the current source for the Shongshoy WordPress plugins 
 | --- | --- | --- |
 | Shongshoy Core | `1.5.7` | [`shongshoy-core/shongshoy-core.php`](plugins/shongshoy-core/shongshoy-core.php) |
 | Shongshoy Knowledge Base | `2.0.2` | [`shongshoy-knowledge-base/shongshoy-knowledge-base.php`](plugins/shongshoy-knowledge-base/shongshoy-knowledge-base.php) |
-| Shongshoy Insights | `1.3.0` | [`shongshoy-insights/shongshoy-insights.php`](plugins/shongshoy-insights/shongshoy-insights.php) |
+| Shongshoy Insights | `1.3.1` | [`shongshoy-insights/shongshoy-insights.php`](plugins/shongshoy-insights/shongshoy-insights.php) |
 | Shongshoy Language Core | `3.9.2-shongshoy.18` | [`polylang/polylang.php`](plugins/polylang/polylang.php) |
-| Shongshoy Virtual Library | `1.14.14` | [`islam/islam.php`](plugins/islam/islam.php) |
+| Shongshoy Reference Library | `1.0.1` | [`shongshoy-reference-library/shongshoy-reference-library.php`](plugins/shongshoy-reference-library/shongshoy-reference-library.php) |
 | SS Share & Print Pro | `2.2.1` | [`ss-share-print-pro/ss-share-print-pro.php`](plugins/ss-share-print-pro/ss-share-print-pro.php) |
 
-The [plugin release](https://github.com/asifmoh/shongshoy-wordpress-plugins/releases/tag/initial-plugins) contains the six installable ZIPs. Each ZIP preserves the plugin’s installed directory and entry point.
+The [plugin release](https://github.com/asifmoh/shongshoy-wordpress-plugins/releases/tag/plugins-2026-12-03) contains the six installable ZIPs and SHA-256 checksums. Each ZIP preserves the plugin’s installed directory and entry point.
+
+Shongshoy Reference Library succeeds the previous Virtual Library. See the [replacement instructions](plugins/shongshoy-reference-library/UPGRADE.md) and the [previous release](https://github.com/asifmoh/shongshoy-wordpress-plugins/releases/tag/initial-plugins) for rollback ZIPs. Its indexed data stays in Cloudflare R2.
 
 Each plugin retains its upstream notices and the license information distributed with its source.
 

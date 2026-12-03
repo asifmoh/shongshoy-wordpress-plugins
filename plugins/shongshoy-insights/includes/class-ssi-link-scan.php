@@ -5,12 +5,17 @@ defined( 'ABSPATH' ) || exit;
 final class SSI_Link_Scan {
 	private const OPTION = 'ssi_link_scan_stage_v1';
 	private const HOOK = 'ssi_link_scan_continue';
+	private const REVIEW_HOOK = 'ssi_link_review_batch';
+	private const REVIEW = 'ssi_link_review';
+	private const REVIEW_LIMIT = 40;
 	private const MAX_BYTES = 8388608;
 	private const MAX_URLS = 5000;
 
 	public static function boot() {
 		add_action( self::HOOK, array( __CLASS__, 'worker' ), 10, 2 );
 		add_action( 'admin_init', array( __CLASS__, 'ensure_schedule' ), 55 );
+		add_action( 'admin_init', array( __CLASS__, 'schedule_review' ) );
+		add_action( self::REVIEW_HOOK, array( __CLASS__, 'review_batch' ), 10, 2 );
 		if ( wp_doing_cron() ) {
 			add_action( 'init', array( __CLASS__, 'ensure_schedule' ), 55 );
 		}
@@ -34,12 +39,15 @@ final class SSI_Link_Scan {
 		if ( ! wp_next_scheduled( self::HOOK, $args ) ) { wp_schedule_single_event( time() + 60, self::HOOK, $args ); }
 	}
 
-	public static function stop() { wp_unschedule_hook( self::HOOK ); }
+	public static function stop() {
+		wp_unschedule_hook( self::HOOK );
+		wp_unschedule_hook( self::REVIEW_HOOK );
+	}
 
 	public static function discard_unpublished() {
 		$issues = (array) get_option( 'ssi_link_scan_issues', array() );
 		$changed = false;
-		$eligible = static function ( $id ) { $post = get_post( $id ); return $post instanceof WP_Post && 'publish' === $post->post_status && 'attachment' !== $post->post_type && is_post_type_viewable( $post->post_type ); };
+		$eligible = static function ( $id ) { $post = get_post( $id ); return $post instanceof WP_Post && 'publish' === $post->post_status && '' === $post->post_password && 'attachment' !== $post->post_type && is_post_type_viewable( $post->post_type ); };
 		foreach ( $issues as $id => $issue ) { if ( ! $eligible( $id ) ) { unset( $issues[$id] ); $changed = true; } }
 		if ( $changed && ! update_option( 'ssi_link_scan_issues', $issues, false ) && get_option( 'ssi_link_scan_issues' ) !== $issues ) { return false; }
 		$s = self::stage();
@@ -62,10 +70,82 @@ final class SSI_Link_Scan {
 		if ( ! current_user_can( 'ssi_manage_insights' ) && ! current_user_can( 'manage_options' ) ) { wp_die( 'Not allowed.', '', array( 'response' => 403 ) ); }
 		if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) { wp_die( 'POST required.', '', array( 'response' => 405 ) ); }
 		check_admin_referer( 'ssi_retry_link_scan' );
-		SSI_Scheduler::locked( static function () { $s = self::stage(); if ( $s ) { $s['failures'] = 0; self::save( $s ); } } );
-		self::ensure_schedule();
-		wp_safe_redirect( admin_url( 'admin.php?page=shongshoy-insights-system' ) );
+		$result = SSI_Scheduler::locked( static function () {
+			$review = self::review();
+			if ( 'queued' === ( $review['status'] ?? '' ) ) {
+				return self::schedule_review();
+			}
+			$s = self::stage();
+			if ( $s && ! empty( $s['failures'] ) ) {
+				$s['failures'] = 0;
+				self::save( $s );
+			}
+			$resume = 'paused' === ( $review['status'] ?? '' );
+			$review = array( 'id' => wp_generate_uuid4(), 'index' => 0, 'status' => 'queued',
+				'inventory_done' => $resume && $review['inventory_done'], 'posts' => $resume ? $review['posts'] : 0,
+				'checked' => $resume ? $review['checked'] : 0, 'next' => time() + 10 );
+			if ( ! update_option( self::REVIEW, $review, false ) ) {
+				return new WP_Error( 'ssi_link_review_save', 'The link scan could not be saved.' );
+			}
+			return self::schedule_review();
+		} );
+		if ( is_wp_error( $result ) ) {
+			wp_die( esc_html( $result->get_error_message() ) );
+		}
+		wp_safe_redirect( admin_url( 'admin.php?page=shongshoy-insights-links' ) );
 		exit;
+	}
+
+	public static function review() {
+		$review = get_option( self::REVIEW, array() );
+		return is_array( $review ) ? $review : array();
+	}
+
+	public static function schedule_review() {
+		$review = self::review();
+		if ( 'queued' !== ( $review['status'] ?? '' ) ) {
+			return true;
+		}
+		$args = array( $review['id'], $review['index'] );
+		if ( wp_next_scheduled( self::REVIEW_HOOK, $args ) ) {
+			return true;
+		}
+		return wp_schedule_single_event( max( time() + 10, $review['next'] ), self::REVIEW_HOOK, $args, true );
+	}
+
+	public static function review_batch( $id, $index ) {
+		SSI_Scheduler::locked( static function () use ( $id, $index ) {
+			$review = self::review();
+			if ( 'queued' !== ( $review['status'] ?? '' ) || $id !== $review['id'] || (int) $index !== $review['index'] ) {
+				return;
+			}
+			$args = array( $id, (int) $index );
+			wp_clear_scheduled_hook( self::REVIEW_HOOK, $args );
+			wp_schedule_single_event( time() + 12 * MINUTE_IN_SECONDS, self::REVIEW_HOOK, $args );
+			$result = SSI_Link_Checker::run( microtime( true ) + 22, ! $review['inventory_done'] );
+			$review['inventory_done'] = 'complete' === $result['discovery_state'];
+			$review['posts'] += $result['posts_scanned'];
+			$review['checked'] += $result['links_checked'];
+			$review['index']++;
+			$review['next'] = time() + 45;
+			if ( 'error' === $result['state'] ) {
+				$review['status'] = 'failed';
+			} elseif ( 'complete' === $result['state'] ) {
+				$confirmation = SSI_Link_Checker::next_confirmation();
+				if ( ! $confirmation || $confirmation > time() + 10 * MINUTE_IN_SECONDS ) {
+					$review['status'] = 'complete';
+				} else {
+					$review['next'] = max( $review['next'], $confirmation );
+				}
+			}
+			if ( 'queued' === $review['status'] && $review['index'] >= self::REVIEW_LIMIT ) {
+				$review['status'] = 'paused';
+			}
+			if ( update_option( self::REVIEW, $review, false ) ) {
+				wp_clear_scheduled_hook( self::REVIEW_HOOK, $args );
+			}
+		} );
+		self::schedule_review();
 	}
 
 	private static function save( array $s ) {
@@ -75,7 +155,7 @@ final class SSI_Link_Scan {
 		if ( ! update_option( 'ssi_link_scan_wakeup', $wake, false ) && get_option( 'ssi_link_scan_wakeup' ) !== $wake ) { throw new RuntimeException( 'Link scan wake-up could not be saved.' ); }
 	}
 
-	private static function clear() { delete_option( self::OPTION ); delete_option( 'ssi_link_scan_wakeup' ); self::stop(); }
+	private static function clear() { delete_option( self::OPTION ); delete_option( 'ssi_link_scan_wakeup' ); wp_unschedule_hook( self::HOOK ); }
 
 	public static function issue( $post_id, $reason ) {
 		$issues = get_option( 'ssi_link_scan_issues', array() );
@@ -86,6 +166,9 @@ final class SSI_Link_Scan {
 
 	public static function process( WP_Post $post, $deadline ) {
 		global $wpdb;
+		if ( 'publish' !== $post->post_status || '' !== $post->post_password ) {
+			return array( 'state' => 'skipped', 'links' => 0 );
+		}
 		$s = self::stage();
 		$base = get_permalink( $post );
 		$fingerprint = hash( 'sha256', $post->post_content . '|' . $base . '|a-img' );
@@ -103,7 +186,7 @@ final class SSI_Link_Scan {
 			self::clear();
 			return array( 'state' => 'skipped', 'links' => 0 );
 		}
-		if ( ( $s['failures'] ?? 0 ) >= 3 ) { return new WP_Error( 'ssi_scan_paused', 'Link scan paused after repeated write failures. Retry it in System status.' ); }
+		if ( ( $s['failures'] ?? 0 ) >= 3 ) { return new WP_Error( 'ssi_scan_paused', 'Link scan paused after repeated write failures. Retry it in Broken Links.' ); }
 		try {
 			if ( 'parse' === $s['phase'] ) {
 				$parser = new SSI_Link_Parser( $post->post_content );

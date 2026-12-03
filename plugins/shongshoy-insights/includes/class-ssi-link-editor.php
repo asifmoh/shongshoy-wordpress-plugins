@@ -78,7 +78,7 @@ final class SSI_Link_Editor {
 		}
 
 		$post = get_post( $post_id );
-		if ( ! $post instanceof WP_Post ) {
+		if ( ! $post instanceof WP_Post || 'publish' !== $post->post_status || '' !== $post->post_password ) {
 			return new WP_Error( 'ssi_link_post_missing', __( 'The source post could not be loaded.', 'shongshoy-insights' ) );
 		}
 		if ( function_exists( 'wp_check_post_lock' ) && wp_check_post_lock( $post_id ) ) {
