@@ -1,0 +1,8 @@
+{
+  "rules": [{
+    "id": "expire-shai-inbox",
+    "enabled": true,
+    "conditions": { "prefix": "inbox/" },
+    "deleteObjectsTransition": { "condition": { "type": "Age", "maxAge": 604800 } }
+  }]
+}

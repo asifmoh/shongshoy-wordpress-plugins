@@ -1,0 +1,42 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "shongshoy-ai-cloud",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-11-29",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "vars": {
+    "WORDPRESS_ORIGIN": "https://staging.example.com",
+    "SOURCE_HOSTS": "staging.example.com",
+    "R2_BUCKET_NAME": "shongshoy-ai-articles-staging",
+    "DAILY_SEARCH_LIMIT": "50",
+    "MONTHLY_SEARCH_LIMIT": "1000"
+  },
+  "ai": { "binding": "AI" },
+  "ai_search": [
+    { "binding": "SEARCH", "instance_name": "shongshoy-ai-staging" }
+  ],
+  "r2_buckets": [
+    { "binding": "ARTICLES", "bucket_name": "shongshoy-ai-articles-staging" }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "shongshoy-ai-staging",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "queues": {
+    "producers": [{ "binding": "SYNC", "queue": "shongshoy-ai-staging-sync" }],
+    "consumers": [{
+      "queue": "shongshoy-ai-staging-sync",
+      "max_batch_size": 1,
+      "max_batch_timeout": 10,
+      "max_retries": 5,
+      "max_concurrency": 1
+    }]
+  },
+  "triggers": { "crons": ["*/5 * * * *"] }
+}

@@ -1,0 +1,206 @@
+.shai-settings {
+    --shai-admin-ink: #192c29;
+    --shai-admin-muted: #50605d;
+    --shai-admin-line: #d3ddd9;
+    --shai-admin-accent: #176557;
+    max-width: 1010px;
+    margin-top: 24px;
+    color: var(--shai-admin-ink);
+    letter-spacing: 0;
+}
+
+.shai-settings *, .shai-settings *::before { box-sizing: border-box; }
+.shai-settings .shai-icon { display: block; width: 24px; height: 24px; flex: none; }
+
+.shai-settings-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 0 24px;
+    border-bottom: 1px solid var(--shai-admin-line);
+}
+
+.shai-settings-identity { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.shai-settings-identity h1 { margin: 0; padding: 0; color: var(--shai-admin-ink); font-size: 28px; line-height: 1.2; overflow-wrap: anywhere; }
+.shai-settings-identity p { margin: 5px 0 0; color: var(--shai-admin-muted); font-size: 13px; }
+
+.shai-settings-mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    background: #123e36;
+    color: #d0f2df;
+}
+
+.shai-settings-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 9px;
+    border: 1px solid #ead5b8;
+    border-radius: 4px;
+    background: #fcf0e0;
+    color: #714413;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.shai-settings-status::before { content: ''; width: 7px; height: 7px; flex: none; border-radius: 50%; background: currentColor; }
+.shai-settings-status.is-configured { border-color: #c5dfd2; background: #e5f1ea; color: #206147; }
+.shai-settings .notice { margin: 14px 0 0; }
+
+.shai-settings-section {
+    display: grid;
+    grid-template-columns: minmax(148px, 1fr) minmax(0, 3fr);
+    gap: 26px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--shai-admin-line);
+}
+
+.shai-settings-section h2 { margin: 0; color: var(--shai-admin-ink); font-size: 16px; line-height: 1.5; }
+.shai-settings-fields { display: grid; gap: 17px; min-width: 0; }
+.shai-settings label { display: block; margin: 0 0 6px; font-weight: 600; }
+
+.shai-settings :is(input[type="url"], input[type="password"], input[type="number"]) {
+    width: 100%;
+    max-width: 100%;
+    min-height: 40px;
+    margin: 0;
+    padding: 6px 10px;
+    border: 1px solid #a9bab4;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--shai-admin-ink);
+}
+
+.shai-settings :is(input[type="url"], input[type="password"], input[type="number"]):focus {
+    border-color: var(--shai-admin-accent);
+    box-shadow: 0 0 0 1px var(--shai-admin-accent);
+}
+
+.shai-settings .description { margin: 5px 0 0; color: var(--shai-admin-muted); line-height: 1.5; overflow-wrap: anywhere; }
+.shai-settings-limits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 420px; }
+.shai-settings-limits + .description { margin-top: -6px; }
+.shai-settings #shai_launcher_position { min-height: 38px; width: 170px; max-width: 100%; }
+.shai-branding { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.shai-brand-language { display: grid; gap: 12px; min-width: 0; margin: 0; padding: 13px 0 0; border-top: 1px solid var(--shai-admin-line); }
+.shai-brand-language legend { padding: 0 8px 0 0; color: var(--shai-admin-ink); font-size: 15px; font-weight: 650; }
+.shai-brand-language :is(input, textarea) { display: block; box-sizing: border-box; width: 100%; min-width: 0; min-height: 38px; margin: 0; }
+.shai-brand-language textarea { resize: vertical; }
+.shai-brand-assets { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 18px 36px; padding-top: 14px; border-top: 1px solid var(--shai-admin-line); }
+.shai-brand-logo img { display: block; margin-bottom: 7px; border-radius: 5px; object-fit: contain; background: #fff; }
+.shai-brand-logo img[hidden] { display: none; }
+.shai-logo-buttons, .shai-brand-colors { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; }
+.shai-brand-colors input[type="color"] { display: block; width: 64px; height: 36px; padding: 2px; border: 1px solid #a9bab4; border-radius: 5px; background: #fff; cursor: pointer; }
+.shai-brand-assets .button { min-height: 36px; }
+.shai-settings-actions { display: flex; padding: 17px 0 22px; }
+.shai-settings-actions .button-primary { min-height: 38px; padding: 0 16px; border-color: var(--shai-admin-accent); border-radius: 6px; background: var(--shai-admin-accent); font-weight: 600; }
+.shai-settings-actions .button-primary:hover { border-color: #123e36; background: #123e36; }
+.shai-settings-actions .button-primary:focus-visible { outline: 2px solid var(--shai-admin-accent); outline-offset: 2px; }
+
+.shai-settings-privacy { display: flex; align-items: flex-start; gap: 10px; padding-top: 15px; border-top: 1px solid var(--shai-admin-line); color: var(--shai-admin-muted); }
+.shai-settings-privacy p { margin: 0; }
+.shai-settings-privacy .shai-icon { width: 18px; height: 18px; color: var(--shai-admin-accent); }
+
+@media (max-width: 640px) {
+    .shai-settings { margin-top: 17px; }
+    .shai-settings-header { padding-bottom: 16px; }
+    .shai-settings-section { grid-template-columns: minmax(0, 1fr); gap: 13px; padding: 17px 0; }
+    .shai-settings :is(input[type="url"], input[type="password"], input[type="number"]) { min-height: 44px; font-size: 16px; }
+    .shai-branding { grid-template-columns: minmax(0, 1fr); }
+    .shai-brand-language :is(input, textarea) { min-height: 44px; font-size: 16px; }
+}
+
+@media (max-width: 360px) {
+    .shai-settings-limits { grid-template-columns: minmax(0, 1fr); }
+}
+
+.shai-kb { margin: 28px 0; padding-top: 23px; border-top: 1px solid var(--shai-admin-line); }
+.shai-kb h2 { margin: 0 0 14px; font-size: 20px; }
+.shai-kb h3 { margin: 0; font-size: 15px; }
+.shai-kb-counts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--shai-admin-line); background: #fff; }
+.shai-kb-counts > div { min-width: 0; padding: 13px 15px; border-inline-end: 1px solid var(--shai-admin-line); }
+.shai-kb-counts > div:last-child { border-inline-end: 0; }
+.shai-kb-counts dt, .shai-kb-detail dt { color: var(--shai-admin-muted); overflow-wrap: anywhere; }
+.shai-kb-counts dd { margin: 4px 0 0; font-size: 22px; font-weight: 650; line-height: 1.25; }
+.shai-kb-detail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 16px; margin: 16px 0; }
+.shai-kb-detail dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.shai-kb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.shai-kb .button { max-width: 100%; min-height: 36px; white-space: normal; }
+.shai-kb-progress { width: 100%; height: 9px; accent-color: var(--shai-admin-accent); }
+.shai-kb-error { border-inline-start: 3px solid #ac5730; background: #fbefe4; padding: 8px 12px; overflow-wrap: anywhere; }
+.shai-kb-status:empty { display: none; }
+.shai-kb-form > .button { margin-top: 10px; }
+.shai-kb-search, .shai-kb-form { min-width: 0; }
+.shai-kb-search-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.shai-kb-search-row input { flex: 1 1 190px; min-width: 0; max-width: 100%; min-height: 38px; }
+.shai-kb-results { overflow-wrap: anywhere; }
+.shai-kb-results ol { margin: 12px 0 0 20px; }
+.shai-kb-results li { padding: 8px 0; border-bottom: 1px solid var(--shai-admin-line); }
+.shai-kb-results a { font-weight: 600; }
+.shai-kb-results small { display: block; color: var(--shai-admin-muted); }
+.shai-kb-results p { margin: 3px 0 0; }
+
+@media (max-width: 640px) {
+    .shai-kb-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .shai-kb-counts > div:nth-child(2) { border-inline-end: 0; }
+    .shai-kb-counts > div:nth-child(-n+2) { border-bottom: 1px solid var(--shai-admin-line); }
+}
+
+.shai-dashboard { max-width: none; padding: 0 8px 30px 0; }
+.shai-admin-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 0 22px; border-bottom: 1px solid var(--shai-admin-line); }
+.shai-admin-header p { margin: 0 0 5px; font-size: 11px; font-weight: 650; color: var(--shai-admin-muted); }
+.shai-admin-header h1 { padding: 0; font-size: 25px; line-height: 1.35; }
+.shai-overview-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--shai-admin-line); margin-top: 24px; }
+.shai-overview-metrics > div { min-width: 0; padding: 15px 16px 15px 0; border-bottom: 1px solid var(--shai-admin-line); }
+.shai-overview-metrics dt { font-size: 12px; color: var(--shai-admin-muted); }
+.shai-overview-metrics dd { margin: 6px 0 0; font-size: 19px; line-height: 1.35; font-weight: 600; overflow-wrap: anywhere; }
+.shai-overview-metrics dd[data-metric="activemodel"] { font-size: 14px; }
+.shai-control-form { padding: 22px 0; border-bottom: 1px solid var(--shai-admin-line); }
+.shai-control-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; max-width: 1050px; }
+.shai-control { min-width: 0; }
+.shai-control :is(input:not([type=checkbox]), textarea, select) { width: 100%; max-width: 100%; min-height: 38px; box-sizing: border-box; margin: 0; }
+.shai-control input[type=checkbox] { width: 20px; height: 20px; }
+.shai-control textarea { resize: vertical; }
+.shai-role-grid { display: flex; flex-wrap: wrap; gap: 14px 24px; margin: 15px 0; }
+.shai-role-grid label { min-width: 150px; }
+.shai-table-scroll { overflow-x: auto; max-width: 100%; margin-top: 15px; }
+.shai-table-scroll table { width: 100%; table-layout: auto; }
+.shai-table-scroll :is(th, td) { min-width: 95px; vertical-align: top; overflow-wrap: anywhere; }
+.shai-table-scroll th { white-space: nowrap; }
+.shai-table-scroll input[type=number] { max-width: 90px; }
+.shai-table-scroll small { display: block; color: var(--shai-admin-muted); margin-top: 4px; }
+.shai-table-scroll td form { display: flex; gap: 6px; }
+.shai-filter, .shai-operational-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 20px; }
+.shai-filter label { margin: 0; }
+.shai-health-report, .shai-diagnostic-output { padding: 15px; border-block: 1px solid var(--shai-admin-line); background: #fff; white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.6 ui-monospace, monospace; }
+.shai-single-index { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+.shai-single-index label { margin: 0; }
+@media (max-width: 960px) {
+    .shai-overview-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+    .shai-control-grid { grid-template-columns: minmax(0, 1fr); }
+    .shai-dashboard { padding-right: 0; }
+    .shai-admin-header { align-items: flex-start; }
+    .shai-control :is(input:not([type=checkbox]), select, textarea) { font-size: 16px; min-height: 44px; }
+}
+.shai-indexed-passage { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 340px; overflow: auto; padding: 12px; background: #f6f7f7; border: 1px solid #dcdcde; font: inherit; line-height: 1.7; }
+.shai-section-audit { margin-top: 28px; }
+.shai-section-table { margin-top: 12px; table-layout: fixed; }
+.shai-section-table th:not(:first-child) { width: 60px; white-space: nowrap; }
+.shai-section-table th, .shai-section-table td { overflow-wrap: anywhere; vertical-align: top; }
+.shai-audit-pagination { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.shai-audit-pagination .button { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; }
+.shai-replies { max-width: 1000px; }
+.shai-reply-row { border-bottom: 1px solid var(--shai-admin-line); padding: 18px 0; min-width: 0; }
+.shai-reply-row legend { font-weight: 600; }
+.shai-reply-row select { max-width: 100%; }
+.shai-replies textarea { box-sizing: border-box; max-width: 100%; }
+.shai-reply-preview { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; padding: 12px; background: #fff; border: 1px solid var(--shai-admin-line); }
+#shai-replies-result { display: block; overflow-wrap: anywhere; }
