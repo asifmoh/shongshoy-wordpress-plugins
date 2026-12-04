@@ -1,0 +1,28 @@
+name: Insights PHP checks
+on:
+  push:
+    branches:
+      - feature/insights-cloudflare-v2
+    paths:
+      - 'plugins/shongshoy-insights/**'
+      - '.github/workflows/insights-php-checks.yml'
+  pull_request:
+    paths:
+      - 'plugins/shongshoy-insights/**'
+      - '.github/workflows/insights-php-checks.yml'
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP lint and standalone tests
+        working-directory: plugins/shongshoy-insights
+        run: |
+          php -v
+          find . -name '*.php' -print0 | xargs -0 -n1 php -l
+          php tests/cloudflare-compile.php
+          php tests/cloudflare-worker.php
+          python3 -m py_compile docs/verify-edge.py
