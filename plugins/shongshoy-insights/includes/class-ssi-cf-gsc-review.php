@@ -99,6 +99,16 @@ final class SSI_CF_GSC_Review {
 			$row['reason'] = 'No confirmed mapping; retain 404 pending review';
 			if ( ! $row['path'] ) {
 				$row['reason'] = 'Invalid, foreign, protected or query-specific source; not a Bulk Redirect';
+				// Recognize only exact post-ID query URLs on our own root. These
+				// remain review-only because Bulk Redirect cannot match queries.
+				$parts = wp_parse_url( $row['url'] );
+				if ( is_array( $parts ) && in_array( strtolower( $parts['host'] ?? '' ), array( 'shongshoy.com', 'www.shongshoy.com' ), true )
+					&& in_array( strtolower( $parts['scheme'] ?? '' ), array( 'http', 'https' ), true ) && ! isset( $parts['user'], $parts['pass'] )
+					&& ! isset( $parts['user'] ) && ! isset( $parts['pass'] ) && ! isset( $parts['port'] ) && ! isset( $parts['fragment'] )
+					&& '/' === ( $parts['path'] ?? '/' ) && preg_match( '/^(?:p|page_id)=([1-9][0-9]{0,9})$/D', $parts['query'] ?? '', $m ) ) {
+					$row['query_post_id'] = (int) $m[1];
+					$row['reason'] = 'Post-ID query URL; needs exact query matching, not Bulk Redirect';
+				}
 				continue;
 			}
 			if ( isset( $known[ $row['path'] ] ) ) {
@@ -135,8 +145,8 @@ final class SSI_CF_GSC_Review {
 		// Published public posts only. Bounded batched exact slug lookup, no
 		// full-table substring search, no content analysis and no HTTP probes.
 		$types = array_values( array_diff( get_post_types( array( 'public' => true ), 'names' ), array( 'attachment' ) ) );
-		$matches = array();
-		$deadline = microtime( true ) + 12;
+		$matches = $old_matches = array();
+		$deadline = microtime( true ) + 15;
 		foreach ( array_chunk( array_values( $slugs ), 100 ) as $chunk ) {
 			if ( ! $types || microtime( true ) > $deadline ) {
 				break;
@@ -154,13 +164,52 @@ final class SSI_CF_GSC_Review {
 				$matches[ $post->post_name ][] = $post;
 			}
 		}
+		// WordPress stores historical post slugs in _wp_old_slug. Query
+		// only unresolved slugs in bounded batches; never trust a draft/private result.
+		$unmatched = array_values( array_diff_key( $slugs, $matches ) );
+		foreach ( array_chunk( $unmatched, 50 ) as $chunk ) {
+			if ( ! $types || microtime( true ) > $deadline ) { break; }
+			$q = new WP_Query( array(
+				'post_type' => $types, 'post_status' => 'publish',
+				'posts_per_page' => 101, 'no_found_rows' => true,
+				'ignore_sticky_posts' => true, 'suppress_filters' => true, 'lang' => '',
+				'meta_query' => array( array( 'key' => '_wp_old_slug', 'value' => $chunk, 'compare' => 'IN' ) ),
+				'update_post_term_cache' => false,
+			) );
+			if ( count( $q->posts ) >= 101 ) { continue; }
+			foreach ( $q->posts as $post ) {
+				if ( ! empty( $post->post_password ) ) { continue; }
+				foreach ( get_post_meta( $post->ID, '_wp_old_slug', false ) as $slug ) {
+					if ( in_array( $slug, $chunk, true ) ) {
+						$old_matches[ $slug ][ $post->ID ] = $post;
+					}
+				}
+			}
+		}
 		$permalinks = array();
 		$lookups = 0;
 		foreach ( $rows as &$row ) {
-			if ( ! isset( $row['slug'] ) || 1 !== count( $matches[ $row['slug'] ] ?? array() ) || microtime( true ) > $deadline ) {
+			if ( microtime( true ) > $deadline ) {
+				$row['reason'] .= '; review budget exhausted';
 				continue;
 			}
-			$post = $matches[ $row['slug'] ][0];
+			if ( isset( $row['query_post_id'] ) ) {
+				if ( ++$lookups > 250 ) { continue; }
+				$post = get_post( $row['query_post_id'] );
+				if ( ! $post || 'publish' !== $post->post_status || ! in_array( $post->post_type, $types, true ) || ! empty( $post->post_password ) ) { continue; }
+				$target = get_permalink( $post );
+				if ( is_string( $target ) && ! is_wp_error( SSI_Redirects::validate_target( $target ) ) && self::safe_path( $target ) ) {
+					$row['candidate'] = $target;
+					$row['reason'] = 'Published post ID match; verify HTTP 200 and use exact query-specific rule only';
+				}
+				continue;
+			}
+			if ( ! isset( $row['slug'] ) ) { continue; }
+			$list = $matches[ $row['slug'] ] ?? array();
+			$historical = ! $list;
+			$list = $list ?: array_values( $old_matches[ $row['slug'] ] ?? array() );
+			if ( 1 !== count( $list ) || ! empty( $list[0]->post_password ) ) { continue; }
+			$post = $list[0];
 			if ( ! array_key_exists( $post->ID, $permalinks ) ) {
 				if ( ++$lookups > 250 ) {
 					continue;
@@ -174,7 +223,7 @@ final class SSI_CF_GSC_Review {
 			$path = self::safe_path( $target );
 			if ( $path && $path !== $row['path'] && self::family( $path ) === self::family( $row['path'] ) && ! is_wp_error( SSI_Redirects::validate_target( $target ) ) ) {
 				$row['candidate'] = $target;
-				$row['reason'] = 'Unique published exact-slug candidate in same URL family; verify content and HTTP 200';
+				$row['reason'] = ( $historical ? 'Unique historical WordPress slug' : 'Unique published exact slug' ) . ' in same URL family; verify content and HTTP 200';
 			} elseif ( $path === $row['path'] ) {
 				$row['reason'] = 'Current permalink already matches; investigate historical or transient 404';
 			}

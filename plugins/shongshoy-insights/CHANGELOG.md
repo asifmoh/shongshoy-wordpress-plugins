@@ -3,6 +3,7 @@
 - Replace full list PUT with queued POST/DELETE batches, per-batch readback, bounded read retries, preflight destination verification and fail-closed unknown writes.
 - Retain ten bounded pre-write snapshots, support empty-list rollback, require origin fallback for changes.
 - Raise bounded inventory limit to 8,000 entries with 4 MB job budget. No frontend API calls.
+- Add opt-in hourly reconciliation, explicit destructive-change opt-in, read-only rule activation/readiness checks, local dirty tracking, bounded backup storage, historical slug and query post-ID candidates.
 
 # 2.0.0 — Cloudflare Edition (draft)
 

@@ -88,12 +88,33 @@ https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/how-it-wor
 https://developers.cloudflare.com/api/resources/rules/subresources/lists/subresources/items/methods/update/
 
 Release scope: opt-in approved incremental Bulk Redirect synchronization; no live-tested
-Cloudflare credential, automatic sync, automatic GSC remediation, Single Redirect
+Cloudflare credential, automatic GSC remediation, Single Redirect
 migration, edge analytics or general-purpose account management in this draft.
 
 Local smoke tests: php tests/cloudflare-compile.php (from plugin directory).
 Run PHP lint on every changed PHP file and test actual Cloudflare API on staging before release.
 
-Backups: ten pre-write snapshots are retained in non-autoloaded options.
+Backups: up to ten pre-write snapshots within an 8 MB total history budget,
+retained in non-autoloaded options. The latest one can be downloaded/restored.
+For other snapshots, export/review the option via WP-CLI before manual restore.
 Do not change the local inventory or the dedicated Cloudflare list during a job.
 An abandoned lease must not be cleared until no worker or Cloudflare operation is running.
+
+OPTIONAL AUTOMATIC SYNC
+After a successful manual sync, add define( 'SSI_CF_AUTO_SYNC', true );
+for hourly reconciliation of local additions. Existing local fallback must
+remain ON. Changes/deletions require manual approval unless you additionally
+set define( 'SSI_CF_AUTO_DELETE', true ); only after staging tests. Automatic
+sync refuses a remote list edited outside Insights and never blindly retries
+uncertain writes. Turn both flags off to stop automatic reconciliation.
+
+ACTIVATION CHECK
+Optionally grant Account > Mass URL Redirects > Read (not Write) to the token.
+Use Check Cloudflare rule activation and Check Cloudflare-only readiness.
+These inspect list/rule configuration, not actual HTTP delivery. Hybrid is
+recommended; do not disable local execution with unresolved/skipped rules.
+
+GSC REVIEW
+Historical _wp_old_slug candidates and published ?p=ID / ?page_id=ID matches
+are included. Query-specific candidates are not Bulk Redirect rules. Never
+redirect draft, private or ambiguous matches. Check actual target manually.

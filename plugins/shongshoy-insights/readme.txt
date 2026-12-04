@@ -57,3 +57,5 @@ Opt-in manual preview, dedicated list synchronization, asynchronous status/readb
 Read-only Search Console Table.csv review (up to 1,000 URLs), with existing mapping, media and unique published-slug candidates. No automatic creation. Download full Cloudflare preview/diff before applying.
 
 2.0.1: incremental approved sync queue, bounded asynchronous batches, destination checks, versioned snapshots, empty rollback, read retries and conflict detection. Local fallback must stay on during mutations.
+
+Optional hourly auto-reconciliation (explicit wp-config flags), remote-rule activation/readiness checks, historical slug and post-ID 404 candidates. Backups have an aggregate 8 MB budget.
