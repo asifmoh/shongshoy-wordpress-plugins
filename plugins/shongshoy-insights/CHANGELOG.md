@@ -1,3 +1,9 @@
+# 2.0.1 — Cloudflare incremental synchronization (development)
+
+- Replace full list PUT with queued POST/DELETE batches, per-batch readback, bounded read retries, preflight destination verification and fail-closed unknown writes.
+- Retain ten bounded pre-write snapshots, support empty-list rollback, require origin fallback for changes.
+- Raise bounded inventory limit to 8,000 entries with 4 MB job budget. No frontend API calls.
+
 # 2.0.0 — Cloudflare Edition (draft)
 
 - Add an administrator-only, opt-in Cloudflare Bulk Redirect manager with preview, bounded exact-rule conversion, protected API constants, explicit replacement, asynchronous operation tracking, readback and backup/rollback.

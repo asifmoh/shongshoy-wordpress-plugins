@@ -56,6 +56,7 @@ final class SSI_Plugin {
 		if ( $admin_screen || $worker ) {
 			SSI_Link_Scan::boot();
 			SSI_Scheduler::boot();
+			SSI_Cloudflare_Redirects::boot_worker();
 			SSI_Maintenance::boot();
 			SSI_Error_Transfer::boot();
 		}
@@ -99,6 +100,7 @@ final class SSI_Plugin {
 		SSI_Link_Scan::stop();
 		SSI_Maintenance::stop();
 		SSI_Error_Transfer::stop();
+		SSI_Cloudflare_Redirects::stop_worker();
 		delete_option( 'ssi_daily_sync_lock' );
 	}
 }

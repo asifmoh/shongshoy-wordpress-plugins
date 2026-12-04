@@ -1,6 +1,7 @@
 <?php
 // Standalone deterministic tests, no WordPress boot or Cloudflare credentials.
 // Run: php tests/cloudflare-compile.php
+if ( PHP_SAPI !== 'cli' ) { http_response_code( 404 ); exit; }
 define( 'ABSPATH', __DIR__ );
 class WP_Error {
 	public function __construct( $code, $message ) {}
@@ -61,4 +62,11 @@ rewind( $f );
 $r = SSI_CF_GSC_Review::parse( $f );
 fclose( $f );
 check( 2 === count( $r ) && '' === $r[1]['last_crawled'], 'GSC CSV BOM, deduplication and date validation' );
-echo "Cloudflare compile and GSC parser tests passed.\n";
+$a = array( 'old' => array( 'redirect' => array( 'target_url' => 'old' ) ), 'unchanged' => array( 'redirect' => array( 'target_url' => 'same' ) ) );
+$b = array( 'old' => array( 'redirect' => array( 'target_url' => 'new' ) ), 'unchanged' => $a['unchanged'], 'new' => array( 'redirect' => array( 'target_url' => 'added' ) ) );
+$d = SSI_Cloudflare_Redirects::delta( $a, $b, array( 'old' => 'id1', 'unchanged' => 'id2' ) );
+check( 1 === count( $d['remove'] ) && 2 === count( $d['add'] ) && isset( $d['remove']['old'] ), 'incremental change and addition' );
+$d = SSI_Cloudflare_Redirects::delta( $a, array(), array( 'old' => 'id1', 'unchanged' => 'id2' ) );
+check( 2 === count( $d['remove'] ) && ! $d['add'], 'empty rollback diff' );
+check( is_wp_error( SSI_Cloudflare_Redirects::delta( $a, array(), array() ) ), 'missing remote ID rejected' );
+echo "Cloudflare compile, delta and GSC parser tests passed.\n";

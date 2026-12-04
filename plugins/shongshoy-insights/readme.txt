@@ -3,7 +3,7 @@ Contributors: shongshoy
 Tags: redirects, broken links, site health, technical SEO, maintenance
 Requires at least: 6.5
 Requires PHP: 8.0
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -55,3 +55,5 @@ The Database Maintenance screen inventories Insights-owned tables. Clear Insight
 Opt-in manual preview, dedicated list synchronization, asynchronous status/readback and guarded backup/rollback. See docs/cloudflare-setup.txt. Existing local engine remains unchanged.
 
 Read-only Search Console Table.csv review (up to 1,000 URLs), with existing mapping, media and unique published-slug candidates. No automatic creation. Download full Cloudflare preview/diff before applying.
+
+2.0.1: incremental approved sync queue, bounded asynchronous batches, destination checks, versioned snapshots, empty rollback, read retries and conflict detection. Local fallback must stay on during mutations.

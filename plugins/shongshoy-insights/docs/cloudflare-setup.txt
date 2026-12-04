@@ -1,4 +1,4 @@
-SHONGSHOY INSIGHTS 2.0.0 — CLOUDFLARE REDIRECT SETUP (DRAFT)
+SHONGSHOY INSIGHTS 2.0.1 — CLOUDFLARE REDIRECT SETUP (DRAFT)
 
 1. Back up WordPress and export the existing Insights redirect CSV/JSON.
    Do not deactivate the local redirect engine yet. Test on a staging copy
@@ -25,15 +25,19 @@ SHONGSHOY INSIGHTS 2.0.0 — CLOUDFLARE REDIRECT SETUP (DRAFT)
    Download full preview / diff JSON before applying.
    Only approved exact path-version-2 301/302/307/308 rules are eligible.
    Prefix, regex, 410/451, ambiguous encoding and suspected chains stay local.
-   Limit: 2,000 edge entries per inventory, four entries per local rule
+   Limit: 8,000 edge entries per inventory (and 4 MB serialized job budget), four entries per local rule
    (www and bare host, with and without trailing slash; no scheme means both).
    If a limit is exceeded, STOP. No truncation or partial write is allowed.
-6. Apply only after confirming the dedicated list's replacement. This
-   replaces all items in THAT list, not account rulesets. Never manually
+6. Apply only after confirming the dedicated list's diff. This queues
+   incremental POST/DELETE batches of up to 100 items. Changed sources
+   require removal and re-addition; keep the local fallback ON. Never manually
    edit the list concurrently. A pre-write snapshot is stored in a
    non-autoloaded option; download the JSON backup after every change.
-   Click Check operation until verified; this checks asynchronous operation
-   status and remote list readback, not live HTTP response. No auto retries.
+   The WP-Cron worker validates each added destination, submits one batch,
+   polls and verifies inventory readback. Read failures retry with bounded
+   backoff. Uncertain writes pause and never retry blindly. Use a real server
+   cron invoking wp cron event run --due-now regularly if WP-Cron is disabled.
+   Check operation can advance a due job manually. Large lists may take time.
    If the outcome is uncertain, check the Cloudflare dashboard and avoid
    re-submitting. If an unknown state cannot be resolved, use the emergency
    procedure below, not repeated API writes.
@@ -65,14 +69,14 @@ SHONGSHOY INSIGHTS 2.0.0 — CLOUDFLARE REDIRECT SETUP (DRAFT)
    The review tool never creates redirects, calls Cloudflare or probes URLs.
    Exact-slug lookup is bounded; unmatched or unprocessed rows remain review-only.
 10. Rollback: re-enable the local redirect engine before disabling the edge
-    rule. Download the backup. Restore previous non-empty snapshot only
-    when remote inventory still matches the previous write. For an empty
-    prior list, disable the edge rule and clear the dedicated list manually.
+    rule. Download the backup. Restore previous snapshot (including empty) only
+    when remote inventory still matches the previous write. An empty prior list is restored using incremental deletions.
     Never clear unrelated lists. For an unresolved unknown operation, first
     confirm in Cloudflare that no operation is running, disable the managed
     edge rule if necessary, restore the local engine, export the remote list
     and inspect the backup. Only then an administrator with WP-CLI may run
     wp option delete ssi_cf_redirect_operation
+    wp option delete ssi_cf_redirect_lease
     This clears local operation tracking, not any Cloudflare data.
     Make a new preview and reconcile before reactivating.
 11. Uninstall/deactivation does not delete the Cloudflare list. Disable the
@@ -83,9 +87,13 @@ https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/create-api
 https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/how-it-works/
 https://developers.cloudflare.com/api/resources/rules/subresources/lists/subresources/items/methods/update/
 
-Release scope: opt-in manual Bulk Redirect synchronization; no live-tested
+Release scope: opt-in approved incremental Bulk Redirect synchronization; no live-tested
 Cloudflare credential, automatic sync, automatic GSC remediation, Single Redirect
 migration, edge analytics or general-purpose account management in this draft.
 
 Local smoke tests: php tests/cloudflare-compile.php (from plugin directory).
 Run PHP lint on every changed PHP file and test actual Cloudflare API on staging before release.
+
+Backups: ten pre-write snapshots are retained in non-autoloaded options.
+Do not change the local inventory or the dedicated Cloudflare list during a job.
+An abandoned lease must not be cleared until no worker or Cloudflare operation is running.

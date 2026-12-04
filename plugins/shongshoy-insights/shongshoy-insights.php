@@ -3,7 +3,7 @@
  * Plugin Name: Shongshoy Insights
  * Plugin URI: https://www.shongshoy.com/
  * Description: Technical maintenance, origin HTTP errors, link health and redirect management.
- * Version: 2.0.0
+ * Version: 2.0.1
  * Author: Shongshoy
  * Text Domain: shongshoy-insights
  * Requires at least: 6.5
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SSI_VERSION', '2.0.0' );
+define( 'SSI_VERSION', '2.0.1' );
 define( 'SSI_DB_VERSION', '6' );
 define( 'SSI_FILE', __FILE__ );
 define( 'SSI_DIR', plugin_dir_path( __FILE__ ) );
