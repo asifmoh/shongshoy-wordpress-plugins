@@ -365,6 +365,8 @@ final class SSI_Cloudflare_Redirects {
 			wp_clear_scheduled_hook( self::RECONCILE );
 		}
 		$s = self::state();
+		$lease = get_option( self::LEASE, array() );
+		if ( ! empty( $lease['time'] ) && (int) $lease['time'] < time() - 1800 ) { return; }
 		if ( in_array( $s['status'] ?? '', array( 'queued', 'validating', 'pending', 'verifying', 'retry' ), true ) && ! wp_next_scheduled( self::WORK ) ) {
 			wp_schedule_single_event( max( time() + 10, (int) ( $s['next_at'] ?? 0 ) ), self::WORK );
 		}
@@ -719,6 +721,20 @@ final class SSI_Cloudflare_Redirects {
 		check_admin_referer( 'ssi_cf_redirects' );
 		$action = is_string( $_POST['operation'] ?? null ) ? $_POST['operation'] : '';
 		$c = self::config();
+		if ( 'recover_lease' === $action ) {
+			$result = SSI_DB::with_lock( 'cf_lease', static function () {
+				$l = get_option( self::LEASE, array() );
+				if ( '1' !== ( $_POST['confirm'] ?? '' ) || empty( $l['time'] ) || (int) $l['time'] >= time() - 1800 ) {
+					return self::fail( 'Lease is not expired, or recovery was not confirmed.' );
+				}
+				if ( ! delete_option( self::LEASE ) ) { return self::fail( 'Could not clear expired lease.' ); }
+				return 'Expired lease cleared. Inspect job state; do not replay uncertain writes.';
+			} );
+			self::ensure_worker();
+			set_transient( 'ssi_cf_notice_' . get_current_user_id(), array( 'error' => is_wp_error( $result ), 'message' => is_wp_error( $result ) ? $result->get_error_message() : $result ), MINUTE_IN_SECONDS );
+			wp_safe_redirect( admin_url( 'admin.php?page=' . self::PAGE ) );
+			exit;
+		}
 		if ( ! is_wp_error( $c ) && 'backup' === $action ) {
 			$b = self::backup();
 			if ( ( $b['identity'] ?? '' ) !== self::identity( $c ) || ! is_array( $b['items'] ?? null ) ) {
@@ -832,6 +848,7 @@ final class SSI_Cloudflare_Redirects {
 		echo '<div class="wrap"><h1>Shongshoy Insights — Cloudflare Redirects</h1>';
 		echo '<p>Preview-first, incremental background synchronization of approved exact redirects. No API requests are made on ordinary visitor traffic.</p>';
 		SSI_CF_GSC_Review::form();
+		SSI_CF_Analytics::render();
 		if ( is_array( $n ) ) {
 			echo '<div class="notice notice-' . ( $n['error'] ? 'error' : 'success' ) . '"><p>' . esc_html( $n['message'] ) . '</p></div>';
 		}
@@ -844,6 +861,11 @@ final class SSI_Cloudflare_Redirects {
 		echo '<p>Local/edge state: ' . ( SSI_Settings::get( 'redirects_enabled' ) ? 'Origin fallback enabled (Hybrid when edge rule is active)' : 'Origin execution disabled (edge activation must be verified)' ) . '. Automatic sync: ' . ( defined( 'SSI_CF_AUTO_SYNC' ) && true === SSI_CF_AUTO_SYNC ? 'ON (hourly)' : 'OFF' ) . '. Local changes: ' . ( get_option( self::DIRTY, '0' ) === '1' ? 'pending review' : 'no tracked edits' ) . '.</p>';
 		self::button( 'activation', 'Check Cloudflare rule activation' );
 		self::button( 'readiness', 'Check Cloudflare-only readiness' );
+		$lease = get_option( self::LEASE, array() );
+		if ( ! empty( $lease['time'] ) && (int) $lease['time'] < time() - 1800 ) {
+			echo '<p>Expired worker lease. Confirm no worker or Cloudflare operation is still running before recovery.</p>';
+			self::button( 'recover_lease', 'Clear expired local worker lease', true );
+		}
 		if ( ! empty( $s['message'] ) ) {
 			echo '<p>' . esc_html( $s['message'] ) . '</p>';
 		}

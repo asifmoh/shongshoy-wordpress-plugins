@@ -59,3 +59,5 @@ Read-only Search Console Table.csv review (up to 1,000 URLs), with existing mapp
 2.0.1: incremental approved sync queue, bounded asynchronous batches, destination checks, versioned snapshots, empty rollback, read retries and conflict detection. Local fallback must stay on during mutations.
 
 Optional hourly auto-reconciliation (explicit wp-config flags), remote-rule activation/readiness checks, historical slug and post-ID 404 candidates. Backups have an aggregate 8 MB budget.
+
+Optional zone analytics summary using a separate Zone Analytics Read token, with 15-minute refresh limit. Stale lease recovery and external edge check script are included.

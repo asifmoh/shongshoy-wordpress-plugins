@@ -89,7 +89,7 @@ https://developers.cloudflare.com/api/resources/rules/subresources/lists/subreso
 
 Release scope: opt-in approved incremental Bulk Redirect synchronization; no live-tested
 Cloudflare credential, automatic GSC remediation, Single Redirect
-migration, edge analytics or general-purpose account management in this draft.
+migration, per-rule edge hit attribution or general-purpose account management in this draft.
 
 Local smoke tests: php tests/cloudflare-compile.php (from plugin directory).
 Run PHP lint on every changed PHP file and test actual Cloudflare API on staging before release.
@@ -135,3 +135,13 @@ python3 verify-edge.py ssi-cloudflare-preview.json --scheme both --limit 40 --of
 Repeat with successive offsets. This checks status, Location and available
 edge/origin headers; it does not follow redirects or modify anything.
 Check query variants, final target status and rule priority separately.
+
+OPTIONAL HTTP ANALYTICS
+Create a separate read-only token with Zone > Analytics > Read restricted
+solely to shongshoy.com. Add to wp-config.php:
+define( 'SSI_CF_ZONE_ID', 'YOUR_ZONE_ID' );
+define( 'SSI_CF_ANALYTICS_TOKEN', 'YOUR_ANALYTICS_READ_TOKEN' );
+Use Refresh 24-hour Cloudflare analytics on the Cloudflare Redirects screen.
+The dashboard caches aggregate edge status, cache status and optionally
+origin status. Refresh at most every 15 minutes. No per-rule hit attribution
+or raw request logs. Counts may be sampled; missing fields are unavailable.
