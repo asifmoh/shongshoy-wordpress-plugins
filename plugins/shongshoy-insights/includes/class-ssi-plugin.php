@@ -60,6 +60,7 @@ final class SSI_Plugin {
 			SSI_Error_Transfer::boot();
 		}
 		if ( $admin_screen ) {
+			SSI_Cloudflare_Redirects::boot();
 			SSI_Redirect_Importer::boot();
 			SSI_Redirect_Transfer::boot();
 			SSI_Link_Editor::boot();

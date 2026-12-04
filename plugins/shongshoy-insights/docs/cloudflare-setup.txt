@@ -1,0 +1,83 @@
+SHONGSHOY INSIGHTS 2.0.0 — CLOUDFLARE REDIRECT SETUP (DRAFT)
+
+1. Back up WordPress and export the existing Insights redirect CSV/JSON.
+   Do not deactivate the local redirect engine yet. Test on a staging copy
+   that cannot accidentally write to the production Cloudflare account.
+2. In Cloudflare Account Home > Bulk Redirects, create a NEW empty redirect
+   list named ssi_shongshoy_redirects. Set its description EXACTLY to:
+   Managed by Shongshoy Insights
+   Do not reuse a shared list. Get its 32-character ID and account ID.
+   If a previous legacy list is active, preserve it until you have tested
+   the new list, then resolve overlapping sources and rule priority.
+3. Create an API token (My Profile > API Tokens > Custom token).
+   Permission: Account > Account Filter Lists > Edit. Restrict resources
+   to the one relevant account. Do not use a Global API Key.
+   No Rulesets, DNS, Workers or Analytics write permission is needed.
+4. Via your hosting file manager, put these three constants in wp-config.php
+   before the "stop editing" line, replacing the example values:
+   define( 'SSI_CF_ACCOUNT_ID', 'YOUR_ACCOUNT_ID' );
+   define( 'SSI_CF_REDIRECT_LIST_ID', 'YOUR_LIST_ID' );
+   define( 'SSI_CF_API_TOKEN', 'YOUR_LIMITED_TOKEN' );
+   Do not commit wp-config.php, put secrets in chat or expose them in logs.
+   Protect wp-config.php and use a server-side secret if available.
+5. In WordPress go to Tools > Insights Cloudflare. Click Preview and check
+   connection. Inspect the counts, existing local rules and skipped rules.
+   Only approved exact path-version-2 301/302/307/308 rules are eligible.
+   Prefix, regex, 410/451, ambiguous encoding and suspected chains stay local.
+   Limit: 2,000 edge entries per inventory, four entries per local rule
+   (www and bare host, with and without trailing slash; no scheme means both).
+   If a limit is exceeded, STOP. No truncation or partial write is allowed.
+6. Apply only after confirming the dedicated list's replacement. This
+   replaces all items in THAT list, not account rulesets. Never manually
+   edit the list concurrently. A pre-write snapshot is stored in a
+   non-autoloaded option; download the JSON backup after every change.
+   Click Check operation until verified; this checks asynchronous operation
+   status and remote list readback, not live HTTP response. No auto retries.
+   If the outcome is uncertain, check the Cloudflare dashboard and avoid
+   re-submitting. If an unknown state cannot be resolved, use the emergency
+   procedure below, not repeated API writes.
+7. In Cloudflare, activate a Bulk Redirect Rule selecting this list. Use:
+   (http.host in {"shongshoy.com" "www.shongshoy.com"} and http.request.method in {"GET" "HEAD"} and http.request.full_uri in $ssi_shongshoy_redirects)
+   Key: http.request.full_uri
+   Ensure both hostnames are proxied, and review existing redirect rule
+   ordering and URL normalization. Do not change global normalization
+   blindly. Keep unrelated rules and lists intact.
+8. Test actual HTTP requests from outside WordPress. Example:
+   curl -sS -I 'https://www.shongshoy.com/OLD-PATH/'
+   curl -sS -I 'https://shongshoy.com/OLD-PATH'
+   curl -sS -I 'http://www.shongshoy.com/OLD-PATH'
+   Compare Location/status with the original inventory; test Bengali
+   encoded paths (including lowercase/uppercase percent escapes), English,
+   trailing slashes, query preservation/drop and external media targets.
+   Check final destination HTTP status and redirect chain independently.
+   Test nonmatching URL, POST, login/admin routes, and 404 monitoring.
+   Do NOT turn off the whole origin engine when skipped rules exist.
+   Even with zero skips, only turn it off after all meaningful variants
+   and destinations pass. Keep the existing local rules as backup.
+9. For later additions/edits/deletions: use existing Insights Redirects UI,
+   then generate a fresh Preview, Apply, Check operation and test live.
+   Changes are not automatically published to Cloudflare in this release.
+   Google Search Console report is not a trusted redirect mapping; review
+   candidates and add confirmed source/destination rules first.
+10. Rollback: re-enable the local redirect engine before disabling the edge
+    rule. Download the backup. Restore previous non-empty snapshot only
+    when remote inventory still matches the previous write. For an empty
+    prior list, disable the edge rule and clear the dedicated list manually.
+    Never clear unrelated lists. For an unresolved unknown operation, first
+    confirm in Cloudflare that no operation is running, disable the managed
+    edge rule if necessary, restore the local engine, export the remote list
+    and inspect the backup. Only then an administrator with WP-CLI may run
+    wp option delete ssi_cf_redirect_operation
+    This clears local operation tracking, not any Cloudflare data.
+    Make a new preview and reconcile before reactivating.
+11. Uninstall/deactivation does not delete the Cloudflare list. Disable the
+    edge rule separately if needed. No Cloudflare API requests on frontend.
+
+Official docs:
+https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/create-api/
+https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/how-it-works/
+https://developers.cloudflare.com/api/resources/rules/subresources/lists/subresources/items/methods/update/
+
+Release scope: opt-in manual Bulk Redirect synchronization; no live-tested
+Cloudflare credential, automatic sync, GSC matching, Single Redirect
+migration, edge analytics or general-purpose account management in this draft.

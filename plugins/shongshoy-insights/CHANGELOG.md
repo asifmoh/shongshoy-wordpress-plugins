@@ -1,3 +1,9 @@
+# 2.0.0 — Cloudflare Edition (draft)
+
+- Add an administrator-only, opt-in Cloudflare Bulk Redirect manager with preview, bounded exact-rule conversion, protected API constants, explicit replacement, asynchronous operation tracking, readback and backup/rollback.
+- Keep unsupported rules and existing local engine unchanged; no automatic edge activation or frontend API calls.
+- Add setup and cutover instructions in docs/cloudflare-setup.txt. Live API and staging validation remain required.
+
 # Shongshoy Insights Changelog
 
 ## 1.3.1 - 2026-12-03
