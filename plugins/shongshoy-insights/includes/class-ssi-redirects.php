@@ -159,7 +159,7 @@ final class SSI_Redirects {
 			self::$writing = true;
 			try {
 				$result = $callback();
-				if ( true === $result ) {
+				if ( ! is_wp_error( $result ) && false !== $result ) {
 					SSI_Cloudflare_Redirects::mark_dirty();
 				}
 				return $result;

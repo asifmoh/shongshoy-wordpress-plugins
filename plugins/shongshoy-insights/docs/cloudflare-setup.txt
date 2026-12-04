@@ -118,3 +118,20 @@ GSC REVIEW
 Historical _wp_old_slug candidates and published ?p=ID / ?page_id=ID matches
 are included. Query-specific candidates are not Bulk Redirect rules. Never
 redirect draft, private or ambiguous matches. Check actual target manually.
+
+BACKGROUND READBACK
+The worker reads one Cloudflare inventory page per scheduled step, with a
+persisted cursor and final list metadata verification. Manual preview still
+uses bounded synchronous pagination and can stop if the API is slow.
+For a paused conflict/unknown job, confirm there is no active Cloudflare
+operation, then use Abandon paused local job. This does not change remote
+items. Rollback of a partial job is allowed only if its current remote
+inventory exactly matches a recorded intermediate digest. If it does not,
+reconcile manually; do not overwrite external changes.
+
+EXTERNAL LIVE CHECK (optional)
+Download the full preview/diff JSON. On your computer run:
+python3 verify-edge.py ssi-cloudflare-preview.json --scheme both --limit 40 --offset 0
+Repeat with successive offsets. This checks status, Location and available
+edge/origin headers; it does not follow redirects or modify anything.
+Check query variants, final target status and rule priority separately.
