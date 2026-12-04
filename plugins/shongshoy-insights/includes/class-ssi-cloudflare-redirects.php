@@ -689,7 +689,63 @@ final class SSI_Cloudflare_Redirects {
 		}
 		$rules = $r['result']['rules'] ?? array();
 		$matching = array();
-		$expression = '(http.host in {"shongshoy.com" "www.shongshoy.com"} and http.request.method in {"GET" "HEAD"} and http.request.full_uri in 
+		$expression = '(http.host in {"shongshoy.com" "www.shongshoy.com"} and http.request.method in {"GET" "HEAD"} and http.request.full_uri in ' . chr( 36 ) . self::LIST_NAME . ')';
+		foreach ( $rules as $rule ) {
+			$from = $rule['action_parameters']['from_list'] ?? array();
+			if ( self::LIST_NAME !== ( $from['name'] ?? '' ) || 'redirect' !== ( $rule['action'] ?? '' ) || true !== ( $rule['enabled'] ?? true ) ) {
+				continue;
+			}
+			$matching[] = $rule;
+		}
+		if ( 1 !== count( $matching ) ) {
+			return self::fail( 'Expected exactly one enabled Bulk Redirect Rule for the dedicated list.' );
+		}
+		$rule = $matching[0];
+		$clean = static fn( $v ) => preg_replace( '/[\s()]+/', '', $v );
+		if ( 'http.request.full_uri' !== ( $rule['action_parameters']['from_list']['key'] ?? '' ) || $clean( $expression ) !== $clean( $rule['expression'] ?? '' ) ) {
+			return self::fail( 'Managed rule expression or key differs from the documented safe configuration.' );
+		}
+		return 'An enabled matching Bulk Redirect Rule was found. Other rules may still take precedence; test actual edge responses.';
+	}
+	private static function readiness( $c ) {
+		$s = self::state();
+		if ( self::busy( $s ) ) {
+			return self::fail( 'A job is unresolved; cutover is not ready.' );
+		}
+		$p = self::plan( $c );
+		if ( is_wp_error( $p ) ) {
+			return $p;
+		}
+		if ( ! $p['items'] ) {
+			return self::fail( 'No eligible edge entries.' );
+		}
+		if ( array_sum( $p['diff'] ) || $p['skipped'] ) {
+			return self::fail( 'Cloudflare-only is not ready: inventory differs or local-only rules remain. Keep Hybrid fallback on.' );
+		}
+		$active = self::check_activation( $c );
+		if ( is_wp_error( $active ) ) {
+			return $active;
+		}
+		return 'Inventory and configured activation match. Before manually disabling local execution, verify all relevant HTTP variants and final destinations. No settings have changed.';
+	}
+	private static function abandon( $c, array $s ) {
+		if ( ! self::busy( $s ) || ( $s['identity'] ?? '' ) !== self::identity( $c ) || '1' !== ( $_POST['confirm'] ?? '' ) ) {
+			return self::fail( 'Confirm the paused job recovery first.' );
+		}
+		if ( ! empty( $s['operation'] ) ) {
+			$r = self::request( $c, 'GET', '/bulk_operations/' . $s['operation'] );
+			if ( is_wp_error( $r ) || ! in_array( $r['result']['status'] ?? '', array( 'completed', 'failed' ), true ) ) {
+				return self::fail( 'A Cloudflare operation may still be running. Do not discard the job.' );
+			}
+		}
+		$s['status'] = 'abandoned';
+		$s['message'] = 'Local job abandoned by administrator. Remote items were not changed. Review preview or restore a matching snapshot.';
+		unset( $s['validate'], $s['add'], $s['remove'] );
+		delete_option( self::SCAN );
+		self::save_option( self::DIRTY, '1' );
+		return self::save_state( $s );
+	}
+	private static function check( $c ) {
 		$s = self::state();
 		if ( ( $s['identity'] ?? '' ) !== self::identity( $c ) || ! self::busy( $s ) ) {
 			return self::fail( 'No pending operation for this list.' );
@@ -897,245 +953,6 @@ final class SSI_Cloudflare_Redirects {
 				echo '<p>Only abandon after confirming in Cloudflare that no operation is still running.</p>';
 				self::button( 'abandon', 'Abandon paused local job (no remote write)', true );
 			}
-		}
-		self::button( 'backup', 'Download last pre-write JSON backup' );
-		if ( ! self::busy( $s ) ) {
-			self::button( 'rollback', 'Restore previous snapshot (including empty)', true );
-		}
-		echo '<p>Activation of the Bulk Redirect Rule, edge HTTP testing and emergency disable remain explicit Cloudflare dashboard actions. See <code>docs/cloudflare-setup.txt</code>.</p></div>';
-	}
-}
- . self::LIST_NAME . ')';
-		foreach ( $rules as $rule ) {
-			$from = $rule['action_parameters']['from_list'] ?? array();
-			if ( self::LIST_NAME !== ( $from['name'] ?? '' ) || 'redirect' !== ( $rule['action'] ?? '' ) || true !== ( $rule['enabled'] ?? true ) ) {
-				continue;
-			}
-			$matching[] = $rule;
-		}
-		if ( 1 !== count( $matching ) ) {
-			return self::fail( 'Expected exactly one enabled Bulk Redirect Rule for the dedicated list.' );
-		}
-		$rule = $matching[0];
-		$clean = static fn( $v ) => preg_replace( '/[\s()]+/', '', $v );
-		if ( 'http.request.full_uri' !== ( $rule['action_parameters']['from_list']['key'] ?? '' ) || $clean( $expression ) !== $clean( $rule['expression'] ?? '' ) ) {
-			return self::fail( 'Managed rule expression or key differs from the documented safe configuration.' );
-		}
-		return 'An enabled matching Bulk Redirect Rule was found. Other rules may still take precedence; test actual edge responses.';
-	}
-	private static function readiness( $c ) {
-		$s = self::state();
-		if ( self::busy( $s ) ) {
-			return self::fail( 'A job is unresolved; cutover is not ready.' );
-		}
-		$p = self::plan( $c );
-		if ( is_wp_error( $p ) ) {
-			return $p;
-		}
-		if ( ! $p['items'] ) {
-			return self::fail( 'No eligible edge entries.' );
-		}
-		if ( array_sum( $p['diff'] ) || $p['skipped'] ) {
-			return self::fail( 'Cloudflare-only is not ready: inventory differs or local-only rules remain. Keep Hybrid fallback on.' );
-		}
-		$active = self::check_activation( $c );
-		if ( is_wp_error( $active ) ) {
-			return $active;
-		}
-		return 'Inventory and configured activation match. Before manually disabling local execution, verify all relevant HTTP variants and final destinations. No settings have changed.';
-	}
-	private static function abandon( $c, array $s ) {
-		if ( ! self::busy( $s ) || ( $s['identity'] ?? '' ) !== self::identity( $c ) || '1' !== ( $_POST['confirm'] ?? '' ) ) {
-			return self::fail( 'Confirm the paused job recovery first.' );
-		}
-		if ( ! empty( $s['operation'] ) ) {
-			$r = self::request( $c, 'GET', '/bulk_operations/' . $s['operation'] );
-			if ( is_wp_error( $r ) || ! in_array( $r['result']['status'] ?? '', array( 'completed', 'failed' ), true ) ) {
-				return self::fail( 'A Cloudflare operation may still be running. Do not discard the job.' );
-			}
-		}
-		$s['status'] = 'abandoned';
-		$s['message'] = 'Local job abandoned by administrator. Remote items were not changed. Review preview or restore a matching snapshot.';
-		unset( $s['validate'], $s['add'], $s['remove'] );
-		delete_option( self::SCAN );
-		self::save_option( self::DIRTY, '1' );
-		return self::save_state( $s );
-	}
-	private static function check( $c ) {
-		$s = self::state();
-		if ( ( $s['identity'] ?? '' ) !== self::identity( $c ) || ! self::busy( $s ) ) {
-			return self::fail( 'No pending operation for this list.' );
-		}
-		if ( in_array( $s['status'], array( 'unknown', 'submitting' ), true ) ) {
-			$r = self::remote( $c );
-			if ( is_wp_error( $r ) ) {
-				return $r;
-			}
-			if ( ! isset( $s['batch_expected'] ) || ! hash_equals( $s['batch_expected'], self::digest( $r ) ) ) {
-				return self::fail( 'Unknown write not proven successful. Inspect Cloudflare and follow recovery instructions.' );
-			}
-			$s['status'] = 'verifying';
-			$s['next_at'] = time() + 10;
-			$s['attempts'] = 0;
-			$ok = self::save_state( $s );
-			return is_wp_error( $ok ) ? $ok : 'Unknown batch matches readback. Verification queued.';
-		}
-		if ( 'conflict' === $s['status'] ) {
-			return self::fail( 'Conflict requires operator review; see recovery instructions.' );
-		}
-		$r = self::step( $c );
-		return is_wp_error( $r ) ? $r : 'Job step checked; refresh the dashboard for progress.';
-	}
-	public static function handle() {
-		if ( ! current_user_can( 'manage_options' ) || 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) {
-			wp_die( 'Administrator permission required.', '', array( 'response' => 403 ) );
-		}
-		check_admin_referer( 'ssi_cf_redirects' );
-		$action = is_string( $_POST['operation'] ?? null ) ? $_POST['operation'] : '';
-		$c = self::config();
-		if ( ! is_wp_error( $c ) && 'backup' === $action ) {
-			$b = self::backup();
-			if ( ( $b['identity'] ?? '' ) !== self::identity( $c ) || ! is_array( $b['items'] ?? null ) ) {
-				wp_die( 'No backup for the configured list.' );
-			}
-			nocache_headers();
-			header( 'Content-Type: application/json; charset=utf-8' );
-			header( 'Content-Disposition: attachment; filename="ssi-cloudflare-backup.json"' );
-			echo wp_json_encode( array_values( $b['items'] ), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES );
-			exit;
-		}
-		if ( ! is_wp_error( $c ) && 'download_preview' === $action ) {
-			$old = get_transient( 'ssi_cf_preview_' . get_current_user_id() );
-			$p = self::plan( $c );
-			if ( is_wp_error( $p ) || ! is_array( $old ) || ! hash_equals( $old['proof'], $p['proof'] ) ) {
-				wp_die( 'Preview expired or inventory changed. Generate a new preview.' );
-			}
-			nocache_headers();
-			header( 'Content-Type: application/json; charset=utf-8' );
-			header( 'Content-Disposition: attachment; filename="ssi-cloudflare-preview.json"' );
-			echo wp_json_encode( array(
-				'add' => array_values( array_diff_key( $p['items'], $p['remote'] ) ),
-				'remove' => array_values( array_diff_key( $p['remote'], $p['items'] ) ),
-				'change' => array_values( array_filter( $p['items'], static fn( $v, $k ) => isset( $p['remote'][ $k ] ) && $p['remote'][ $k ] !== $v, ARRAY_FILTER_USE_BOTH ) ),
-				'desired' => array_values( $p['items'] ),
-				'skipped' => $p['skipped'],
-			), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES );
-			exit;
-		}
-		$result = is_wp_error( $c ) ? $c : self::leased( static function () use ( $c, $action ) {
-			$s = self::state();
-			if ( 'check' === $action ) {
-				return self::check( $c );
-			}
-			if ( 'preview' === $action ) {
-				$p = self::plan( $c );
-				if ( is_wp_error( $p ) ) {
-					return $p;
-				}
-				$preview = array( 'proof' => $p['proof'], 'identity' => self::identity( $c ), 'diff' => $p['diff'], 'skipped' => $p['skipped'], 'local_count' => $p['local_count'], 'count' => count( $p['items'] ), 'sample' => array_slice( array_values( $p['items'] ), 0, 30 ) );
-				if ( ! set_transient( 'ssi_cf_preview_' . get_current_user_id(), $preview, 10 * MINUTE_IN_SECONDS ) ) {
-					return self::fail( 'Could not store preview.' );
-				}
-				return 'Preview ready. Review the counts and skipped rules before applying.';
-			}
-			if ( self::busy( $s ) ) {
-				return self::fail( 'A previous operation is unresolved. Check operation first.' );
-			}
-			if ( '1' !== ( $_POST['confirm'] ?? '' ) ) {
-				return self::fail( 'Explicit confirmation required.' );
-			}
-			if ( 'apply' === $action ) {
-				$old = get_transient( 'ssi_cf_preview_' . get_current_user_id() );
-				$p = self::plan( $c );
-				if ( is_wp_error( $p ) ) {
-					return $p;
-				}
-				if ( ! is_array( $old ) || ! hash_equals( $old['proof'], $p['proof'] ) ) {
-					return self::fail( 'Preview expired or inventory changed. Generate a new preview.' );
-				}
-				delete_transient( 'ssi_cf_preview_' . get_current_user_id() );
-				return SSI_Redirects::with_write_lock( static function () use ( $c, $p ) {
-					$now = self::local();
-					if ( is_wp_error( $now ) || self::digest( $now['items'] ) !== self::digest( $p['items'] ) || $now['skipped'] !== $p['skipped'] ) {
-						return self::fail( 'Local inventory changed. Generate a new preview.' );
-					}
-					return self::submit( $c, $p['remote'], $p['items'], 'sync', $p['remote_ids'] );
-				} );
-			}
-			if ( 'rollback' === $action ) {
-				$b = self::backup();
-				$r = self::remote( $c, $ids );
-				if ( is_wp_error( $r ) ) {
-					return $r;
-				}
-				if ( ( $b['identity'] ?? '' ) !== self::identity( $c ) || ! is_array( $b['items'] ?? null ) || ! hash_equals( $b['after'], self::digest( $r ) ) ) {
-					return self::fail( 'Rollback refused: remote inventory changed or backup is unavailable.' );
-				}
-				return self::submit( $c, $r, $b['items'], 'rollback', $ids );
-			}
-			return self::fail( 'Unknown operation.' );
-		} );
-		set_transient( 'ssi_cf_notice_' . get_current_user_id(), array( 'error' => is_wp_error( $result ), 'message' => is_wp_error( $result ) ? $result->get_error_message() : $result ), MINUTE_IN_SECONDS );
-		wp_safe_redirect( admin_url( 'admin.php?page=' . self::PAGE ) );
-		exit;
-	}
-	private static function button( $action, $label, $confirm = false ) {
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="margin:12px 0">';
-		wp_nonce_field( 'ssi_cf_redirects' );
-		echo '<input type="hidden" name="action" value="ssi_cf_redirects"><input type="hidden" name="operation" value="' . esc_attr( $action ) . '">';
-		if ( $confirm ) {
-			echo '<label><input type="checkbox" name="confirm" value="1" required> I reviewed the dedicated list and confirm these changes.</label> ';
-		}
-		submit_button( $label, $confirm ? 'primary' : 'secondary', 'submit', false );
-		echo '</form>';
-	}
-	public static function render() {
-		if ( ! current_user_can( 'manage_options' ) ) {
-			return;
-		}
-		$c = self::config();
-		$s = self::state();
-		$n = get_transient( 'ssi_cf_notice_' . get_current_user_id() );
-		delete_transient( 'ssi_cf_notice_' . get_current_user_id() );
-		echo '<div class="wrap"><h1>Shongshoy Insights — Cloudflare Redirects</h1>';
-		echo '<p>Preview-first, incremental background synchronization of approved exact redirects. No API requests are made on ordinary visitor traffic.</p>';
-		SSI_CF_GSC_Review::form();
-		if ( is_array( $n ) ) {
-			echo '<div class="notice notice-' . ( $n['error'] ? 'error' : 'success' ) . '"><p>' . esc_html( $n['message'] ) . '</p></div>';
-		}
-		if ( is_wp_error( $c ) ) {
-			echo '<p>' . esc_html( $c->get_error_message() ) . '</p></div>';
-			return;
-		}
-		echo '<p>Dedicated list: <code>' . esc_html( self::LIST_NAME ) . '</code>. Last operation: <strong>' . esc_html( $s['status'] ?? 'none' ) . '</strong>. Local engine: <strong>' . ( SSI_Settings::get( 'redirects_enabled' ) ? 'ON' : 'OFF' ) . '</strong>.</p>';
-		echo '<p>Keep the origin engine enabled until live edge tests pass. Unsupported rules remain local. Changes in the normal Redirects screen require a fresh preview and sync.</p>';
-		if ( ! empty( $s['message'] ) ) {
-			echo '<p>' . esc_html( $s['message'] ) . '</p>';
-		}
-		if ( self::busy( $s ) ) {
-			echo '<p>Remaining destination checks: ' . count( $s['validate'] ?? array() ) . '; additions: ' . count( $s['add'] ?? array() ) . '; removals: ' . count( $s['remove'] ?? array() ) . '.</p>';
-		}
-		self::button( 'preview', 'Preview and check connection' );
-		$p = get_transient( 'ssi_cf_preview_' . get_current_user_id() );
-		if ( is_array( $p ) && ( $p['identity'] ?? '' ) === self::identity( $c ) ) {
-			echo '<h2>Preview (expires in 10 minutes)</h2><p>Enabled local rules: ' . (int) $p['local_count'] . '; edge entries: ' . (int) $p['count'] . '; add: ' . (int) $p['diff']['add'] . '; change: ' . (int) $p['diff']['change'] . '; remove: ' . (int) $p['diff']['remove'] . '.</p>';
-			echo '<h3>Rules retained at origin (' . count( $p['skipped'] ) . ')</h3><ul>';
-			foreach ( $p['skipped'] as $row ) {
-				echo '<li>#' . (int) $row['id'] . ' ' . esc_html( $row['source'] . ' — ' . $row['reason'] ) . '</li>';
-			}
-			echo '</ul><h3>First 30 proposed entries</h3><table class="widefat striped"><thead><tr><th>Source</th><th>Target</th><th>Status</th></tr></thead><tbody>';
-			foreach ( $p['sample'] as $entry ) {
-				$r = $entry['redirect'];
-				echo '<tr><td>' . esc_html( $r['source_url'] ) . '</td><td>' . esc_html( $r['target_url'] ) . '</td><td>' . (int) $r['status_code'] . '</td></tr>';
-			}
-			echo '</tbody></table>';
-			self::button( 'download_preview', 'Download full preview / diff JSON' );
-			if ( ! self::busy( $s ) && ( $p['count'] || $p['diff']['remove'] ) ) {
-				self::button( 'apply', 'Queue approved changes', true );
-			}
-		}
-		if ( self::busy( $s ) ) {
-			self::button( 'check', 'Check operation / verify readback' );
 		}
 		self::button( 'backup', 'Download last pre-write JSON backup' );
 		if ( ! self::busy( $s ) ) {
