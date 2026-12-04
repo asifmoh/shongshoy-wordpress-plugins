@@ -608,7 +608,7 @@ final class SSI_Cloudflare_Redirects {
 			}
 		} else {
 			foreach ( $batch as $key => $entry ) {
-				if ( isset( $next[ $key ] ) {
+				if ( isset( $next[ $key ] ) ) {
 					return self::conflict( $s, 'Source already exists before addition.' );
 				}
 				$next[ $key ] = $entry;
