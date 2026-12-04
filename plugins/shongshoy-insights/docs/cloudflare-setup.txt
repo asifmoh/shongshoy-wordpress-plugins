@@ -20,8 +20,9 @@ SHONGSHOY INSIGHTS 2.0.0 — CLOUDFLARE REDIRECT SETUP (DRAFT)
    define( 'SSI_CF_API_TOKEN', 'YOUR_LIMITED_TOKEN' );
    Do not commit wp-config.php, put secrets in chat or expose them in logs.
    Protect wp-config.php and use a server-side secret if available.
-5. In WordPress go to Tools > Insights Cloudflare. Click Preview and check
+5. In WordPress go to Shongshoy Insights > Cloudflare Redirects. Click Preview and check
    connection. Inspect the counts, existing local rules and skipped rules.
+   Download full preview / diff JSON before applying.
    Only approved exact path-version-2 301/302/307/308 rules are eligible.
    Prefix, regex, 410/451, ambiguous encoding and suspected chains stay local.
    Limit: 2,000 edge entries per inventory, four entries per local rule
@@ -57,8 +58,12 @@ SHONGSHOY INSIGHTS 2.0.0 — CLOUDFLARE REDIRECT SETUP (DRAFT)
 9. For later additions/edits/deletions: use existing Insights Redirects UI,
    then generate a fresh Preview, Apply, Check operation and test live.
    Changes are not automatically published to Cloudflare in this release.
-   Google Search Console report is not a trusted redirect mapping; review
-   candidates and add confirmed source/destination rules first.
+   Google Search Console report is not a trusted redirect mapping. Extract
+   Table.csv from the 404 export and upload it in the Cloudflare Redirects
+   screen. Download the review CSV, validate content and HTTP 200, then add
+   confirmed source/destination rules using the existing Redirect Manager.
+   The review tool never creates redirects, calls Cloudflare or probes URLs.
+   Exact-slug lookup is bounded; unmatched or unprocessed rows remain review-only.
 10. Rollback: re-enable the local redirect engine before disabling the edge
     rule. Download the backup. Restore previous non-empty snapshot only
     when remote inventory still matches the previous write. For an empty
@@ -79,5 +84,8 @@ https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/how-it-wor
 https://developers.cloudflare.com/api/resources/rules/subresources/lists/subresources/items/methods/update/
 
 Release scope: opt-in manual Bulk Redirect synchronization; no live-tested
-Cloudflare credential, automatic sync, GSC matching, Single Redirect
+Cloudflare credential, automatic sync, automatic GSC remediation, Single Redirect
 migration, edge analytics or general-purpose account management in this draft.
+
+Local smoke tests: php tests/cloudflare-compile.php (from plugin directory).
+Run PHP lint on every changed PHP file and test actual Cloudflare API on staging before release.

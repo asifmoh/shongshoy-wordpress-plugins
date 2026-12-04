@@ -2,6 +2,7 @@
 
 - Add an administrator-only, opt-in Cloudflare Bulk Redirect manager with preview, bounded exact-rule conversion, protected API constants, explicit replacement, asynchronous operation tracking, readback and backup/rollback.
 - Keep unsupported rules and existing local engine unchanged; no automatic edge activation or frontend API calls.
+- Add read-only GSC Coverage Drilldown CSV candidate review, full diff export and deterministic compile/parser smoke tests.
 - Add setup and cutover instructions in docs/cloudflare-setup.txt. Live API and staging validation remain required.
 
 # Shongshoy Insights Changelog

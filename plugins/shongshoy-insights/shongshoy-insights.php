@@ -24,6 +24,7 @@ define( 'SSI_URL', plugin_dir_url( __FILE__ ) );
 
 spl_autoload_register( static function ( $class ) {
 	static $files = array(
+		'SSI_CF_GSC_Review' => 'class-ssi-cf-gsc-review.php',
 		'SSI_Cloudflare_Redirects' => 'class-ssi-cloudflare-redirects.php',
 		'SSI_GA4' => 'class-ssi-ga4.php',
 		'SSI_Error_Transfer' => 'class-ssi-error-transfer.php',

@@ -12,14 +12,14 @@ final class SSI_Cloudflare_Redirects {
 	const BACKUP = 'ssi_cf_redirect_backup';
 	const MAX_ITEMS = 2000;
 	const MAX_BYTES = 4000000;
-	const PAGE = 'ssi-cloudflare-redirects';
+	const PAGE = 'shongshoy-insights-cloudflare';
 
 	public static function boot() {
-		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
+		add_action( 'admin_menu', array( __CLASS__, 'menu' ), 30 );
 		add_action( 'admin_post_ssi_cf_redirects', array( __CLASS__, 'handle' ) );
 	}
 	public static function menu() {
-		add_management_page( 'Insights Cloudflare Redirects', 'Insights Cloudflare', 'manage_options', self::PAGE, array( __CLASS__, 'render' ) );
+		add_submenu_page( 'shongshoy-insights', 'Cloudflare Redirects', 'Cloudflare Redirects', 'manage_options', self::PAGE, array( __CLASS__, 'render' ) );
 	}
 	private static function fail( $message ) {
 		return new WP_Error( 'ssi_cf_redirects', $message );
@@ -152,6 +152,10 @@ final class SSI_Cloudflare_Redirects {
 			$reason = '';
 			$p = SSI_Redirect_Path::normalize( $r['source_path'] );
 			$t = $r['target_url'];
+			$validated = SSI_Redirects::validate_target( $t );
+			if ( ! is_wp_error( $validated ) ) {
+				$t = $validated;
+			}
 			$status = (int) $r['status_code'];
 			$host = strtolower( (string) wp_parse_url( $t, PHP_URL_HOST ) );
 			$preserve = 'preserve' === ( $r['query_mode'] ?? '' );
@@ -159,8 +163,10 @@ final class SSI_Cloudflare_Redirects {
 			$target_path = $same ? SSI_Redirect_Path::normalize( SSI_Redirect_Path::extract_path( $t ) ) : '';
 			if ( 'approved' !== ( $r['review_state'] ?? '' ) || 'exact' !== ( $r['match_type'] ?? '' ) || ! in_array( $status, array( 301, 302, 307, 308 ), true ) ) {
 				$reason = 'Not an approved exact HTTP redirect';
-			} elseif ( ! $p || '/' === $p || (int) ( $r['path_version'] ?? 0 ) !== 2 || ! preg_match( '~^https?://~i', $t ) || ! $host || is_wp_error( SSI_Redirects::validate_target( $t ) ) ) {
+			} elseif ( ! $p || '/' === $p || (int) ( $r['path_version'] ?? 0 ) !== 2 || ! preg_match( '~^https?://~i', $t ) || ! $host || is_wp_error( $validated ) ) {
 				$reason = 'Legacy path or invalid target';
+			} elseif ( preg_match( '~^/(?:wp-admin|wp-json|wp-login\.php|xmlrpc\.php|\.well-known)(?:/|$)~i', $p ) ) {
+				$reason = 'Protected operational path';
 			} elseif ( $preserve && ( ! $same || strpbrk( $t, '?#' ) ) ) {
 				$reason = 'Query preservation differs from local behavior';
 			} elseif ( $same && ( ! $target_path || isset( $sources[ $target_path ] ) ) ) {
@@ -233,7 +239,7 @@ final class SSI_Cloudflare_Redirects {
 		$diff['remove'] = count( array_diff_key( $r, $l['items'] ) );
 		$l['remote'] = $r;
 		$l['diff'] = $diff;
-		$l['proof'] = hash( 'sha256', self::identity( $c ) . self::digest( $r ) . self::digest( $l['items'] ) );
+		$l['proof'] = hash( 'sha256', self::identity( $c ) . self::digest( $r ) . self::digest( $l['items'] ) . wp_json_encode( $l['skipped'] ) );
 		return $l;
 	}
 	private static function save_option( $key, $value ) {
@@ -315,22 +321,39 @@ final class SSI_Cloudflare_Redirects {
 		check_admin_referer( 'ssi_cf_redirects' );
 		$action = is_string( $_POST['operation'] ?? null ) ? $_POST['operation'] : '';
 		$c = self::config();
+		if ( ! is_wp_error( $c ) && 'backup' === $action ) {
+			$b = get_option( self::BACKUP, array() );
+			if ( ( $b['identity'] ?? '' ) !== self::identity( $c ) || ! is_array( $b['items'] ?? null ) ) {
+				wp_die( 'No backup for the configured list.' );
+			}
+			nocache_headers();
+			header( 'Content-Type: application/json; charset=utf-8' );
+			header( 'Content-Disposition: attachment; filename="ssi-cloudflare-backup.json"' );
+			echo wp_json_encode( array_values( $b['items'] ), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES );
+			exit;
+		}
+		if ( ! is_wp_error( $c ) && 'download_preview' === $action ) {
+			$old = get_transient( 'ssi_cf_preview_' . get_current_user_id() );
+			$p = self::plan( $c );
+			if ( is_wp_error( $p ) || ! is_array( $old ) || ! hash_equals( $old['proof'], $p['proof'] ) ) {
+				wp_die( 'Preview expired or inventory changed. Generate a new preview.' );
+			}
+			nocache_headers();
+			header( 'Content-Type: application/json; charset=utf-8' );
+			header( 'Content-Disposition: attachment; filename="ssi-cloudflare-preview.json"' );
+			echo wp_json_encode( array(
+				'add' => array_values( array_diff_key( $p['items'], $p['remote'] ) ),
+				'remove' => array_values( array_diff_key( $p['remote'], $p['items'] ) ),
+				'change' => array_values( array_filter( $p['items'], static fn( $v, $k ) => isset( $p['remote'][ $k ] ) && $p['remote'][ $k ] !== $v, ARRAY_FILTER_USE_BOTH ) ),
+				'desired' => array_values( $p['items'] ),
+				'skipped' => $p['skipped'],
+			), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES );
+			exit;
+		}
 		$result = is_wp_error( $c ) ? $c : SSI_DB::with_lock( 'cf_redirects', static function () use ( $c, $action ) {
 			$s = self::state();
 			if ( 'check' === $action ) {
 				return self::check( $c );
-			}
-			if ( 'backup' === $action ) {
-				$b = get_option( self::BACKUP, array() );
-				if ( ( $b['identity'] ?? '' ) !== self::identity( $c ) || ! is_array( $b['items'] ?? null ) ) {
-					return self::fail( 'No backup for the configured list.' );
-				}
-				nocache_headers();
-				header( 'Content-Type: application/json; charset=utf-8' );
-				header( 'Content-Disposition: attachment; filename="ssi-cloudflare-backup.json"' );
-				echo wp_json_encode( array_values( $b['items'] ), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES );
-				// Exit outside the lock via return value is not needed: MySQL releases on connection close.
-				exit;
 			}
 			if ( 'preview' === $action ) {
 				$p = self::plan( $c );
@@ -359,7 +382,13 @@ final class SSI_Cloudflare_Redirects {
 					return self::fail( 'Preview expired or inventory changed. Generate a new preview.' );
 				}
 				delete_transient( 'ssi_cf_preview_' . get_current_user_id() );
-				return self::submit( $c, $p['remote'], $p['items'], 'sync' );
+				return SSI_Redirects::with_write_lock( static function () use ( $c, $p ) {
+					$now = self::local();
+					if ( is_wp_error( $now ) || self::digest( $now['items'] ) !== self::digest( $p['items'] ) || $now['skipped'] !== $p['skipped'] ) {
+						return self::fail( 'Local inventory changed. Generate a new preview.' );
+					}
+					return self::submit( $c, $p['remote'], $p['items'], 'sync' );
+				} );
 			}
 			if ( 'rollback' === $action ) {
 				$b = get_option( self::BACKUP, array() );
@@ -375,7 +404,7 @@ final class SSI_Cloudflare_Redirects {
 			return self::fail( 'Unknown operation.' );
 		} );
 		set_transient( 'ssi_cf_notice_' . get_current_user_id(), array( 'error' => is_wp_error( $result ), 'message' => is_wp_error( $result ) ? $result->get_error_message() : $result ), MINUTE_IN_SECONDS );
-		wp_safe_redirect( admin_url( 'tools.php?page=' . self::PAGE ) );
+		wp_safe_redirect( admin_url( 'admin.php?page=' . self::PAGE ) );
 		exit;
 	}
 	private static function button( $action, $label, $confirm = false ) {
@@ -398,6 +427,7 @@ final class SSI_Cloudflare_Redirects {
 		delete_transient( 'ssi_cf_notice_' . get_current_user_id() );
 		echo '<div class="wrap"><h1>Shongshoy Insights — Cloudflare Redirects</h1>';
 		echo '<p>Manual, preview-first synchronization of approved exact redirects. No API requests are made on ordinary visitor traffic.</p>';
+		SSI_CF_GSC_Review::form();
 		if ( is_array( $n ) ) {
 			echo '<div class="notice notice-' . ( $n['error'] ? 'error' : 'success' ) . '"><p>' . esc_html( $n['message'] ) . '</p></div>';
 		}
@@ -421,6 +451,7 @@ final class SSI_Cloudflare_Redirects {
 				echo '<tr><td>' . esc_html( $r['source_url'] ) . '</td><td>' . esc_html( $r['target_url'] ) . '</td><td>' . (int) $r['status_code'] . '</td></tr>';
 			}
 			echo '</tbody></table>';
+			self::button( 'download_preview', 'Download full preview / diff JSON' );
 			if ( ! self::busy( $s ) && $p['count'] ) {
 				self::button( 'apply', 'Apply preview to dedicated list', true );
 			}

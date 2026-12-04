@@ -53,3 +53,5 @@ The Database Maintenance screen inventories Insights-owned tables. Clear Insight
 
 == Cloudflare Redirects 2.0.0 ==
 Opt-in manual preview, dedicated list synchronization, asynchronous status/readback and guarded backup/rollback. See docs/cloudflare-setup.txt. Existing local engine remains unchanged.
+
+Read-only Search Console Table.csv review (up to 1,000 URLs), with existing mapping, media and unique published-slug candidates. No automatic creation. Download full Cloudflare preview/diff before applying.
