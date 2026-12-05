@@ -3,7 +3,7 @@ Contributors: shongshoy
 Tags: redirects, broken links, site health, technical SEO, maintenance
 Requires at least: 6.5
 Requires PHP: 8.0
-Stable tag: 1.3.1
+Stable tag: 2.0.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -49,3 +49,15 @@ The Database Maintenance screen inventories Insights-owned tables. Clear Insight
 * Preserves the existing redirect inventory through an additive schema upgrade.
 * Adds scoped prefix and regex rules, terminal responses, origin-only hit aggregation, redirect transfers and rollback.
 * Adds rendered diagnostics, bounded origin error logging and reviewed storage cleanup.
+
+
+== Cloudflare Redirects 2.0.0 ==
+Opt-in manual preview, dedicated list synchronization, asynchronous status/readback and guarded backup/rollback. See docs/cloudflare-setup.txt. Existing local engine remains unchanged.
+
+Read-only Search Console Table.csv review (up to 1,000 URLs), with existing mapping, media and unique published-slug candidates. No automatic creation. Download full Cloudflare preview/diff before applying.
+
+2.0.1: incremental approved sync queue, bounded asynchronous batches, destination checks, versioned snapshots, empty rollback, read retries and conflict detection. Local fallback must stay on during mutations.
+
+Optional hourly auto-reconciliation (explicit wp-config flags), remote-rule activation/readiness checks, historical slug and post-ID 404 candidates. Backups have an aggregate 8 MB budget.
+
+Optional zone analytics summary using a separate Zone Analytics Read token, with 15-minute refresh limit. Stale lease recovery and external edge check script are included.

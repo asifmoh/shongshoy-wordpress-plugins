@@ -56,10 +56,14 @@ final class SSI_Plugin {
 		if ( $admin_screen || $worker ) {
 			SSI_Link_Scan::boot();
 			SSI_Scheduler::boot();
+			SSI_Cloudflare_Redirects::boot_worker();
 			SSI_Maintenance::boot();
 			SSI_Error_Transfer::boot();
 		}
 		if ( $admin_screen ) {
+			SSI_Cloudflare_Redirects::boot();
+			SSI_CF_GSC_Review::boot();
+			SSI_CF_Analytics::boot();
 			SSI_Redirect_Importer::boot();
 			SSI_Redirect_Transfer::boot();
 			SSI_Link_Editor::boot();
@@ -97,6 +101,7 @@ final class SSI_Plugin {
 		SSI_Link_Scan::stop();
 		SSI_Maintenance::stop();
 		SSI_Error_Transfer::stop();
+		SSI_Cloudflare_Redirects::stop_worker();
 		delete_option( 'ssi_daily_sync_lock' );
 	}
 }

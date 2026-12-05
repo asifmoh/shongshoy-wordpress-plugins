@@ -158,7 +158,11 @@ final class SSI_Redirects {
 		return SSI_DB::with_lock( 'redirects', static function () use ( $callback ) {
 			self::$writing = true;
 			try {
-				return $callback();
+				$result = $callback();
+				if ( ! is_wp_error( $result ) && false !== $result ) {
+					SSI_Cloudflare_Redirects::mark_dirty();
+				}
+				return $result;
 			} finally {
 				self::$writing = false;
 			}

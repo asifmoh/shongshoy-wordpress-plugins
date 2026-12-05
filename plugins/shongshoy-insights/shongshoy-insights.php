@@ -3,7 +3,7 @@
  * Plugin Name: Shongshoy Insights
  * Plugin URI: https://www.shongshoy.com/
  * Description: Technical maintenance, origin HTTP errors, link health and redirect management.
- * Version: 1.3.1
+ * Version: 2.0.1
  * Author: Shongshoy
  * Text Domain: shongshoy-insights
  * Requires at least: 6.5
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SSI_VERSION', '1.3.1' );
+define( 'SSI_VERSION', '2.0.1' );
 define( 'SSI_DB_VERSION', '6' );
 define( 'SSI_FILE', __FILE__ );
 define( 'SSI_DIR', plugin_dir_path( __FILE__ ) );
@@ -24,6 +24,9 @@ define( 'SSI_URL', plugin_dir_url( __FILE__ ) );
 
 spl_autoload_register( static function ( $class ) {
 	static $files = array(
+		'SSI_CF_Analytics' => 'class-ssi-cf-analytics.php',
+		'SSI_CF_GSC_Review' => 'class-ssi-cf-gsc-review.php',
+		'SSI_Cloudflare_Redirects' => 'class-ssi-cloudflare-redirects.php',
 		'SSI_GA4' => 'class-ssi-ga4.php',
 		'SSI_Error_Transfer' => 'class-ssi-error-transfer.php',
 		'SSI_Error_Monitor' => 'class-ssi-error-monitor.php',
