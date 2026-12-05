@@ -101,7 +101,8 @@ Do not change the local inventory or the dedicated Cloudflare list during a job.
 An abandoned lease must not be cleared until no worker or Cloudflare operation is running.
 
 OPTIONAL AUTOMATIC SYNC
-After a successful manual sync, add define( 'SSI_CF_AUTO_SYNC', true );
+After a successful manual sync or Confirm matching inventory, add
+define( 'SSI_CF_AUTO_SYNC', true );
 for hourly reconciliation of local additions. Existing local fallback must
 remain ON. Changes/deletions require manual approval unless you additionally
 set define( 'SSI_CF_AUTO_DELETE', true ); only after staging tests. Automatic

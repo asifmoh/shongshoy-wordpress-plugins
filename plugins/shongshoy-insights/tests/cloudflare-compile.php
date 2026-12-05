@@ -3,12 +3,34 @@
 // Run: php tests/cloudflare-compile.php
 if ( PHP_SAPI !== 'cli' ) { http_response_code( 404 ); exit; }
 define( 'ABSPATH', __DIR__ );
+define( 'ARRAY_A', 'ARRAY_A' );
 class WP_Error {
 	public function __construct( $code, $message ) {}
 }
 function is_wp_error( $value ) { return $value instanceof WP_Error; }
 function wp_parse_url( $value, $component = -1 ) { return parse_url( $value, $component ); }
+function sanitize_title_for_query( $value ) { return $value; }
+function get_post_types( $args, $output ) { return array( 'post' ); }
+function get_post_meta( $id, $key, $single ) { return array( 'old' ); }
+function get_permalink( $post ) { return 'https://www.shongshoy.com/current/'; }
+class SSI_DB {
+	public static function table( $name ) { return $name; }
+}
+class SSI_Utils {
+	public static function is_bot_probe_path( $path ) { return false; }
+}
+class WP_Query {
+	public $posts;
+	public function __construct( $args ) {
+		$current = (object) array( 'ID' => 1, 'post_name' => 'old' );
+		$historical = (object) array( 'ID' => 2, 'post_name' => 'current' );
+		$this->posts = isset( $args['post_name__in'] )
+			? ( $GLOBALS['truncate_current_slugs'] ? array_fill( 0, $args['posts_per_page'], $current ) : array() )
+			: array( $historical );
+	}
+}
 class SSI_Redirects {
+	public static function suggested_target( $path ) { return ''; }
 	public static function validate_target( $value ) {
 		return str_starts_with( $value, 'https://www.shongshoy.com/' ) || str_starts_with( $value, 'https://assets.shongshoy.com/' )
 			? $value : new WP_Error( 'target', 'invalid target' );
@@ -45,8 +67,9 @@ $r = SSI_Cloudflare_Redirects::compile( array(
 	rule( 7, '/wp-admin', 'https://www.shongshoy.com/x/' ),
 	rule( 8, '/a%2fb', 'https://www.shongshoy.com/x/' ),
 	rule( 9, '/review', 'https://www.shongshoy.com/x/', array( 'review_state' => 'review' ) ),
+	rule( 13, '/old:article', 'https://www.shongshoy.com/x/' ),
 ) );
-check( ! is_wp_error( $r ) && ! $r['items'] && 8 === count( $r['skipped'] ), 'unsafe and unsupported rules retained locally' );
+check( ! is_wp_error( $r ) && ! $r['items'] && 9 === count( $r['skipped'] ), 'unsafe and unsupported rules retained locally, including paths whose encoding changes the match' );
 $r = SSI_Cloudflare_Redirects::compile( array(
 	rule( 10, '/old', 'https://www.shongshoy.com/final/', array( 'query_mode' => 'preserve' ) ),
 ) );
@@ -62,6 +85,21 @@ rewind( $f );
 $r = SSI_CF_GSC_Review::parse( $f );
 fclose( $f );
 check( 2 === count( $r ) && '' === $r[1]['last_crawled'], 'GSC CSV BOM, deduplication and date validation' );
+$GLOBALS['wpdb'] = new class {
+	public $last_error = '';
+	public function get_results( $query, $format ) { return array(); }
+};
+$candidates = new ReflectionMethod( SSI_CF_GSC_Review::class, 'candidates' );
+if ( PHP_VERSION_ID < 80100 ) {
+	$candidates->setAccessible( true );
+}
+$reported = array( array( 'url' => 'https://www.shongshoy.com/old/' ) );
+$GLOBALS['truncate_current_slugs'] = true;
+$r = $candidates->invoke( null, $reported );
+check( '' === $r[0]['candidate'], 'truncated current slug search cannot suggest a historical match' );
+$GLOBALS['truncate_current_slugs'] = false;
+$r = $candidates->invoke( null, $reported );
+check( 'https://www.shongshoy.com/current/' === $r[0]['candidate'], 'a complete current slug search allows a unique historical match' );
 $a = array( 'old' => array( 'redirect' => array( 'target_url' => 'old' ) ), 'unchanged' => array( 'redirect' => array( 'target_url' => 'same' ) ) );
 $b = array( 'old' => array( 'redirect' => array( 'target_url' => 'new' ) ), 'unchanged' => $a['unchanged'], 'new' => array( 'redirect' => array( 'target_url' => 'added' ) ) );
 $d = SSI_Cloudflare_Redirects::delta( $a, $b, array( 'old' => 'id1', 'unchanged' => 'id2' ) );

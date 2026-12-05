@@ -13,6 +13,7 @@ function wp_json_encode( $v, $flags = 0 ) { return json_encode( $v, $flags ); }
 function get_option( $k, $d = false ) { return $GLOBALS['opts'][$k] ?? $d; }
 function update_option( $k, $v, $autoload = false ) { $GLOBALS['opts'][$k] = $v; return true; }
 function delete_option( $k ) { unset( $GLOBALS['opts'][$k] ); return true; }
+function wp_next_scheduled( $hook ) { return false; }
 function wp_remote_retrieve_response_code( $r ) { return $r['status']; }
 function wp_remote_retrieve_body( $r ) { return json_encode( $r['body'] ); }
 function wp_safe_remote_request( $url, $args ) {
@@ -39,7 +40,14 @@ $GLOBALS['fixtures'] = array(
 	$fixture( $url, $meta ),
 );
 $scan = new ReflectionMethod( SSI_Cloudflare_Redirects::class, 'scan_remote' );
-$scan->setAccessible( true );
+$remote = new ReflectionMethod( SSI_Cloudflare_Redirects::class, 'remote' );
+$submit = new ReflectionMethod( SSI_Cloudflare_Redirects::class, 'submit' );
+$activation = new ReflectionMethod( SSI_Cloudflare_Redirects::class, 'check_activation' );
+if ( PHP_VERSION_ID < 80100 ) {
+	foreach ( array( $scan, $remote, $submit, $activation ) as $method ) {
+		$method->setAccessible( true );
+	}
+}
 $job = array( 'job_id' => 'test-job', 'current' => 'digest' );
 $ids = array();
 for ( $i = 1; $i <= 3; ++$i ) {
@@ -63,4 +71,40 @@ $args = array( $cfg, $job, 'before', &$ids );
 check( null === $scan->invokeArgs( null, $args ), 'new scan initialized' );
 check( null === $scan->invokeArgs( null, $args ), 'page staged' );
 check( is_wp_error( $scan->invokeArgs( null, $args ) ), 'concurrent remote modification rejected' );
-echo "Cloudflare mocked pagination tests passed.\n";
+
+$GLOBALS['fixtures'] = array(
+	$fixture( $url, $meta ),
+	$fixture( $url . '/items?per_page=500', array( $entry( 'one', 'd' ), $entry( 'two', 'e' ) ) ),
+	$fixture( $url, $meta2 ),
+);
+check( is_wp_error( $remote->invoke( null, $cfg ) ), 'preview rejects same-count changes during readback' );
+check( ! $GLOBALS['fixtures'], 'preview rechecks list metadata after final page' );
+$GLOBALS['fixtures'] = array(
+	$fixture( $url, $meta ),
+	$fixture( $url . '/items?per_page=500', array( $entry( 'one', 'd' ) ), '0' ),
+	$fixture( $url . '/items?per_page=500&cursor=0', array( $entry( 'two', 'e' ) ) ),
+	$fixture( $url, $meta ),
+);
+$result = $remote->invoke( null, $cfg );
+check( is_array( $result ) && 2 === count( $result ) && ! $GLOBALS['fixtures'], 'opaque cursor zero can be followed' );
+
+$GLOBALS['opts'][SSI_Cloudflare_Redirects::DIRTY] = '1';
+$result = $submit->invoke( null, $cfg, array(), array(), 'sync', array() );
+$state = get_option( SSI_Cloudflare_Redirects::STATE );
+check( is_string( $result ) && 'verified' === ( $state['status'] ?? '' ) && 'sync' === $state['kind'], 'matching inventories establish an automatic sync baseline' );
+check( '0' === get_option( SSI_Cloudflare_Redirects::DIRTY ) && ! get_option( SSI_Cloudflare_Redirects::BACKUP ), 'matching inventories clear dirty status and need no snapshot' );
+
+$rule = array(
+	'action' => 'redirect',
+	'enabled' => true,
+	'action_parameters' => array( 'from_list' => array( 'name' => SSI_Cloudflare_Redirects::LIST_NAME, 'key' => 'http.request.full_uri' ) ),
+	'expression' => '(http.host in {"shongshoy.com" "www.shongshoy.com"} and http.request.method in {"GET" "HEAD"} and http.request.full_uri in $ssi_shongshoy_redirects)',
+);
+$ruleset_url = 'https://api.cloudflare.com/client/v4/accounts/' . $cfg['account'] . '/rulesets/phases/http_request_redirect/entrypoint';
+$GLOBALS['fixtures'] = array( $fixture( $ruleset_url, array( 'rules' => array( $rule ) ) ) );
+check( is_string( $activation->invoke( null, $cfg ) ), 'documented activation rule is accepted' );
+$rule['expression'] = str_replace( '"GET"', '"G ET"', $rule['expression'] );
+$GLOBALS['fixtures'] = array( $fixture( $ruleset_url, array( 'rules' => array( $rule ) ) ) );
+check( is_wp_error( $activation->invoke( null, $cfg ) ), 'whitespace inside a rule literal changes the expression' );
+
+echo "Cloudflare mocked pagination, sync baseline and activation tests passed.\n";

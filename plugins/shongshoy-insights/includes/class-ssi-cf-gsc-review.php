@@ -145,7 +145,7 @@ final class SSI_CF_GSC_Review {
 		// Published public posts only. Bounded batched exact slug lookup, no
 		// full-table substring search, no content analysis and no HTTP probes.
 		$types = array_values( array_diff( get_post_types( array( 'public' => true ), 'names' ), array( 'attachment' ) ) );
-		$matches = $old_matches = array();
+		$matches = $old_matches = $incomplete = array();
 		$deadline = microtime( true ) + 15;
 		foreach ( array_chunk( array_values( $slugs ), 100 ) as $chunk ) {
 			if ( ! $types || microtime( true ) > $deadline ) {
@@ -158,7 +158,8 @@ final class SSI_CF_GSC_Review {
 				'suppress_filters' => true, 'lang' => '',
 			) );
 			if ( count( $q->posts ) >= 201 ) {
-				continue; // A truncated chunk is not proof of uniqueness.
+				$incomplete += array_fill_keys( $chunk, true );
+				continue;
 			}
 			foreach ( $q->posts as $post ) {
 				$matches[ $post->post_name ][] = $post;
@@ -166,7 +167,7 @@ final class SSI_CF_GSC_Review {
 		}
 		// WordPress stores historical post slugs in _wp_old_slug. Query
 		// only unresolved slugs in bounded batches; never trust a draft/private result.
-		$unmatched = array_values( array_diff_key( $slugs, $matches ) );
+		$unmatched = array_values( array_diff_key( $slugs, $matches, $incomplete ) );
 		foreach ( array_chunk( $unmatched, 50 ) as $chunk ) {
 			if ( ! $types || microtime( true ) > $deadline ) { break; }
 			$q = new WP_Query( array(
@@ -205,6 +206,10 @@ final class SSI_CF_GSC_Review {
 				continue;
 			}
 			if ( ! isset( $row['slug'] ) ) { continue; }
+			if ( isset( $incomplete[ $row['slug'] ] ) ) {
+				$row['reason'] = 'Current slug search exceeded its result limit; review manually';
+				continue;
+			}
 			$list = $matches[ $row['slug'] ] ?? array();
 			$historical = ! $list;
 			$list = $list ?: array_values( $old_matches[ $row['slug'] ] ?? array() );

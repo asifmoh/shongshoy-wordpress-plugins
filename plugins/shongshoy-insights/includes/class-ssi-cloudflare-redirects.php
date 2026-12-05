@@ -1,7 +1,7 @@
 <?php
 /**
  * Administrator-only Cloudflare Bulk Redirect list manager.
- * No frontend API calls, automatic writes, or changes to the existing local engine.
+ * Cloudflare writes are queued by an administrator or opt-in reconciliation.
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -84,10 +84,16 @@ final class SSI_Cloudflare_Redirects {
 			|| self::LIST_NAME !== ( $m['name'] ?? '' ) || self::MARKER !== ( $m['description'] ?? '' ) ) {
 			return self::fail( 'Refusing to use a list without the exact dedicated name, description and redirect type.' );
 		}
-		if ( ! isset( $m['num_items'] ) || (int) $m['num_items'] > self::MAX_ITEMS ) {
+		if ( ! is_int( $m['num_items'] ?? null ) || $m['num_items'] < 0 || ! is_string( $m['modified_on'] ?? null ) || '' === $m['modified_on'] ) {
+			return self::fail( 'Cloudflare returned incomplete list metadata.' );
+		}
+		if ( $m['num_items'] > self::MAX_ITEMS ) {
 			return self::fail( 'List is too large for this release. No changes were made.' );
 		}
 		return $m;
+	}
+	private static function inventory_matches( array $metadata, $count, $modified, array $items ) {
+		return $metadata['num_items'] === $count && $metadata['modified_on'] === $modified && count( $items ) === $count;
 	}
 	/** Canonical API payload for comparison; preserve comments in backups. */
 	private static function item( array $r, $comment = '' ) {
@@ -110,25 +116,25 @@ final class SSI_Cloudflare_Redirects {
 		if ( ! is_array( $scan ) || ( $scan['key'] ?? '' ) !== $key ) {
 			$m = self::checked_list( $c );
 			if ( is_wp_error( $m ) ) { return $m; }
-			$scan = array( 'key' => $key, 'count' => (int) $m['num_items'], 'modified' => $m['modified_on'] ?? '',
+			$scan = array( 'key' => $key, 'count' => $m['num_items'], 'modified' => $m['modified_on'],
 				'cursor' => '', 'pages' => 0, 'items' => array(), 'ids' => array(), 'stage' => 'pages' );
 			return self::save_option( self::SCAN, $scan ) ? null : self::fail( 'Could not save scan cursor.' );
 		}
 		if ( 'final' === $scan['stage'] ) {
 			$m = self::checked_list( $c );
-			if ( is_wp_error( $m ) ) { return $m; }
-			if ( (int) $m['num_items'] !== $scan['count'] || ( $m['modified_on'] ?? '' ) !== $scan['modified'] || count( $scan['items'] ) !== $scan['count'] ) {
-				delete_option( self::SCAN );
+			if ( is_wp_error( $m ) ) {
+				return $m;
+			}
+			delete_option( self::SCAN );
+			if ( ! self::inventory_matches( $m, $scan['count'], $scan['modified'], $scan['items'] ) ) {
 				return self::fail( 'Remote list changed during paginated readback.' );
 			}
-			$items = $scan['items'];
 			$ids = $scan['ids'];
-			ksort( $items, SORT_STRING );
-			delete_option( self::SCAN );
-			return $items;
+			ksort( $scan['items'], SORT_STRING );
+			return $scan['items'];
 		}
 		$cursor = $scan['cursor'];
-		$r = self::request( $c, 'GET', '/' . $c['list'] . '/items?per_page=500' . ( $cursor ? '&cursor=' . rawurlencode( $cursor ) : '' ) );
+		$r = self::request( $c, 'GET', '/' . $c['list'] . '/items?per_page=500' . ( '' !== $cursor ? '&cursor=' . rawurlencode( $cursor ) : '' ) );
 		if ( is_wp_error( $r ) ) { return $r; }
 		if ( ! is_array( $r['result'] ) ) { return self::fail( 'Unexpected list response.' ); }
 		foreach ( $r['result'] as $entry ) {
@@ -149,12 +155,12 @@ final class SSI_Cloudflare_Redirects {
 		}
 		$next = $r['result_info']['cursors']['after'] ?? '';
 		++$scan['pages'];
-		if ( ( $next && $next === $cursor ) || $scan['pages'] > 17 || count( $scan['items'] ) > self::MAX_ITEMS ) {
+		if ( ! is_string( $next ) || ( '' !== $next && $next === $cursor ) || $scan['pages'] > 17 || count( $scan['items'] ) > self::MAX_ITEMS ) {
 			delete_option( self::SCAN );
 			return self::fail( 'Remote scan exceeded cursor or inventory limits.' );
 		}
 		$scan['cursor'] = $next;
-		$scan['stage'] = $next ? 'pages' : 'final';
+		$scan['stage'] = '' !== $next ? 'pages' : 'final';
 		if ( strlen( wp_json_encode( $scan ) ) > self::MAX_BYTES ) {
 			delete_option( self::SCAN );
 			return self::fail( 'Remote scan exceeds the 4 MB storage budget.' );
@@ -172,7 +178,7 @@ final class SSI_Cloudflare_Redirects {
 		$deadline = microtime( true ) + 18;
 		for ( $page = 0; $page < 17; ++$page ) {
 			if ( microtime( true ) > $deadline ) { return self::fail( 'Remote preview exceeded the time budget. Try again when the API responds faster.' ); }
-			$r = self::request( $c, 'GET', '/' . $c['list'] . '/items?per_page=500' . ( $cursor ? '&cursor=' . rawurlencode( $cursor ) : '' ) );
+			$r = self::request( $c, 'GET', '/' . $c['list'] . '/items?per_page=500' . ( '' !== $cursor ? '&cursor=' . rawurlencode( $cursor ) : '' ) );
 			if ( is_wp_error( $r ) ) {
 				return $r;
 			}
@@ -196,15 +202,21 @@ final class SSI_Cloudflare_Redirects {
 				$items[ $key ] = self::item( $v, $entry['comment'] ?? '' );
 			}
 			$next = $r['result_info']['cursors']['after'] ?? '';
-			if ( ! $next ) {
-				// Fail closed if pagination was incomplete or the list changed during reading.
-				if ( count( $items ) !== (int) $m['num_items'] || count( $items ) > self::MAX_ITEMS ) {
+			if ( count( $items ) > self::MAX_ITEMS || ! is_string( $next ) ) {
+				break;
+			}
+			if ( '' === $next ) {
+				$final = self::checked_list( $c );
+				if ( is_wp_error( $final ) ) {
+					return $final;
+				}
+				if ( ! self::inventory_matches( $final, $m['num_items'], $m['modified_on'], $items ) ) {
 					return self::fail( 'Remote list changed or pagination was incomplete. Retry preview.' );
 				}
 				ksort( $items, SORT_STRING );
 				return $items;
 			}
-			if ( $next === $cursor || count( $items ) > self::MAX_ITEMS ) {
+			if ( $next === $cursor ) {
 				break;
 			}
 			$cursor = $next;
@@ -227,6 +239,7 @@ final class SSI_Cloudflare_Redirects {
 		foreach ( $rows as $r ) {
 			$reason = '';
 			$p = SSI_Redirect_Path::normalize( $r['source_path'] );
+			$path = SSI_Redirect_Path::url_path( $p );
 			$t = $r['target_url'];
 			$validated = SSI_Redirects::validate_target( $t );
 			if ( ! is_wp_error( $validated ) ) {
@@ -247,7 +260,7 @@ final class SSI_Cloudflare_Redirects {
 				$reason = 'Query preservation differs from local behavior';
 			} elseif ( $same && ( ! $target_path || isset( $sources[ $target_path ] ) ) ) {
 				$reason = 'Potential chain or loop; resolve locally first';
-			} elseif ( preg_match( '/%(?:25|2f|3f|23)/i', $p ) || str_contains( $p, '//' ) ) {
+			} elseif ( preg_match( '/%(?:25|2f|3f|23)/i', $p ) || str_contains( $p, '//' ) || SSI_Redirect_Path::normalize( $path ) !== $p ) {
 				$reason = 'Ambiguous encoded path or normalization';
 			}
 			if ( ! $reason && $same ) {
@@ -262,7 +275,6 @@ final class SSI_Cloudflare_Redirects {
 				$skipped[] = array( 'id' => (int) $r['id'], 'source' => $r['source_path'], 'reason' => $reason );
 				continue;
 			}
-			$path = SSI_Redirect_Path::url_path( $p );
 			foreach ( array( 'shongshoy.com', 'www.shongshoy.com' ) as $domain ) {
 				foreach ( array( $path, $path . '/' ) as $variant ) {
 					$key = $domain . $variant; // No scheme: matches HTTP and HTTPS.
@@ -451,8 +463,15 @@ final class SSI_Cloudflare_Redirects {
 		return $key;
 	}
 	private static function submit( $c, $before, $desired, $kind, $ids ) {
-		if ( self::digest( $before ) === self::digest( $desired ) ) {
-			return 'No changes needed. Remote inventory matches.';
+		$current = self::digest( $before );
+		$expected = self::digest( $desired );
+		if ( $current === $expected ) {
+			if ( 'sync' !== $kind ) {
+				return 'No changes needed. Remote inventory matches.';
+			}
+			$s = array( 'identity' => self::identity( $c ), 'expected' => $expected, 'kind' => $kind );
+			$ok = self::finish( $s, true );
+			return is_wp_error( $ok ) ? $ok : 'No remote changes needed. Matching inventory recorded.';
 		}
 		if ( ! SSI_Settings::get( 'redirects_enabled' ) ) {
 			return self::fail( 'Enable the local redirect fallback before a Cloudflare list mutation.' );
@@ -468,7 +487,7 @@ final class SSI_Cloudflare_Redirects {
 		$s = array(
 			'identity' => self::identity( $c ), 'job_id' => wp_generate_uuid4(), 'status' => 'queued',
 			'kind' => $kind, 'started' => time(), 'next_at' => time() + 10,
-			'expected' => self::digest( $desired ), 'current' => self::digest( $before ),
+			'expected' => $expected, 'current' => $current,
 			'remove' => $d['remove'], 'add' => $d['add'],
 			'validate' => array_keys( $targets ), 'operation' => '', 'attempts' => 0,
 			'batch' => array(), 'message' => 'Waiting for background validation.',
@@ -483,6 +502,17 @@ final class SSI_Cloudflare_Redirects {
 		$s['backup_key'] = $backup;
 		$ok = self::save_state( $s );
 		return is_wp_error( $ok ) ? $ok : 'Change plan queued. Background worker validates destinations, submits batches and verifies readback.';
+	}
+	private static function finish( array $s, $matches ) {
+		$ok = self::save_state( array(
+			'identity' => $s['identity'], 'status' => 'verified', 'expected' => $s['expected'], 'kind' => $s['kind'],
+			'verified_at' => time(), 'backup_key' => $s['backup_key'] ?? '',
+			'message' => $matches ? 'Remote inventory verified. Live edge tests still required.' : 'Remote verified, but local changes require a fresh preview.',
+		) );
+		if ( ! is_wp_error( $ok ) ) {
+			self::save_option( self::DIRTY, $matches ? '0' : '1' );
+		}
+		return $ok;
 	}
 	public static function work() {
 		$c = self::config();
@@ -591,9 +621,7 @@ final class SSI_Cloudflare_Redirects {
 			}
 			$l = self::local();
 			$matches = ! is_wp_error( $l ) && hash_equals( $s['expected'], self::digest( $l['items'] ) );
-			self::save_option( self::DIRTY, $matches ? '0' : '1' );
-			$s = array( 'identity' => $s['identity'], 'status' => 'verified', 'expected' => $s['expected'], 'kind' => $s['kind'], 'verified_at' => time(), 'backup_key' => $s['backup_key'], 'message' => $matches ? 'Remote inventory verified. Live edge tests still required.' : 'Remote verified, but local changes require a fresh preview.' );
-			return self::save_state( $s );
+			return self::finish( $s, $matches );
 		}
 		// Avoid exceeding account/list capacity: delete changed/removed items first.
 		$kind = $s['remove'] ? 'remove' : 'add';
@@ -689,7 +717,7 @@ final class SSI_Cloudflare_Redirects {
 		}
 		$rules = $r['result']['rules'] ?? array();
 		$matching = array();
-		$expression = '(http.host in {"shongshoy.com" "www.shongshoy.com"} and http.request.method in {"GET" "HEAD"} and http.request.full_uri in ' . chr( 36 ) . self::LIST_NAME . ')';
+		$expression = 'http.host in {"shongshoy.com" "www.shongshoy.com"} and http.request.method in {"GET" "HEAD"} and http.request.full_uri in $' . self::LIST_NAME;
 		foreach ( $rules as $rule ) {
 			$from = $rule['action_parameters']['from_list'] ?? array();
 			if ( self::LIST_NAME !== ( $from['name'] ?? '' ) || 'redirect' !== ( $rule['action'] ?? '' ) || true !== ( $rule['enabled'] ?? true ) ) {
@@ -701,8 +729,12 @@ final class SSI_Cloudflare_Redirects {
 			return self::fail( 'Expected exactly one enabled Bulk Redirect Rule for the dedicated list.' );
 		}
 		$rule = $matching[0];
-		$clean = static fn( $v ) => preg_replace( '/[\s()]+/', '', $v );
-		if ( 'http.request.full_uri' !== ( $rule['action_parameters']['from_list']['key'] ?? '' ) || $clean( $expression ) !== $clean( $rule['expression'] ?? '' ) ) {
+		$actual = trim( (string) ( $rule['expression'] ?? '' ) );
+		if ( str_starts_with( $actual, '(' ) && str_ends_with( $actual, ')' ) ) {
+			$actual = trim( substr( $actual, 1, -1 ) );
+		}
+		$tokens = static fn( $value ) => preg_split( '/("[^"]*"|[{}])|\s+/', $value, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY );
+		if ( 'http.request.full_uri' !== ( $rule['action_parameters']['from_list']['key'] ?? '' ) || $tokens( $expression ) !== $tokens( $actual ) ) {
 			return self::fail( 'Managed rule expression or key differs from the documented safe configuration.' );
 		}
 		return 'An enabled matching Bulk Redirect Rule was found. Other rules may still take precedence; test actual edge responses.';
@@ -855,7 +887,7 @@ final class SSI_Cloudflare_Redirects {
 					return self::fail( 'Preview expired or inventory changed. Generate a new preview.' );
 				}
 				delete_transient( 'ssi_cf_preview_' . get_current_user_id() );
-				return SSI_Redirects::with_write_lock( static function () use ( $c, $p ) {
+				return SSI_DB::with_lock( 'redirects', static function () use ( $c, $p ) {
 					$now = self::local();
 					if ( is_wp_error( $now ) || self::digest( $now['items'] ) !== self::digest( $p['items'] ) || $now['skipped'] !== $p['skipped'] ) {
 						return self::fail( 'Local inventory changed. Generate a new preview.' );
@@ -943,8 +975,8 @@ final class SSI_Cloudflare_Redirects {
 			}
 			echo '</tbody></table>';
 			self::button( 'download_preview', 'Download full preview / diff JSON' );
-			if ( ! self::busy( $s ) && ( $p['count'] || $p['diff']['remove'] ) ) {
-				self::button( 'apply', 'Queue approved changes', true );
+			if ( ! self::busy( $s ) ) {
+				self::button( 'apply', array_sum( $p['diff'] ) ? 'Queue approved changes' : 'Confirm matching inventory', true );
 			}
 		}
 		if ( self::busy( $s ) ) {
