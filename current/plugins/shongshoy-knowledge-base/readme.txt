@@ -4,7 +4,7 @@ Tags: knowledge base, shongshoy
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.6
+Stable tag: 2.0.7
 License: GPLv3 or later
 
 Lightweight standalone knowledge base for Shongshoy. Reuses the existing BasePress post type and taxonomy while serving clean /kb URLs.
@@ -20,6 +20,9 @@ Open Knowledge Base > Article Order, then choose the language and category. Drag
 Open Knowledge Base > Category Order to reorder siblings within a language and parent. The page opens on the categories used by the public archive. Moving an item changes its display order. Editing the item's category or parent is available on the existing edit screen.
 
 == Changelog ==
+
+= 2.0.7 =
+* Serve the advertised RSS2 feeds for published articles and categories in their own language. Article feeds include only approved comments. Category feeds contain recent public article summaries.
 
 = 2.0.6 =
 * Avoid duplicate article URLs in Jetpack when the public multilingual KB sitemap is enabled. Keep native eligibility on fallback.

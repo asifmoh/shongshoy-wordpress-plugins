@@ -609,6 +609,23 @@ trait ShongshoyKbRouting {
 		}
 
 		$path = trim( (string) get_query_var( 'ss_kb_path' ), '/' );
+		// WordPress advertises /feed/ for our virtual taxonomy and single views.
+		// Only claim the exact public feed URL, never a query-string alias.
+		if ( 'resolve' === $view && preg_match( '~/feed$~D', $path )
+			&& in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'HEAD' ), true ) ) {
+			$parent = $this->resolve_path( substr( $path, 0, -5 ), $lang );
+			$uri = explode( '?', wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ), 2 )[0];
+			if ( $parent && empty( $parent['post']->post_password ) && ! get_query_var( 'ss_kb_legacy' )
+				&& $this->normalize_url( $uri ) === $this->normalize_url( trailingslashit( wp_parse_url( $parent['canonical'], PHP_URL_PATH ) ) . 'feed/' ) ) {
+				$this->route = $parent;
+				$wp_query->is_feed = true;
+				$wp_query->is_comment_feed = 'article' === $parent['type'];
+				$wp_query->set( 'feed', 'rss2' );
+				add_action( 'template_redirect', array( $this, 'render_public_feed' ), -50 );
+				return;
+			}
+		}
+
 		$item = $this->resolve_path( $path, $lang );
 		if ( $item && 'section' === $item['type'] ) {
 			$item = $this->paginate_section( $item );
@@ -649,6 +666,60 @@ trait ShongshoyKbRouting {
 		);
 		$wp_query->is_404 = true;
 		status_header( 404 );
+	}
+
+	/** Populate WordPress's native RSS2 templates only for a resolved KB feed. */
+	public function render_public_feed() {
+		global $wp_query;
+		$comments = 'article' === $this->route['type'];
+		$lang = $this->route['lang'];
+		$limit = min( 20, max( 1, (int) get_option( 'posts_per_rss', 10 ) ) );
+		status_header( 200 );
+		header( 'Content-Type: ' . feed_content_type( 'rss2' ) . '; charset=' . get_option( 'blog_charset' ) );
+		header( 'X-Robots-Tag: noindex, follow' );
+		if ( 'HEAD' === $_SERVER['REQUEST_METHOD'] ) {
+			exit;
+		}
+
+		if ( $comments ) {
+			$post = $this->route['post'];
+			$this->set_article_query_context( $post );
+			$GLOBALS['post'] = $post;
+			$wp_query->comments = get_comments( array(
+				'post_id' => $post->ID,
+				'status' => 'approve',
+				'type' => 'comment',
+				'number' => $limit,
+				'orderby' => 'comment_date_gmt',
+				'order' => 'DESC',
+				'update_comment_meta_cache' => false,
+			) );
+			$wp_query->comment_count = count( $wp_query->comments );
+			$wp_query->current_comment = -1;
+		} else {
+			$term = $this->route['term'];
+			$posts = get_posts( array(
+				'post_type' => self::POST_TYPE,
+				'post_status' => 'publish',
+				'has_password' => false,
+				'posts_per_page' => $limit,
+				'lang' => $lang,
+				'suppress_filters' => false,
+				'tax_query' => array( array(
+					'taxonomy' => self::TAXONOMY, 'field' => 'term_id',
+					'terms' => (int) $term->term_id, 'include_children' => false,
+				) ),
+			) );
+			$wp_query->posts = array_values( array_filter( $posts, function ( $post ) use ( $lang ) {
+				return $this->is_public_article( $post ) && '' === $post->post_password
+					&& ( ! $lang || ! function_exists( 'pll_get_post_language' ) || $lang === pll_get_post_language( $post->ID, 'slug' ) );
+			} ) );
+			$wp_query->post_count = count( $wp_query->posts );
+			$wp_query->current_post = -1;
+			add_filter( 'pre_option_rss_use_excerpt', '__return_true' );
+		}
+		do_feed_rss2( $comments );
+		exit;
 	}
 
 	private function section_page_url( $url, $page ) {

@@ -1,6 +1,12 @@
 # Shongshoy WordPress Plugins and Theme
 
-## Current backup · 1 January 2027
+## January 2027 link maintenance
+
+[Knowledge Base 2.0.7 and the Insights redirect import](backups/2027-01-01-redirects/) · [SHA-256 checksums](backups/2027-01-01-redirects/SHA256SUMS)
+
+Knowledge Base 2.0.7 supersedes 2.0.6 in the full snapshot below. It restores native RSS2 on canonical article and category URLs. The dated CSV contains only public URL mappings added in this update.
+
+## Full backup · 1 January 2027
 
 [Installable ZIPs and verification notes](backups/2027-01-01-policy/) · [SHA-256 checksums](backups/2027-01-01-policy/SHA256SUMS) · [Plugin source](current/plugins/) · [Premium v2 source](current/themes/shongshoy-premium-v2/)
 
