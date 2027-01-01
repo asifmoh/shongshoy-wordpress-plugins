@@ -2,6 +2,13 @@
 
 Theme-independent core functionality for Shongshoy.com.
 
+## 1.7.0
+
+- Serve four virtual editorial policy pages in the active theme. Bengali uses /editorial-policy/ and English, Hindi and Arabic use the en, hi and ar prefixes. The Arabic policy works independently of full site activation.
+- The previous language HTML files are retired. Replace the plugin directory during deployment so WordPress can handle those exact paths as permanent redirects. Clear any edge cache for the former files.
+- Keep the article ID on correction links. Preserve in-page navigation and keep query strings out of canonical and alternate URLs. The correction form prepares a local mail draft.
+- No new posts, options, tables, rewrite flush, R2 bucket or external requests.
+
 ## 1.6.1
 
 Post-migration release. Removes the one-time administrative cleanup and export screens. Avoid repeated labels for edits within the publication minute. Machine-readable modification times retain second precision.

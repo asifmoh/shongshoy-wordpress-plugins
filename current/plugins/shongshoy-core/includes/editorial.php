@@ -65,7 +65,7 @@ function ss_ed_footer( $post ) {
     $p = get_post( $post );
     if ( ! $p || ! in_array( $p->post_type, array( 'post', 'knowledgebase', 'opinion' ), true )
         || 'publish' !== $p->post_status || post_password_required( $p ) || is_feed() ) return;
-    $base = SHONGSHOY_CORE_URL . 'includes/policy/' . ss_ed_lang() . '.html';
+    $base = ss_ed_policy_link( ss_ed_lang() );
     $url = apply_filters( 'ss_ed_policy_url', $base, ss_ed_lang() );
     $log = get_post_meta( $p->ID, '_ss_ed_public_log', true );
     echo '<footer class="ss-ed-links" lang="' . esc_attr( ss_ed_lang() ) . '" dir="auto">';
@@ -96,3 +96,18 @@ add_action( 'save_post', static function( $id ) {
     if ( '' === $text ) delete_post_meta( $id, '_ss_ed_public_log' );
     else update_post_meta( $id, '_ss_ed_public_log', wp_slash( $text ) );
 } );
+
+/** The Bengali edition uses the site's base path. */
+function ss_ed_policy_link( $code ) {
+    $prefix = in_array( $code, array( 'en', 'hi', 'ar' ), true ) ? $code . '/' : '';
+    return home_url( '/' . $prefix . 'editorial-policy/' );
+}
+
+// Bootstrap only for exact path matches, without storing rewrite rules.
+add_action( 'init', static function() {
+    if ( is_admin() || ! in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'HEAD' ), true ) ) return;
+    $path = explode( '?', wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ), 2 )[0];
+    if ( false === strpos( $path, 'editorial-policy' ) && false === strpos( $path, '/includes/policy/' ) ) return;
+    require_once __DIR__ . '/policy/router.php';
+    \Shongshoy\Policy\route( $path );
+}, 0 );

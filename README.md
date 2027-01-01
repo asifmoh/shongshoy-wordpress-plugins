@@ -2,9 +2,9 @@
 
 ## Current backup · 1 January 2027
 
-[Installable ZIPs and verification notes](backups/2027-01-01/) · [SHA-256 checksums](backups/2027-01-01/SHA256SUMS) · [Plugin source](current/plugins/) · [Premium v2 source](current/themes/shongshoy-premium-v2/)
+[Installable ZIPs and verification notes](backups/2027-01-01-policy/) · [SHA-256 checksums](backups/2027-01-01-policy/SHA256SUMS) · [Plugin source](current/plugins/) · [Premium v2 source](current/themes/shongshoy-premium-v2/)
 
-The snapshot covers 14 custom plugins and the active theme. Updated releases include Core 1.6.1, Knowledge Base 2.0.6, Reference Library 1.0.3, SEO Bridge 1.0.5 and Premium v2 2.3.7. The database and uploads are backed up separately.
+The snapshot covers 14 custom plugins and the active theme. Updated releases include Core 1.7.0, Knowledge Base 2.0.6, Reference Library 1.0.3, SEO Bridge 1.0.5 and Premium v2 2.3.7. The database and uploads are backed up separately.
 
 ## Historical packages and releases
 

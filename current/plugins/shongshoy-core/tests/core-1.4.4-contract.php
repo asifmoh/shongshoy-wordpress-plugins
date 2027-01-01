@@ -11,8 +11,8 @@ if ( false === $source ) {
 }
 
 $checks = array(
-	'plugin retains the 1.4.4 feature contract' => "Version: 1.6.1",
-	'constant retains the 1.4.4 feature contract' => "SHONGSHOY_CORE_VERSION', '1.6.1'",
+	'plugin retains the 1.4.4 feature contract' => "Version: 1.7.0",
+	'constant retains the 1.4.4 feature contract' => "SHONGSHOY_CORE_VERSION', '1.7.0'",
 	'Polylang language detection is optional' => "function_exists( 'pll_current_language' )",
 	'localized TOC titles exist' => "toc_title_bn'                => 'সূচিপত্র'",
 	'English TOC title exists' => "toc_title_en'                => 'Table of Contents'",

@@ -3,7 +3,7 @@
  * Plugin Name: Shongshoy Core
  * Plugin URI: https://www.shongshoy.com/
  * Description: Persistent Shongshoy site functionality: external featured images, footnotes, native TOC, editorial dates and corrections, SEO integrations, auth helpers, and site policy controls.
- * Version: 1.6.1
+ * Version: 1.7.0
  * Author: Shongshoy
  * Text Domain: shongshoy-core
  * Domain Path: /languages
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SHONGSHOY_CORE_VERSION', '1.6.1' );
+define( 'SHONGSHOY_CORE_VERSION', '1.7.0' );
 define( 'SHONGSHOY_CORE_FILE', __FILE__ );
 define( 'SHONGSHOY_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SHONGSHOY_CORE_URL', plugin_dir_url( __FILE__ ) );
