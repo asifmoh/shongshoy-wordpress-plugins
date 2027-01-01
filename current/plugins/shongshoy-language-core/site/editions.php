@@ -6,7 +6,7 @@ defined('ABSPATH') || exit;
 if (is_admin()) {
     add_action('slc_edition_fields',static function($code,$lang) {
         if (!in_array($code,['ar','de'],true)) return;
-        echo '<label><input type="checkbox" name="intro_home" value="1" '.checked(!empty($lang['intro_home']),true,false).'> Introductory homepage only</label>';
+        echo '<label><input type="checkbox" name="intro_home" value="1" '.checked(!empty($lang['intro_home']),true,false).'> Introductory homepage with latest posts</label>';
     },10,2);
     add_filter('slc_edition_save',static function($lang,$code){
         if (in_array($code,['ar','de'],true)) $lang['intro_home']=($_POST['intro_home']??'')==='1';
@@ -24,7 +24,8 @@ if (is_admin()) {
 if (!Routes::frontend()) return;
 add_filter('slc_destination',static function($url,$code){
     if (empty(Store::languages()[$code]['intro_home'])) return $url;
-    // Do not advertise missing translations as equivalents of existing articles.
+    // Resolve only published, password-free equivalents, even if a fallback filter supplied a home URL.
+    if (is_singular('post')) return Routes::destination('p',get_queried_object_id(),$code);
     return is_front_page() && !is_paged() ? Routes::home($code) : '';
 },100,2);
 

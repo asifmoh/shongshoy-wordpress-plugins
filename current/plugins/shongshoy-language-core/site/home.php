@@ -28,6 +28,16 @@ $labels=$ar ? [
     'other'=>'In anderen Sprachen lesen',
     'skip'=>'Zum Inhalt springen',
 ];
+// Use a bounded query independent of theme home sections and sticky posts.
+$latest=get_posts([
+    'post_type'=>'post','post_status'=>'publish','has_password'=>false,
+    'lang'=>$code,'numberposts'=>3,'suppress_filters'=>false,
+    'orderby'=>['date'=>'DESC','ID'=>'DESC'],'update_post_meta_cache'=>false,
+    'update_post_term_cache'=>false,
+]);
+$latest=array_filter($latest,static fn($post)=>$post instanceof \WP_Post
+    && $post->post_type==='post' && trim($post->post_title)!==''
+    && Store::lang('p',$post->ID)===$code && Routes::visible($post->ID));
 $topics=get_terms(['taxonomy'=>'category','hide_empty'=>false,'lang'=>$code,'orderby'=>'term_id','order'=>'ASC']);
 if (is_wp_error($topics)) $topics=[];
 $topics=array_filter($topics,static fn($term)=>Store::lang('t',$term->term_id)===$code && $term->description!=='');
@@ -82,7 +92,16 @@ unset($head,$parser);
             <p class="slc-kicker"><?= esc_html($labels['edition']) ?></p>
             <h1 id="slc-title"><?= esc_html($labels['heading']) ?></h1>
             <p class="slc-lead"><?= esc_html($labels['intro']) ?></p>
+            <?php if ($latest): ?>
+            <section class="slc-latest" aria-labelledby="slc-latest-label">
+                <h2 id="slc-latest-label"><?= $ar?'أحدث المقالات':'Neu erschienen' ?></h2>
+                <?php foreach ($latest as $article): ?>
+                    <a href="<?= esc_url(get_permalink($article)) ?>"><bdi><?= esc_html(get_the_title($article)) ?></bdi><span aria-hidden="true"><?= $ar?'←':'→' ?></span></a>
+                <?php endforeach; ?>
+            </section>
+            <?php else: ?>
             <p class="slc-note"><?= esc_html($labels['note']) ?></p>
+            <?php endif; ?>
             <?php if ($topics): ?><a href="#slc-subjects" class="slc-jump"><?= esc_html($labels['explore']) ?>
                 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 2v15m-6-6 6 6 6-6"/></svg>
             </a><?php endif; ?>

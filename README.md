@@ -1,5 +1,11 @@
 # Shongshoy WordPress Plugins and Theme
 
+## First Arabic and German posts · 1 January 2027
+
+[Language Core 4.2.2](backups/2027-01-01-first-posts/shongshoy-language-core-4.2.2.zip) · [SHA-256 checksum](backups/2027-01-01-first-posts/SHA256SUMS)
+
+Install over 4.2.1 to show the three latest public posts per language on the introductory homes and link available article translations in the language menu and hreflang tags. No new database tables or settings are required. Reinstall 4.2.1 to restore the previous landing pages.
+
 ## Arabic and German editions · 1 January 2027
 
 [Language Core 4.2.1, setup and rollback](backups/2027-01-01-editions/) · [SHA-256 checksum](backups/2027-01-01-editions/SHA256SUMS)

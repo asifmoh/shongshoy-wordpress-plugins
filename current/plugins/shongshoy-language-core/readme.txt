@@ -3,7 +3,7 @@ Tags: multilingual, language switcher, editorial workflow, typography, rtl
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 4.2.1
+Stable tag: 4.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,6 +70,10 @@ Read the included developer notes for hooks and the namespaced API. The REST col
 Open Languages → Import / Export. Export a selection of public Bengali originals with no English link. Import the completed JSON, inspect the preview, and select the drafts to create. Read TRANSFER.md before importing files. English can be Preparing or Live. This tool never publishes or overwrites translations.
 
 == Changelog ==
+
+= 4.2.2 =
+* Display up to three recent public posts in the language of each introductory home. Link published translations of individual posts from the language menu and hreflang tags.
+* Keep the original placeholder on editions without public posts.
 
 = 4.2.1 =
 * Keep the Bengali chat launcher and English reading-list dialog off introductory homes. Use the existing language-neutral brand artwork for social previews.

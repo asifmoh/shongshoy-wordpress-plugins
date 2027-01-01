@@ -74,3 +74,10 @@ body.slc-intro{background:#faf9f5;color:#122f43;margin:0;padding:0}
     #slc-launch nav a:lang(ar){font-size:1rem}
     #slc-launch .slc-jump{gap:8px;padding-inline:15px}
 }
+
+#slc-launch .slc-latest{margin-block:24px;padding-block:16px 4px;border-block-start:1px solid #ffffff45}
+#slc-launch .slc-latest h2{color:#ffcd8e;font-family:inherit;font-weight:650;font-size:1em;line-height:1.5}
+#slc-launch .slc-latest a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px;padding-block:6px;color:#fff;font:600 clamp(1.25rem,1.8vw,1.55rem)/1.4 var(--display);overflow-wrap:anywhere}
+#slc-launch .slc-latest a:lang(ar){line-height:1.7}
+#slc-launch .slc-latest span{color:#ffcd8e;font-size:1.3em}
+#slc-launch .slc-latest a:is(:hover,:focus-visible) bdi{text-decoration:underline;text-underline-offset:.2em}
