@@ -206,6 +206,7 @@ final class Admin {
         echo '<label>Availability<select name="state" '.disabled($main,true,false).'>';
         foreach(['off'=>self::tr('Off','বন্ধ'),'stage'=>self::tr('Preparing · editors only','প্রস্তুতি · শুধু সম্পাদক'),'live'=>self::tr('Live','সক্রিয়')] as $value=>$label)self::opt($value,$label,$lang['state']);
         echo '</select></label>';
+        do_action('slc_edition_fields',$code,$lang);
         self::input('name','Native name',$lang['name'],'required maxlength="60"');
         self::input('locale','WordPress locale',$lang['locale'],'required maxlength="32"');
         self::input('flag','Flag · country code',$lang['flag'],'maxlength="2"');
@@ -290,6 +291,7 @@ final class Admin {
                 foreach(['title','tagline','description','flag','font_name','heading_name'] as $key)$lang[$key]=self::clean($key);
                 if($lang['flag']&&!preg_match('/^[a-z]{2}$/iD',$lang['flag']))wp_die('Enter a two-letter country code.');
                 $lang['rtl']=self::clean('rtl')==='1';
+                $lang=apply_filters('slc_edition_save',$lang,$code);
                 foreach(['font','heading'] as $key){
                     $font=self::clean($key);
                     $lang[$key]=isset(Reader::FONTS[$font])?$font:'theme';

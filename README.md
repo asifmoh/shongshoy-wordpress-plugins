@@ -1,5 +1,11 @@
 # Shongshoy WordPress Plugins and Theme
 
+## Arabic and German editions · 1 January 2027
+
+[Language Core 4.2.1, setup and rollback](backups/2027-01-01-editions/) · [SHA-256 checksum](backups/2027-01-01-editions/SHA256SUMS)
+
+Install this version over Language Core 4.1.0 from the full snapshot below. Both introductory homepages use the existing theme artwork. The plugin includes the localized category and tag catalogue.
+
 ## January 2027 link maintenance
 
 [Knowledge Base 2.0.7 and the Insights redirect import](backups/2027-01-01-redirects/) · [SHA-256 checksums](backups/2027-01-01-redirects/SHA256SUMS)

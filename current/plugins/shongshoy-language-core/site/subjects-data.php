@@ -1,0 +1,41 @@
+<?php
+defined('ABSPATH') || exit;
+// Bengali source slug, shared slug stem, localized names and optional introductions.
+return [
+'category'=>[
+['science','science','العلوم','Wissenschaft','كيف نختبر فرضية علمية؟ ومتى تدفعنا الأدلة إلى تغيير رأينا؟','Wie lässt sich eine Hypothese prüfen? Welche Beobachtung würde uns zum Umdenken bewegen?'],
+['philosophy','philosophy','الفلسفة والمنطق','Philosophie und Logik','ما الذي يجعل الحجة سليمة؟ وكيف نكشف الافتراضات الخفية في استدلالنا؟','Wann ist ein Argument schlüssig? Welche stillen Annahmen stecken in unseren Urteilen?'],
+['skepticism','skepticism','الشك المنهجي','Skeptizismus','كيف نميّز الشك المنهجي من الإنكار؟ وما مقدار الدليل الذي يكفي لقبول ادعاء؟','Was unterscheidet begründete Zweifel von bloßer Ablehnung? Wann reicht ein Beleg aus?'],
+['religion','religion','الدين ونقد الأديان','Religion und Religionskritik','كيف نشأت المعتقدات الدينية؟ وكيف نقرأ النصوص المقدسة في سياقها التاريخي؟','Wie entstehen religiöse Überzeugungen? Was verrät der historische Kontext heiliger Schriften?'],
+['human-rights','human-rights','حقوق الإنسان','Menschenrechte','ما الذي يحمي حرية الضمير والتعبير وحق الإنسان في تغيير معتقده؟','Was schützt die Gewissensfreiheit, die freie Meinungsäußerung und das Recht, den Glauben zu wechseln?'],
+['history','history','التاريخ والثقافة','Geschichte und Kultur','كيف نعيد بناء الماضي حين تختلف الروايات؟ وما الذي تغفله الذاكرة الجماعية؟','Was lässt sich aus widersprüchlichen Quellen über die Vergangenheit erfahren? Wessen Stimmen fehlen?'],
+['feminism','feminism','النسوية والمساواة بين الجنسين','Feminismus und Gleichstellung','كيف تؤثر الأعراف والقوانين في حرية النساء في التعليم والعمل واتخاذ القرارات؟','Wie prägen Gesetze und gesellschaftliche Normen die Selbstbestimmung von Frauen?'],
+['society','society','المجتمع والسياسة','Gesellschaft und Politik','كيف تتوزع السلطة في المجتمع؟ ومن يشارك في صنع القرارات التي تمسّ حياة الجميع؟','Wer trifft politische Entscheidungen? Welche Gruppen haben Einfluss und welche bleiben außen vor?'],
+['ধর্ম-ও-রাজনীতি','religion-politics','الدين والسياسة','Religion und Politik','ما أثر المؤسسات الدينية في التشريع؟ وكيف تضمن الدولة المساواة بين مواطنيها؟','Wie beeinflussen religiöse Institutionen die Gesetzgebung? Was bedeutet staatliche Neutralität im Alltag?'],
+['language-linguistics','language-linguistics','اللغة واللسانيات','Sprache und Linguistik','كيف تتغير معاني الكلمات بمرور الزمن؟ وماذا يحدث للأفكار حين نترجمها؟','Wie wandeln sich Wortbedeutungen? Was verändert sich, wenn wir Gedanken in eine andere Sprache übertragen?'],
+['religion-art-literature','religion-art-literature','الدين والفن والأدب','Religion, Kunst und Literatur','كيف يعيد الأدب والفن تفسير القصص الدينية؟ وأين تواجه حرية الإبداع رقابة دينية؟','Wie deuten Kunst und Literatur religiöse Erzählungen neu? Wo stößt die Kunstfreiheit auf religiöse Zensur?'],
+],
+'post_tag'=>[
+['sticky','must-read','مختارات للقراءة','Lesetipps'],
+['ইসলাম','islam','الإسلام','Islam'],
+['irrational-islam','irrational-islam','نقد المعتقدات الإسلامية','Kritik an islamischen Glaubenslehren'],
+['islam-women','islam-women','المرأة في الإسلام','Frauen im Islam'],
+['christianity-related','christianity','المسيحية','Christentum'],
+['দাসপ্রথা','slavery','العبودية','Sklaverei'],
+['ধর্ম-ও-অপরাধ','religion-crime','الدين والجريمة','Religion und Kriminalität'],
+['ধর্ম-ও-রাজনীতি','religion-and-politics','الدين والسياسة','Religion und Politik'],
+['ধর্মদর্শন','philosophy-of-religion','فلسفة الدين','Religionsphilosophie'],
+['ধর্মনিরপেক্ষতা','secularism','العلمانية','Säkularismus'],
+['বিবর্তন','evolution','التطور','Evolution'],
+['buddhism','buddhism','البوذية','Buddhismus'],
+['muhammad-related','muhammad','محمد','Mohammed'],
+['rationalism','rationalism','العقلانية','Rationalismus'],
+['শরিয়া','sharia','الشريعة','Scharia'],
+['সন্ত্রাসবাদ','terrorism','الإرهاب','Terrorismus'],
+['editorial','editorial','افتتاحية','Editorial'],
+['hadith','hadith','الحديث النبوي','Hadith'],
+['hindu','hinduism','الهندوسية','Hinduismus'],
+['hinduism-beef','hinduism-beef','أكل لحم البقر في الهندوسية','Rindfleisch im Hinduismus'],
+['hinduism-caste-system','hinduism-caste-system','نظام الطبقات في الهندوسية','Kastensystem im Hinduismus'],
+],
+];

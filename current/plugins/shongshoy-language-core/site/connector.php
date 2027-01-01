@@ -121,6 +121,7 @@ add_filter('slc_initial_data',static function($data){
     return compact('config','rows','labels');
 });
 add_action('slc_ready',static function(){
+    require_once __DIR__.'/editions.php';
     if(!function_exists('pll_current_language')&&!in_array($_REQUEST['action']??'',['activate','activate-selected'],true))
         require_once __DIR__.'/functions.php';
 });
@@ -134,7 +135,7 @@ add_filter('slc_native_route',static function($keep,$path){
 },10,2);
 add_filter('option_ss_kb_settings',static function($value){
     if(is_array($value)&&get_option('slc_ready')&&!is_admin())
-        $value['languages']=implode(',',array_diff(array_keys(Store::languages()),[Store::main()]));
+        $value['languages']=implode(',',array_diff(array_keys(array_filter(Store::languages(),static fn($l)=>empty($l['intro_home']))),[Store::main()]));
     return $value;
 });
 

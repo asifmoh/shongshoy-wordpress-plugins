@@ -1,0 +1,73 @@
+<?php
+namespace Shongshoy\Languages;
+defined('ABSPATH') || exit;
+
+// Edition-only controls. Keep the existing theme for all established editions.
+if (is_admin()) {
+    add_action('slc_edition_fields',static function($code,$lang) {
+        if (!in_array($code,['ar','de'],true)) return;
+        echo '<label><input type="checkbox" name="intro_home" value="1" '.checked(!empty($lang['intro_home']),true,false).'> Introductory homepage only</label>';
+    },10,2);
+    add_filter('slc_edition_save',static function($lang,$code){
+        if (in_array($code,['ar','de'],true)) $lang['intro_home']=($_POST['intro_home']??'')==='1';
+        return $lang;
+    },10,2);
+    add_action('admin_menu',static function(){
+        add_submenu_page('slc-languages','Edition subjects','Edition subjects','manage_options','slc-subjects',static function(){
+            require_once __DIR__.'/subjects.php';
+            Subjects::screen();
+        });
+    },20);
+    return;
+}
+
+if (!Routes::frontend()) return;
+add_filter('slc_destination',static function($url,$code){
+    if (empty(Store::languages()[$code]['intro_home'])) return $url;
+    // Do not advertise missing translations as equivalents of existing articles.
+    return is_front_page() && !is_paged() ? Routes::home($code) : '';
+},100,2);
+
+add_filter('template_include',static function($template){
+    $code=Routes::current();
+    $lang=Store::languages()[$code]??[];
+    if (empty($lang['intro_home']) || !in_array($code,['de','ar'],true)
+        || !is_front_page() || is_feed() || is_search() || is_paged() || is_404() || is_preview()
+        || trim((string)Routes::relative(explode('?',$_SERVER['REQUEST_URI']??'/')[0]),'/')!==$code) return $template;
+    // The existing chat launcher and reading-list dialog have no AR/DE interface.
+    // These hooks run only on introductory roots, never inside the regular theme.
+    remove_action('wp_enqueue_scripts',['Shongshoy_AI','enqueue_frontend']);
+    remove_action('wp_footer',['Shongshoy_AI','render_widget']);
+    remove_action('wp_footer','shongshoy_library',8);
+    $title=implode(' – ',array_filter([$lang['title'],$lang['tagline']])) ?: get_bloginfo('name');
+    $desc=$lang['description'];
+    $url=Routes::home($code);
+    add_filter('pre_get_document_title',static fn()=>esc_html($title),PHP_INT_MAX);
+    add_filter('jetpack_canonical_url',static fn()=>$url,PHP_INT_MAX);
+    add_filter('jetpack_open_graph_tags',static function($tags)use($url,$lang,$desc,$title,$code){
+        if (!is_array($tags)) return $tags;
+        $tags['og:site_name']=$lang['title'];
+        $tags['og:title']=$title;
+        $tags['og:url']=$url;
+        $tags['og:locale']=$code==='ar'?'ar_AR':'de_DE';
+        $tags['og:description']=$desc;
+        if (file_exists(get_template_directory().'/assets/pwa/icon-512.png')) {
+            $image=get_template_directory_uri().'/assets/pwa/icon-512.png';
+            $tags['og:image']=$image;
+            $tags['og:image:width']=512;
+            $tags['og:image:height']=512;
+            $tags['og:image:alt']=$lang['title'];
+            if (isset($tags['og:image:type'])) $tags['og:image:type']='image/png';
+            foreach (['og:image:secure_url','twitter:image'] as $imageKey)
+                if (isset($tags[$imageKey])) $tags[$imageKey]=$image;
+        }
+        foreach(['twitter:title'=>$title,'twitter:description'=>$desc] as $key=>$value)
+            if(isset($tags[$key])) $tags[$key]=$value;
+        return $tags;
+    },PHP_INT_MAX);
+    add_filter('jetpack_seo_meta_tags',static function($tags)use($desc){
+        if(is_array($tags)) $tags['description']=$desc;
+        return $tags;
+    },PHP_INT_MAX);
+    return __DIR__.'/home.php';
+},PHP_INT_MAX);
