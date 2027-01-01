@@ -1,0 +1,37 @@
+#slcx [hidden] {display:none!important}
+#slcx .tabs {display:flex;gap:24px;padding:8px 6px 0;border-bottom:1px solid #ccd9de}
+#slcx .tabs button {background:none;border:none;cursor:pointer;font:600 15px/1.5 system-ui;color:#4a6170;padding:16px 3px 11px;border-bottom:3px solid transparent}
+#slcx .tabs button[aria-pressed=true] {border-color:#008871;color:#006658}
+#slcx .feedback,#slcx .tools,#slcx .picker {display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+#slcx .feedback {margin:12px 0;line-height:1.75;color:#115e58;overflow-wrap:anywhere}
+#slcx .feedback:has(#sx-status:empty) {display:none}
+#slcx progress {accent-color:#008570;min-width:120px;flex:1}
+#slcx .feedback .err {color:#991b1b}
+#slcx .picker {padding:24px;background:#f2f8f9;border:1px dashed #7ca6ae;border-radius:12px;margin:18px 0}
+#slcx .picker input {flex:1 1 270px;min-width:0;max-width:100%}
+#slcx .tools input {flex:1 1 190px}
+#slcx .tools select,#slcx .tools input {min-height:37px}
+#slcx .tools,#slcx .slc-panel>p {font-size:14px;line-height:1.7;margin-bottom:16px}
+#slcx .tablewrap {max-height:62vh;overflow:auto;margin-top:12px;border:1px solid #d5e0e6;border-radius:9px}
+#slcx table {border:0;box-shadow:none}
+#slcx th {background:#e8f0f3;font-weight:600;position:sticky;top:0;z-index:1}
+#slcx td {padding:12px 10px;overflow-wrap:anywhere}
+#slcx td p,#slcx td small {display:block;margin:4px 0;color:#526673}
+#slcx td code {word-break:break-word;font-size:12px}
+#slcx td:has(input),#slcx th:has(input) {width:23px}
+#sx-review td:nth-child(2) {width:62px}
+#sx-review td:last-child {width:30%}
+#slcx .flag {display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:15px;color:#0b5948;background:#d3f4e9}
+#slcx .flag.error {color:#922318;background:#fce5e0}
+#slcx .flag.skip {color:#785312;background:#fff2cd}
+#slcx .flag.created {color:#17547f;background:#e1f1ff}
+#slcx summary {cursor:pointer;font-weight:600;color:#145e79}
+#slcx details {margin-top:22px;border-top:1px solid #dee5e9;padding-top:16px}
+#slcx #sx-summary {font-weight:600;color:#164b64}
+#slcx button:focus-visible,#slcx summary:focus-visible {outline:2px solid #0a7967;outline-offset:3px}
+#slcx.working .slc-panel {opacity:.78}
+@media (max-width:700px){#slcx table{min-width:590px}#slcx .tabs{gap:12px}#slcx .slc-panel{padding:14px}}
+#slcx .tools #sx-first {flex:0 0 84px;width:84px}
+#slcx td details {padding:4px 0;margin-top:3px;border:0}
+#slcx td pre {white-space:pre-wrap;overflow-wrap:anywhere;max-height:210px;overflow:auto;background:#f2f6f7;padding:12px;font:12px/1.5 monospace}
+#slcx td details summary {font-weight:500;font-size:12px}

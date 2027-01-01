@@ -1,0 +1,25 @@
+/* Gutenberg rewrites body selectors for the editor canvas. */
+body,.editor-styles-wrapper {
+	--sj-stack:system-ui,sans-serif;
+	--sj-heading-face:var(--sj-stack);
+	--sj-body-face:var(--sj-stack);
+	--sj-body-size:1.125rem;
+	color:#27272a;
+	font:var(--sj-body-size)/1.8 var(--sj-body-face);
+}
+body:lang(bn),.editor-styles-wrapper:lang(bn) {
+	--sj-stack:var(--sj-bangla);
+	--sj-heading-weight:600;
+	--sj-heading-step:2px;
+	--sj-title-weight:700;
+	--sj-body-size:1.375rem;
+}
+@media (max-width:768px) {
+	body,.editor-styles-wrapper { font-size:var(--sj-article-size,min(1.25rem,var(--sj-body-size))) }
+}
+.editor-post-title,.wp-block-post-title {
+	font:var(--sj-title-weight,500) 2.125rem/1.38 var(--sj-heading-face);
+}
+.wp-block-heading { font-family:var(--sj-heading-face); font-weight:var(--sj-heading-weight,400); line-height:1.38 }
+a { color:#0877ac; text-decoration:none }
+blockquote { line-height:1.6; padding:1em; border-inline-start:4px solid #155e86 }

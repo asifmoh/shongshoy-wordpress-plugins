@@ -1,0 +1,112 @@
+SS Vault 2.2.0 local validation; see VALIDATION.md. fatal-fatal is an intentional memory-fatal fixture, not an unexpected failure.
+
+v220-archive-replay.log
+PASS Health distinguishes missing snapshot directory from a working ZIP filesystem
+TOTAL ARCHIVE REPLAY ASSERTIONS 12
+
+v220-browser-background.log
+PASS restore maintenance blocks frontend/core REST/admin writes while preserving authenticated recovery controls
+PASS recovery rollback clears the guard; dashboard has no JavaScript errors
+
+v220-browser-large-download.log
+PASS background backup and authenticated download of incompressible 64 MiB media; downloaded ZIP SHA-256 matches verified catalogue
+
+v220-browser-locales.log
+PASS provider setup explains exact redirect and publishing status
+PASS no locale-switch JavaScript errors
+
+v220-cloud-contract.log
+PASS download protocols exercised for both providers
+TOTAL CLOUD ASSERTIONS 40
+
+v220-database-stream.log
+PASS new-format record size bound rejects oversized/truncated data
+TOTAL STREAM CONTRACT ASSERTIONS 9
+
+v220-edge-safety.log
+PASS temporary restore bytes have zero read permissions before any content is copied
+TOTAL EDGE SAFETY ASSERTIONS 12
+
+v220-fatal-check.log
+PASS fatal memory interruption marks failed job and independent diagnostic
+PASS fatal-interrupted backup resumes to completion
+
+v220-fatal-setup.log
+
+
+v220-health-check.log
+PASS unreadable archive password is detected before backup
+TOTAL HEALTH ASSERTIONS 17
+
+v220-integration.log
+PASS anonymous user cannot invoke administrative operations
+TOTAL ASSERTIONS 114
+
+v220-large-row-native.log
+PEAK EXPORT 39845888 PEAK RESTORE 39845888 EXPORT TICKS 33 RESTORE TICKS 30
+
+
+v220-large-row-php.log
+PEAK EXPORT 42467328 PEAK RESTORE 39845888 EXPORT TICKS 33 RESTORE TICKS 30
+
+
+v220-lease-generation.log
+PASS filesystem space is no longer a green claim about account quota
+TOTAL LEASE GENERATION ASSERTIONS 12
+
+v220-oauth-google.log
+PASS real WordPress OAuth connect handler emits exact nested callback, state and PKCE: google
+
+v220-oauth-microsoft.log
+PASS real WordPress OAuth connect handler emits exact nested callback, state and PKCE: microsoft
+
+v220-online-cleanup.log
+PASS no unresolved operation before fixture cleanup
+
+v220-online-contract.log
+QA parser failure near hex 2c4e554c4c293b0a
+QA parser failure near hex 
+
+v220-online-native.log
+PASS rollback restores pre-restore concurrent edits
+{"post":2817,"expected":{"rows":1500000,"digest":"bc9edecefe784eb57302c7d9908465168cd4354d3f3127ef2b3afd10cadc7a6d","literals":[["0","00FF0102","71756F746573202722206261636B736C617368205C2043520D204C460A2054414209204E554C00204354524C081A20E0A6ACE0A6BEE0A682E0A6B2E0A6BE","E9C5",null],["1","","","",""]],"text_keys":[["61","0","0102"],["E9","18446744073709551615","00FF"],["5A","3","FF00"],["C5","4","8042"]]},"backup":"3fedc3c99be823d52d9a086fc9bfe3f2","backup_started":1795036339.219427,"backup_seconds":17.244831800460815,"pre_restore_epoch":"566","pre_restore_title":"SS Vault epoch 566","changed":{"rows":1500000,"digest":"a23fb335879a00e9789aa2ee4d8bd12865fdd5c08781bc4f6b20e85e535f20cb","literals":[["0","00FF0102","71756F746573202722206261636B736C617368205C2043520D204C460A2054414209204E554C00204354524C081A20E0A6ACE0A6BEE0A682E0A6B2E0A6BE","E9C5",null],["1","","","",""]],"text_keys":[["61","0","0102"],["E9","18446744073709551615","00FF"],["5A","3","FF00"],["C5","4","8042"]]},"restore":"3e594df185174d3f250bc2272bb61b04","restore_started":1795036357.157742,"captured_epoch":"305","restore_seconds":18.55252504348755}
+
+v220-online-php.log
+PASS rollback restores pre-restore concurrent edits
+{"post":2817,"expected":{"rows":1500000,"digest":"bc9edecefe784eb57302c7d9908465168cd4354d3f3127ef2b3afd10cadc7a6d","literals":[["0","00FF0102","71756F746573202722206261636B736C617368205C2043520D204C460A2054414209204E554C00204354524C081A20E0A6ACE0A6BEE0A682E0A6B2E0A6BE","E9C5",null],["1","","","",""]],"text_keys":[["61","0","0102"],["E9","18446744073709551615","00FF"],["5A","3","FF00"],["C5","4","8042"]]},"backup":"7d67a7a56142c66e1e2095bc43be71ca","backup_started":1795036298.849257,"backup_seconds":17.318345069885254,"pre_restore_epoch":"285","pre_restore_title":"SS Vault epoch 285","changed":{"rows":1500000,"digest":"a23fb335879a00e9789aa2ee4d8bd12865fdd5c08781bc4f6b20e85e535f20cb","literals":[["0","00FF0102","71756F746573202722206261636B736C617368205C2043520D204C460A2054414209204E554C00204354524C081A20E0A6ACE0A6BEE0A682E0A6B2E0A6BE","E9C5",null],["1","","","",""]],"text_keys":[["61","0","0102"],["E9","18446744073709551615","00FF"],["5A","3","FF00"],["C5","4","8042"]]},"restore":"7fbe9e4b69a54f7d1cf2b17e6317dabf","restore_started":1795036316.875912,"captured_epoch":"20","restore_seconds":18.331310033798218}
+
+v220-recovery-connection.log
+PASS rollback after resumed restore returns exact pre-restore values
+TOTAL RECOVERY CONNECTION ASSERTIONS 6
+
+v220-recovery-cutover.log
+PASS rollback after recovered cutover returns exact original live data
+TOTAL CUTOVER ASSERTIONS 5
+
+v220-recovery-failures.log
+PASS OAuth link is raw JSON URL, not HTML-encoded
+TOTAL RECOVERY ASSERTIONS 24
+
+v220-release-recovery.log
+PASS large media rollback returns exact pre-restore content
+TOTAL RELEASE RECOVERY ASSERTIONS 16 PHP_PEAK=39845888
+
+v220-review-regressions.log
+PASS size-only cloud confirmation cannot remove local ZIP
+TOTAL REVIEW ASSERTIONS 6
+
+v220-upgrade-safety.log
+PASS recovery journals prevent storage-path orphaning
+TOTAL UPGRADE SAFETY ASSERTIONS 15
+
+v220-worker-attempts.log
+PASS unrecognized engine settings are rejected
+TOTAL WORKER ATTEMPT ASSERTIONS 5
+
+v220-worker-notice.log
+PASS schedule notice dismissal preserves independent emergency
+TOTAL WORKER NOTICE ASSERTIONS 14
+
+v220-worker-safety.log
+{"id":"67696065b23547ff863fbec9cb828ce3","kind":"backup","status":"cancelled","phase":"scan","created_at":"2026-11-18T21:13:01+00:00","components":["database"],"files":0,"bytes":0,"parts":[],"remote":[],"warnings":{"consistency":"Online InnoDB database snapshot: normal post edits can continue. Avoid plugin\/schema updates during capture. Files have a separate capture window; this is not an atomic database-plus-files snapshot."},"progress":33,"message":"Online database snapshot complete. Source data was read once; archive integrity verification follows.","updated_at":"2026-11-18T21:13:12+00:00","heartbeat":1795036382,"database_engine":"native","database_snapshot":{"mode":"online-innodb","engine":"native","capture_started_at":"2026-11-18T21:13:02+00:00","capture_finished_at":"2026-11-18T21:13:10+00:00"}}
+PASS nonzero native exit cannot publish a partial successful backup

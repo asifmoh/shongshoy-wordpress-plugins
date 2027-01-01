@@ -1,0 +1,47 @@
+.ssi-wrap {
+	max-width: 1440px;
+}
+.ssi-wrap .ssi-panel {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	margin: 1rem 0;
+	padding: 1rem;
+}
+.ssi-wrap .ssi-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+	gap: 1rem;
+}
+.ssi-wrap .ssi-panel-head,
+.ssi-wrap .ssi-filter,
+.ssi-wrap .ssi-row-actions {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: .5rem;
+	margin-bottom: .75rem;
+}
+.ssi-wrap .ssi-form {
+	display: grid;
+	gap: .75rem;
+	max-width: 55rem;
+}
+.ssi-wrap .ssi-form label { display: block; }
+.ssi-wrap input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+.ssi-wrap textarea {
+	max-width: 100%;
+}
+.ssi-wrap .ssi-form input[type="text"],
+.ssi-wrap .ssi-form input[type="url"],
+.ssi-wrap .ssi-form textarea {
+	display: block;
+	width: 100%;
+}
+.ssi-wrap .widefat { margin: .75rem 0; }
+.ssi-wrap td { overflow-wrap: anywhere; }
+.ssi-wrap .ssi-table-wrap { overflow-x: auto; }
+.ssi-wrap .ssi-pagination { margin: .75rem 0; }
+.ssi-wrap .ssi-status.is-ready { color: #006b3c; }
+.ssi-wrap .ssi-status.is-partial { color: #794700; }
+.ssi-wrap details { margin: .5rem 0; }
+.ssi-wrap .ssi-inline-warning { border-left: 4px solid #dba617; padding: .5rem; }

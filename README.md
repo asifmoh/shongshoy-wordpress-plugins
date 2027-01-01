@@ -1,6 +1,14 @@
 # Shongshoy WordPress Plugins and Theme
 
-This repository contains the current source for the Shongshoy WordPress plugins and Premium theme.
+## Current backup · 1 January 2027
+
+[Installable ZIPs and verification notes](backups/2027-01-01/) · [SHA-256 checksums](backups/2027-01-01/SHA256SUMS) · [Plugin source](current/plugins/) · [Premium v2 source](current/themes/shongshoy-premium-v2/)
+
+The snapshot covers 14 custom plugins and the active theme. Updated releases include Core 1.6.1, Knowledge Base 2.0.6, Reference Library 1.0.3, SEO Bridge 1.0.5 and Premium v2 2.3.7. The database and uploads are backed up separately.
+
+## Historical packages and releases
+
+The entries below describe earlier snapshots. Use the dated backup above for the current site.
 
 | Plugin | Version | Installed entry point |
 | --- | --- | --- |

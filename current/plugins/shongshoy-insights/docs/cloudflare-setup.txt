@@ -1,0 +1,148 @@
+SHONGSHOY INSIGHTS 2.0.1 — CLOUDFLARE REDIRECT SETUP (DRAFT)
+
+1. Back up WordPress and export the existing Insights redirect CSV/JSON.
+   Do not deactivate the local redirect engine yet. Test on a staging copy
+   that cannot accidentally write to the production Cloudflare account.
+2. In Cloudflare Account Home > Bulk Redirects, create a NEW empty redirect
+   list named ssi_shongshoy_redirects. Set its description EXACTLY to:
+   Managed by Shongshoy Insights
+   Do not reuse a shared list. Get its 32-character ID and account ID.
+   If a previous legacy list is active, preserve it until you have tested
+   the new list, then resolve overlapping sources and rule priority.
+3. Create an API token (My Profile > API Tokens > Custom token).
+   Permission: Account > Account Filter Lists > Edit. Restrict resources
+   to the one relevant account. Do not use a Global API Key.
+   No Rulesets, DNS, Workers or Analytics write permission is needed.
+4. Via your hosting file manager, put these three constants in wp-config.php
+   before the "stop editing" line, replacing the example values:
+   define( 'SSI_CF_ACCOUNT_ID', 'YOUR_ACCOUNT_ID' );
+   define( 'SSI_CF_REDIRECT_LIST_ID', 'YOUR_LIST_ID' );
+   define( 'SSI_CF_API_TOKEN', 'YOUR_LIMITED_TOKEN' );
+   Do not commit wp-config.php, put secrets in chat or expose them in logs.
+   Protect wp-config.php and use a server-side secret if available.
+5. In WordPress go to Shongshoy Insights > Cloudflare Redirects. Click Preview and check
+   connection. Inspect the counts, existing local rules and skipped rules.
+   Download full preview / diff JSON before applying.
+   Only approved exact path-version-2 301/302/307/308 rules are eligible.
+   Prefix, regex, 410/451, ambiguous encoding and suspected chains stay local.
+   Limit: 8,000 edge entries per inventory (and 4 MB serialized job budget), four entries per local rule
+   (www and bare host, with and without trailing slash; no scheme means both).
+   If a limit is exceeded, STOP. No truncation or partial write is allowed.
+6. Apply only after confirming the dedicated list's diff. This queues
+   incremental POST/DELETE batches of up to 100 items. Changed sources
+   require removal and re-addition; keep the local fallback ON. Never manually
+   edit the list concurrently. A pre-write snapshot is stored in a
+   non-autoloaded option; download the JSON backup after every change.
+   The WP-Cron worker validates each added destination, submits one batch,
+   polls and verifies inventory readback. Read failures retry with bounded
+   backoff. Uncertain writes pause and never retry blindly. Use a real server
+   cron invoking wp cron event run --due-now regularly if WP-Cron is disabled.
+   Check operation can advance a due job manually. Large lists may take time.
+   If the outcome is uncertain, check the Cloudflare dashboard and avoid
+   re-submitting. If an unknown state cannot be resolved, use the emergency
+   procedure below, not repeated API writes.
+7. In Cloudflare, activate a Bulk Redirect Rule selecting this list. Use:
+   (http.host in {"shongshoy.com" "www.shongshoy.com"} and http.request.method in {"GET" "HEAD"} and http.request.full_uri in $ssi_shongshoy_redirects)
+   Key: http.request.full_uri
+   Ensure both hostnames are proxied, and review existing redirect rule
+   ordering and URL normalization. Do not change global normalization
+   blindly. Keep unrelated rules and lists intact.
+8. Test actual HTTP requests from outside WordPress. Example:
+   curl -sS -I 'https://www.shongshoy.com/OLD-PATH/'
+   curl -sS -I 'https://shongshoy.com/OLD-PATH'
+   curl -sS -I 'http://www.shongshoy.com/OLD-PATH'
+   Compare Location/status with the original inventory; test Bengali
+   encoded paths (including lowercase/uppercase percent escapes), English,
+   trailing slashes, query preservation/drop and external media targets.
+   Check final destination HTTP status and redirect chain independently.
+   Test nonmatching URL, POST, login/admin routes, and 404 monitoring.
+   Do NOT turn off the whole origin engine when skipped rules exist.
+   Even with zero skips, only turn it off after all meaningful variants
+   and destinations pass. Keep the existing local rules as backup.
+9. For later additions/edits/deletions: use existing Insights Redirects UI,
+   then generate a fresh Preview, Apply, Check operation and test live.
+   Changes are not automatically published to Cloudflare in this release.
+   Google Search Console report is not a trusted redirect mapping. Extract
+   Table.csv from the 404 export and upload it in the Cloudflare Redirects
+   screen. Download the review CSV, validate content and HTTP 200, then add
+   confirmed source/destination rules using the existing Redirect Manager.
+   The review tool never creates redirects, calls Cloudflare or probes URLs.
+   Exact-slug lookup is bounded; unmatched or unprocessed rows remain review-only.
+10. Rollback: re-enable the local redirect engine before disabling the edge
+    rule. Download the backup. Restore previous snapshot (including empty) only
+    when remote inventory still matches the previous write. An empty prior list is restored using incremental deletions.
+    Never clear unrelated lists. For an unresolved unknown operation, first
+    confirm in Cloudflare that no operation is running, disable the managed
+    edge rule if necessary, restore the local engine, export the remote list
+    and inspect the backup. Only then an administrator with WP-CLI may run
+    wp option delete ssi_cf_redirect_operation
+    wp option delete ssi_cf_redirect_lease
+    This clears local operation tracking, not any Cloudflare data.
+    Make a new preview and reconcile before reactivating.
+11. Uninstall/deactivation does not delete the Cloudflare list. Disable the
+    edge rule separately if needed. No Cloudflare API requests on frontend.
+
+Official docs:
+https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/create-api/
+https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/how-it-works/
+https://developers.cloudflare.com/api/resources/rules/subresources/lists/subresources/items/methods/update/
+
+Release scope: opt-in approved incremental Bulk Redirect synchronization; no live-tested
+Cloudflare credential, automatic GSC remediation, Single Redirect
+migration, per-rule edge hit attribution or general-purpose account management in this draft.
+
+Local smoke tests: php tests/cloudflare-compile.php (from plugin directory).
+Run PHP lint on every changed PHP file and test actual Cloudflare API on staging before release.
+
+Backups: up to ten pre-write snapshots within an 8 MB total history budget,
+retained in non-autoloaded options. The latest one can be downloaded/restored.
+For other snapshots, export/review the option via WP-CLI before manual restore.
+Do not change the local inventory or the dedicated Cloudflare list during a job.
+An abandoned lease must not be cleared until no worker or Cloudflare operation is running.
+
+OPTIONAL AUTOMATIC SYNC
+After a successful manual sync or Confirm matching inventory, add
+define( 'SSI_CF_AUTO_SYNC', true );
+for hourly reconciliation of local additions. Existing local fallback must
+remain ON. Changes/deletions require manual approval unless you additionally
+set define( 'SSI_CF_AUTO_DELETE', true ); only after staging tests. Automatic
+sync refuses a remote list edited outside Insights and never blindly retries
+uncertain writes. Turn both flags off to stop automatic reconciliation.
+
+ACTIVATION CHECK
+Optionally grant Account > Mass URL Redirects > Read (not Write) to the token.
+Use Check Cloudflare rule activation and Check Cloudflare-only readiness.
+These inspect list/rule configuration, not actual HTTP delivery. Hybrid is
+recommended; do not disable local execution with unresolved/skipped rules.
+
+GSC REVIEW
+Historical _wp_old_slug candidates and published ?p=ID / ?page_id=ID matches
+are included. Query-specific candidates are not Bulk Redirect rules. Never
+redirect draft, private or ambiguous matches. Check actual target manually.
+
+BACKGROUND READBACK
+The worker reads one Cloudflare inventory page per scheduled step, with a
+persisted cursor and final list metadata verification. Manual preview still
+uses bounded synchronous pagination and can stop if the API is slow.
+For a paused conflict/unknown job, confirm there is no active Cloudflare
+operation, then use Abandon paused local job. This does not change remote
+items. Rollback of a partial job is allowed only if its current remote
+inventory exactly matches a recorded intermediate digest. If it does not,
+reconcile manually; do not overwrite external changes.
+
+EXTERNAL LIVE CHECK (optional)
+Download the full preview/diff JSON. On your computer run:
+python3 verify-edge.py ssi-cloudflare-preview.json --scheme both --limit 40 --offset 0
+Repeat with successive offsets. This checks status, Location and available
+edge/origin headers; it does not follow redirects or modify anything.
+Check query variants, final target status and rule priority separately.
+
+OPTIONAL HTTP ANALYTICS
+Create a separate read-only token with Zone > Analytics > Read restricted
+solely to shongshoy.com. Add to wp-config.php:
+define( 'SSI_CF_ZONE_ID', 'YOUR_ZONE_ID' );
+define( 'SSI_CF_ANALYTICS_TOKEN', 'YOUR_ANALYTICS_READ_TOKEN' );
+Use Refresh 24-hour Cloudflare analytics on the Cloudflare Redirects screen.
+The dashboard caches aggregate edge status, cache status and optionally
+origin status. Refresh at most every 15 minutes. No per-rule hit attribution
+or raw request logs. Counts may be sampled; missing fields are unavailable.

@@ -1,0 +1,43 @@
+{
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "760px",
+      "wideSize": "900px"
+    },
+    "color": {
+      "palette": [
+        {
+          "name": "Ink",
+          "slug": "ink",
+          "color": "#132d41"
+        },
+        {
+          "name": "Harbour",
+          "slug": "harbour",
+          "color": "#155e86"
+        },
+        {
+          "name": "Mist",
+          "slug": "mist",
+          "color": "#f3f6f9"
+        },
+        {
+          "name": "Paper",
+          "slug": "paper",
+          "color": "#ffffff"
+        }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "name": "Shongshoy Bangla",
+          "slug": "shongshoy-bangla",
+          "fontFamily": "\"Shongshoy Bangla\", \"Noto Sans Bengali\", \"Kohinoor Bangla\", serif"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,2196 @@
+.ss-islam-theme-row {
+	margin-top: 24px;
+}
+
+.ss-library-frame {
+	--ss-islam-bg: #ffffff;
+	--ss-islam-soft: #f5f8fb;
+	--ss-islam-border: rgba(20, 48, 71, 0.12);
+	--ss-islam-text: #1c2733;
+	--ss-islam-muted: #667483;
+	--ss-islam-accent: #207daf;
+	--ss-islam-accent-soft: rgba(32, 125, 175, 0.1);
+	margin: 0 auto;
+	max-width: 1600px;
+	padding: 0 18px;
+}
+
+.ss-library-layout {
+	align-items: start;
+	display: grid;
+	gap: 16px;
+	grid-template-columns: minmax(0, 1fr) 320px;
+}
+
+.ss-library-layout-no-sidebar {
+	display: block;
+}
+
+.ss-library-main {
+	min-width: 0;
+}
+
+body.shongshoy-islam-page .ss-islam-theme-row.ss-islam-no-sidebar {
+	display: block;
+	width: 100%;
+}
+
+body.shongshoy-islam-page #cm-primary.ss-islam-primary-full {
+	float: none;
+	width: 100%;
+	max-width: 100%;
+}
+
+body.shongshoy-islam-page .ss-islam-primary-full .cm-posts {
+	width: 100%;
+}
+
+.ss-islam-shell {
+	--ss-islam-bg: #ffffff;
+	--ss-islam-soft: #f5f8fb;
+	--ss-islam-border: rgba(20, 48, 71, 0.12);
+	--ss-islam-text: #1c2733;
+	--ss-islam-muted: #667483;
+	--ss-islam-accent: #207daf;
+	--ss-islam-accent-soft: rgba(32, 125, 175, 0.1);
+	background: var(--ss-islam-bg);
+	border: 1px solid var(--ss-islam-border);
+	border-radius: 10px;
+	box-shadow: 0 14px 40px rgba(20, 48, 71, 0.06);
+	color: var(--ss-islam-text);
+	margin: 0 0 28px;
+	overflow: hidden;
+}
+
+.ss-islam-shell a {
+	color: var(--ss-islam-accent);
+	text-decoration: none;
+}
+
+body.shongshoy-islam-page #toc_container,
+body.shongshoy-islam-page .shongshoy-toc,
+body.shongshoy-islam-page .shongshoy-about-article,
+body.shongshoy-islam-page .ss-fn-footnotes-area,
+body.shongshoy-islam-page .ss-fn-footnote-sep {
+	display: none !important;
+}
+
+.ss-islam-hero,
+.ss-islam-single-head {
+	background: linear-gradient(135deg, #f8fbfd 0%, #eef6fa 100%);
+	border-bottom: 1px solid var(--ss-islam-border);
+	padding: 28px;
+}
+
+.ss-islam-single-head {
+	align-items: flex-start;
+	display: flex;
+	gap: 18px;
+	justify-content: space-between;
+}
+
+.ss-islam-kicker {
+	color: var(--ss-islam-accent);
+	font-size: 13px;
+	font-weight: 800;
+	letter-spacing: 0;
+	margin: 0 0 8px;
+	text-transform: uppercase;
+}
+
+.ss-islam-hero h1,
+.ss-islam-single-head h1 {
+	color: var(--ss-islam-text);
+	font-size: 30px;
+	line-height: 1.35;
+	margin: 0 0 10px;
+}
+
+.ss-islam-hero p,
+.ss-islam-single-head p {
+	color: var(--ss-islam-muted);
+	font-size: 16px;
+	margin: 0;
+}
+
+.ss-islam-intro {
+	background: #fff;
+	border-bottom: 1px solid var(--ss-islam-border);
+	color: var(--ss-islam-text);
+	font-size: 16px;
+	line-height: 1.9;
+	padding: 22px 28px;
+}
+
+.ss-islam-intro p {
+	margin: 0;
+}
+
+.ss-islam-search-form {
+	align-items: stretch;
+	display: flex;
+	gap: 10px;
+	margin-top: 18px;
+	max-width: 720px;
+}
+
+.ss-islam-search-form input {
+	background: #fff;
+	border: 1px solid var(--ss-islam-border);
+	border-radius: 8px;
+	color: var(--ss-islam-text);
+	flex: 1 1 auto;
+	font-size: 16px;
+	line-height: 1.4;
+	margin: 0;
+	min-height: 46px;
+	padding: 10px 14px;
+	width: 100%;
+}
+
+.ss-islam-search-form button {
+	background: var(--ss-islam-accent);
+	border: 0;
+	border-radius: 8px;
+	color: #fff;
+	cursor: pointer;
+	flex: 0 0 auto;
+	font-size: 15px;
+	font-weight: 800;
+	line-height: 1;
+	min-height: 46px;
+	padding: 0 20px;
+}
+
+.ss-reference-search {
+	align-items: center;
+	background: #fff;
+	border: 1px solid var(--ss-islam-border);
+	border-radius: 10px;
+	box-shadow: 0 10px 26px rgba(20, 48, 71, 0.05);
+	display: grid;
+	gap: 16px;
+	grid-template-columns: minmax(220px, 0.35fr) minmax(280px, 1fr);
+	margin-bottom: 16px;
+	padding: 22px 28px;
+}
+
+.ss-reference-search-compact {
+	gap: 12px;
+	grid-template-columns: minmax(170px, 0.28fr) minmax(260px, 1fr);
+	padding: 14px 16px;
+}
+
+.ss-reference-search-no-copy {
+	grid-template-columns: 1fr;
+}
+
+.ss-reference-search-copy {
+	display: grid;
+	gap: 5px;
+}
+
+.ss-reference-search-copy strong {
+	color: var(--ss-islam-text);
+	font-size: 18px;
+	line-height: 1.35;
+}
+
+.ss-reference-search-copy span {
+	color: var(--ss-islam-muted);
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+.ss-reference-search-compact .ss-reference-search-copy span {
+	display: none;
+}
+
+.ss-reference-search-compact .ss-reference-search-copy strong {
+	font-size: 15px;
+}
+
+.ss-reference-search .ss-islam-search-form {
+	margin-top: 0;
+	max-width: none;
+}
+
+.ss-google-cse-results {
+	background: #fff;
+	border: 1px solid var(--ss-islam-border);
+	border-radius: 8px;
+	overflow: hidden;
+	padding: 8px;
+}
+
+.ss-google-cse-results .gsc-control-cse {
+	background: transparent;
+	border: 0;
+	font-family: inherit;
+	padding: 0;
+}
+
+.ss-google-cse-results .gsc-webResult.gsc-result,
+.ss-google-cse-results .gsc-results .gsc-imageResult {
+	border-color: var(--ss-islam-border);
+}
+
+.ss-google-cse-results .gs-title,
+.ss-google-cse-results .gs-title * {
+	color: #1378b8;
+	font-family: inherit;
+}
+
+.ss-google-cse-results .gs-snippet,
+.ss-google-cse-results .gsc-url-top,
+.ss-google-cse-results .gsc-url-bottom {
+	font-family: inherit;
+}
+
+.ss-library-sidebar {
+	min-width: 0;
+	position: sticky;
+	top: 86px;
+	z-index: 1;
+}
+
+.ss-library-sidebar-card {
+	background: #fff;
+	border: 1px solid var(--ss-islam-border);
+	border-radius: 10px;
+	box-shadow: 0 14px 36px rgba(20, 48, 71, 0.06);
+	max-height: calc(100vh - 110px);
+	overflow: auto;
+	padding: 18px;
+	scrollbar-width: thin;
+}
+
+.ss-library-sidebar-head {
+	border-bottom: 1px solid var(--ss-islam-border);
+	display: grid;
+	gap: 4px;
+	margin-bottom: 10px;
+	padding-bottom: 12px;
+}
+
+.ss-library-sidebar-head strong {
+	color: var(--ss-islam-text);
+	font-size: 19px;
+	line-height: 1.35;
+}
+
+.ss-library-sidebar-head span {
+	color: var(--ss-islam-muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.ss-library-tree ul {
+	display: grid;
+	gap: 2px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.ss-library-tree li {
+	margin: 0;
+	padding: 0;
+}
+
+.ss-library-tree details {
+	margin: 0;
+}
+
+.ss-library-tree summary,
+.ss-library-tree-leaf {
+	align-items: flex-start;
+	border-radius: 8px;
+	color: var(--ss-islam-text);
+	display: grid;
+	gap: 8px;
+	grid-template-columns: 24px minmax(0, 1fr);
+	list-style: none;
+	padding: 8px 8px;
+}
+
+.ss-library-tree summary::-webkit-details-marker {
+	display: none;
+}
+
+.ss-library-tree summary {
+	cursor: pointer;
+}
+
+.ss-library-tree a,
+.ss-library-tree span {
+	color: var(--ss-islam-text);
+	display: block;
+	font-size: 15px;
+	font-weight: 750;
+	line-height: 1.45;
+	text-decoration: none;
+}
+
+.ss-library-tree small {
+	color: var(--ss-islam-muted);
+	display: block;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.45;
+	margin-top: 2px;
+}
+
+.ss-library-tree-chevron,
+.ss-library-tree-dot {
+	align-items: center;
+	background: var(--ss-islam-accent-soft);
+	border-radius: 999px;
+	color: var(--ss-islam-accent);
+	display: inline-flex !important;
+	font-size: 16px !important;
+	font-weight: 900 !important;
+	height: 24px;
+	justify-content: center;
+	line-height: 1 !important;
+	width: 24px;
+}
+
+.ss-library-tree details[open] > summary .ss-library-tree-chevron {
+	transform: rotate(90deg);
+}
+
+.ss-library-tree-dot::before {
+	content: "";
+	background: currentColor;
+	border-radius: 999px;
+	display: block;
+	height: 6px;
+	width: 6px;
+}
+
+.ss-library-tree details > ul {
+	border-left: 1px solid var(--ss-islam-border);
+	margin: 2px 0 8px 20px;
+	padding-left: 8px;
+}
+
+.ss-library-tree-item.is-active > details > summary,
+.ss-library-tree-item.is-active > .ss-library-tree-leaf {
+	background: var(--ss-islam-accent-soft);
+}
+
+.ss-library-tree-item.is-active > details > summary a,
+.ss-library-tree-item.is-active > .ss-library-tree-leaf a {
+	color: var(--ss-islam-accent);
+}
+
+.ss-islam-search-results {
+	display: grid;
+	gap: 12px;
+}
+
+.ss-islam-search-result {
+	background: #fff;
+	border: 1px solid var(--ss-islam-border);
+	border-radius: 8px;
+	display: block;
+	padding: 14px 16px;
+}
+
+.ss-islam-search-result strong {
+	color: var(--ss-islam-text);
+	display: block;
+	font-size: 17px;
+	margin-bottom: 5px;
+}
+
+.ss-islam-search-result span {
+	color: var(--ss-islam-muted);
+	display: block;
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+.ss-quran-surah-ar {
+	color: var(--ss-islam-text) !important;
+	font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", Georgia, serif;
+	font-size: 32px !important;
+	line-height: 1.8;
+	text-align: right;
+}
+
+.ss-islam-id {
+	background: var(--ss-islam-accent);
+	border-radius: 999px;
+	color: #fff;
+	display: inline-flex;
+	flex: 0 0 auto;
+	font-size: 14px;
+	font-weight: 800;
+	line-height: 1;
+	padding: 10px 14px;
+}
+
+.ss-islam-breadcrumbs {
+	align-items: center;
+	background: #fff;
+	border-bottom: 1px solid var(--ss-islam-border);
+	color: var(--ss-islam-muted);
+	display: flex;
+	flex-wrap: wrap;
+	font-size: 13px;
+	gap: 8px;
+	padding: 14px 24px;
+}
+
+.ss-islam-breadcrumbs > * + *::before {
+	color: #9aa7b4;
+	content: "/";
+	margin-right: 8px;
+}
+
+.ss-islam-breadcrumbs a {
+	color: var(--ss-islam-accent);
+	font-weight: 700;
+}
+
+.ss-islam-tools {
+	background: #fff;
+	border-bottom: 1px solid var(--ss-islam-border);
+	display: grid;
+	gap: 10px;
+	padding: 16px 24px;
+}
+
+.ss-islam-spp,
+.ss-islam-copy-tools {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 7px;
+	margin: 0;
+}
+
+.ss-islam-spp .ss-spp-buttons {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 7px;
+}
+
+.ss-islam-spp .ss-spp-btn {
+	align-items: center;
+	appearance: none;
+	background: #fff;
+	border: 1px solid #e4e4e7;
+	border-radius: 999px;
+	box-sizing: border-box;
+	color: #111;
+	cursor: pointer;
+	display: inline-flex;
+	height: 36px;
+	justify-content: center;
+	line-height: 1;
+	margin: 0;
+	padding: 0;
+	text-decoration: none;
+	transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+	width: 36px;
+}
+
+.ss-islam-spp .ss-spp-btn:hover {
+	background: #f8f8fa;
+	border-color: #d4d4d8;
+	transform: translateY(-1px);
+}
+
+.ss-islam-spp .ss-spp-btn:focus-visible {
+	border-color: #93c5fd;
+	box-shadow: 0 0 0 3px rgba(0, 120, 255, 0.25);
+	outline: none;
+}
+
+.ss-islam-spp .ss-spp-icon,
+.ss-islam-spp .ss-spp-btn svg {
+	display: block;
+	fill: currentColor;
+	height: 20px;
+	pointer-events: none;
+	width: 20px;
+}
+
+.ss-islam-copy-tools > span {
+	color: var(--ss-islam-muted);
+	font-size: 13px;
+	font-weight: 800;
+	margin-right: 2px;
+}
+
+.ss-islam-copy-btn,
+.ss-islam-inline-copy {
+	align-items: center;
+	appearance: none;
+	background: var(--ss-islam-soft);
+	border: 1px solid var(--ss-islam-border);
+	border-radius: 999px;
+	color: var(--ss-islam-text);
+	cursor: pointer;
+	display: inline-flex;
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 800;
+	justify-content: center;
+	line-height: 1;
+	min-height: 34px;
+	padding: 8px 12px;
+	text-decoration: none;
+	transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.ss-islam-copy-btn:hover,
+.ss-islam-inline-copy:hover {
+	background: var(--ss-islam-accent);
+	border-color: var(--ss-islam-accent);
+	color: #fff;
+	transform: translateY(-1px);
+}
+
+.ss-translation-head {
+	align-items: flex-start;
+	display: flex;
+	gap: 10px;
+	justify-content: space-between;
+	margin-bottom: 8px;
+}
+
+.ss-translation-head strong {
+	margin-bottom: 0;
+}
+
+.ss-islam-inline-copy {
+	flex: 0 0 auto;
+	font-size: 12px;
+	min-height: 28px;
+	padding: 6px 10px;
+}
+
+.ss-islam-toast {
+	background: rgba(15, 28, 41, 0.92);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 999px;
+	bottom: 24px;
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+	color: #fff;
+	font-size: 14px;
+	font-weight: 800;
+	left: 50%;
+	line-height: 1.4;
+	max-width: min(92vw, 420px);
+	opacity: 0;
+	padding: 10px 18px;
+	pointer-events: none;
+	position: fixed;
+	transform: translateX(-50%) translateY(10px);
+	transition: opacity 0.22s ease, transform 0.22s ease;
+	z-index: 999999;
+}
+
+.ss-islam-toast.is-visible {
+	opacity: 1;
+	transform: translateX(-50%) translateY(0);
+}
+
+.ss-islam-collapsible {
+	background: #fff;
+	border-bottom: 1px solid var(--ss-islam-border);
+}
+
+.ss-islam-collapsible summary {
+	align-items: center;
+	cursor: pointer;
+	display: flex;
+	gap: 16px;
+	justify-content: space-between;
+	list-style: none;
+	padding: 20px 24px;
+}
+
+.ss-islam-collapsible summary::-webkit-details-marker {
+	display: none;
+}
+
+.ss-islam-collapsible summary strong {
+	color: var(--ss-islam-text);
+	display: block;
+	font-size: 18px;
+	font-weight: 850;
+	line-height: 1.35;
+	margin: 0 0 4px;
+}
+
+.ss-islam-collapsible summary small {
+	color: var(--ss-islam-muted);
+	display: block;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+.ss-islam-collapsible summary em {
+	background: var(--ss-islam-accent);
+	border-radius: 999px;
+	color: #fff;
+	flex: 0 0 auto;
+	font-size: 13px;
+	font-style: normal;
+	font-weight: 850;
+	line-height: 1;
+	padding: 9px 14px;
+}
+
+.ss-islam-collapsible[open] summary {
+	border-bottom: 1px solid var(--ss-islam-border);
+}
+
+.ss-islam-collapsible .ss-collapsible-hide,
+.ss-islam-collapsible[open] .ss-collapsible-show {
+	display: none;
+}
+
+.ss-islam-collapsible[open] .ss-collapsible-hide {
+	display: inline;
+}
+
+.ss-islam-grid {
+	display: grid;
+	gap: 14px;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	padding: 24px;
+}
+
+.ss-islam-card,
+.ss-islam-row,
+.ss-quran-ayah-card {
+	background: #fff;
+	border: 1px solid var(--ss-islam-border);
+	border-radius: 8px;
+	color: var(--ss-islam-text);
+	transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.ss-islam-card {
+	display: block;
+	padding: 18px;
+}
+
+.ss-islam-card:hover,
+.ss-islam-row:hover,
+.ss-quran-ayah-card:hover {
+	border-color: rgba(32, 125, 175, 0.38);
+	box-shadow: 0 10px 26px rgba(32, 125, 175, 0.1);
+	transform: translateY(-1px);
+}
+
+.ss-islam-card strong {
+	color: var(--ss-islam-text);
+	display: block;
+	font-size: 20px;
+	margin-bottom: 8px;
+}
+
+.ss-islam-card span,
+.ss-islam-row small,
+.ss-quran-ayah-card small {
+	color: var(--ss-islam-muted);
+	display: block;
+	font-size: 13px;
+	line-height: 1.7;
+}
+
+.ss-volume-topic {
+	color: var(--ss-islam-accent);
+	display: block;
+	font-size: 14px;
+	font-style: normal;
+	font-weight: 750;
+	line-height: 1.55;
+	margin: -2px 0 8px;
+}
+
+.ss-islam-list,
+.ss-quran-ayah-list {
+	display: grid;
+	gap: 10px;
+	padding: 24px;
+}
+
+.ss-islam-row,
+.ss-quran-ayah-card {
+	align-items: center;
+	display: grid;
+	gap: 12px;
+	grid-template-columns: 46px minmax(0, 1fr) auto;
+	padding: 14px 16px;
+}
+
+.ss-quran-ayah-card {
+	align-items: flex-start;
+	grid-template-columns: 46px minmax(0, 1fr);
+}
+
+.ss-islam-number {
+	align-items: center;
+	background: var(--ss-islam-accent-soft);
+	border-radius: 999px;
+	color: var(--ss-islam-accent);
+	display: inline-flex;
+	font-weight: 800;
+	height: 36px;
+	justify-content: center;
+	width: 36px;
+}
+
+.ss-islam-row strong {
+	color: var(--ss-islam-text);
+	display: block;
+	font-size: 16px;
+}
+
+.ss-islam-row em {
+	color: var(--ss-islam-text);
+	font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", Georgia, serif;
+	font-size: 22px;
+	font-style: normal;
+}
+
+.ss-quran-card-body strong {
+	color: var(--ss-islam-text);
+	display: block;
+	font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", Georgia, serif;
+	font-size: 25px;
+	font-weight: 500;
+	line-height: 2;
+	margin-bottom: 8px;
+	text-align: right;
+}
+
+.ss-quran-tree {
+	display: grid;
+	gap: 10px;
+	padding: 24px;
+}
+
+.ss-quran-tree-surah {
+	background: #fff;
+	border: 1px solid var(--ss-islam-border);
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.ss-quran-tree-surah summary {
+	align-items: center;
+	cursor: pointer;
+	display: grid;
+	gap: 12px;
+	grid-template-columns: 46px minmax(0, 1fr) auto 24px;
+	list-style: none;
+	padding: 14px 16px;
+}
+
+.ss-quran-tree-surah summary::-webkit-details-marker {
+	display: none;
+}
+
+.ss-quran-tree-surah summary::after {
+	color: var(--ss-islam-accent);
+	content: "+";
+	font-size: 20px;
+	font-weight: 800;
+	grid-column: 4;
+}
+
+.ss-quran-tree-surah[open] summary::after {
+	content: "-";
+}
+
+.ss-quran-tree-surah strong {
+	color: var(--ss-islam-text);
+	display: block;
+	font-size: 16px;
+}
+
+.ss-quran-tree-surah small {
+	color: var(--ss-islam-muted);
+	display: block;
+	font-size: 13px;
+	line-height: 1.7;
+}
+
+.ss-quran-tree-surah em {
+	color: var(--ss-islam-text);
+	font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", Georgia, serif;
+	font-size: 22px;
+	font-style: normal;
+}
+
+.ss-quran-ayah-tree {
+	border-top: 1px solid var(--ss-islam-border);
+	display: grid;
+	gap: 8px;
+	grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+	padding: 14px 16px 16px;
+}
+
+.ss-quran-ayah-tree a {
+	align-items: center;
+	aspect-ratio: 1 / 1;
+	background: var(--ss-islam-soft);
+	border: 1px solid var(--ss-islam-border);
+	border-radius: 8px;
+	color: var(--ss-islam-accent);
+	display: inline-flex;
+	font-size: 13px;
+	font-weight: 800;
+	justify-content: center;
+	line-height: 1;
+}
+
+.ss-quran-ayah-tree a:hover,
+.ss-quran-ayah-tree a.is-active {
+	background: var(--ss-islam-accent);
+	border-color: var(--ss-islam-accent);
+	color: #fff;
+}
+
+.ss-islam-panel {
+	border-bottom: 1px solid var(--ss-islam-border);
+	padding: 26px 28px;
+}
+
+.ss-islam-panel h2 {
+	color: var(--ss-islam-text);
+	font-size: 24px;
+	line-height: 1.35;
+	margin: 0 0 14px;
+}
+
+.ss-islam-panel p {
+	color: var(--ss-islam-text);
+	font-size: 18px;
+	line-height: 1.9;
+	margin: 0 0 16px;
+}
+
+.ss-hadith-meta {
+	background: #fff;
+	border-bottom: 1px solid var(--ss-islam-border);
+	display: grid;
+	gap: 12px;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	padding: 18px 28px;
+}
+
+.ss-hadith-meta div {
+	background: var(--ss-islam-soft);
+	border: 1px solid var(--ss-islam-border);
+	border-radius: 8px;
+	padding: 12px 14px;
+}
+
+.ss-hadith-meta span {
+	color: var(--ss-islam-muted);
+	display: block;
+	font-size: 13px;
+	font-weight: 800;
+	line-height: 1.4;
+	margin-bottom: 4px;
+}
+
+.ss-hadith-meta strong {
+	color: var(--ss-islam-text);
+	display: block;
+	font-size: 16px;
+	line-height: 1.6;
+}
+
+.ss-hadith-arabic {
+	background: #fffdf8;
+}
+
+.ss-hadith-arabic h2 {
+	text-align: right;
+}
+
+.ss-hadith-arabic p {
+	font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", Georgia, serif;
+	font-size: 30px;
+	line-height: 2.2;
+	text-align: right;
+}
+
+.ss-hadith-translation p {
+	font-size: 19px;
+	line-height: 2;
+}
+
+.ss-hadith-details {
+	background: #fbfdff;
+	border-bottom: 1px solid var(--ss-islam-border);
+	padding: 20px 28px;
+}
+
+.ss-hadith-details p {
+	color: var(--ss-islam-text);
+	font-size: 18px;
+	line-height: 1.8;
+	margin: 0 0 8px;
+}
+
+.ss-hadith-toc {
+	background: #fff;
+}
+
+.ss-hadith-toc-grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding: 20px 24px;
+}
+
+.ss-hadith-toc a {
+	align-items: center;
+	background: var(--ss-islam-soft);
+	border: 1px solid var(--ss-islam-border);
+	border-radius: 999px;
+	color: var(--ss-islam-accent) !important;
+	display: inline-flex;
+	font-size: 14px;
+	font-weight: 800;
+	justify-content: center;
+	line-height: 1;
+	min-height: 34px;
+	min-width: 44px;
+	padding: 8px 10px;
+	text-decoration: none !important;
+}
+
+.ss-hadith-chapter-stack {
+	background: #fff;
+	display: grid;
+	gap: 16px;
+	padding: 24px;
+}
+
+.ss-hadith-chapter-item {
+	background: #fff;
+	border: 1px solid var(--ss-islam-border);
+	border-radius: 10px;
+	overflow: hidden;
+}
+
+.ss-hadith-chapter-item > header {
+	align-items: center;
+	background: var(--ss-islam-soft);
+	border-bottom: 1px solid var(--ss-islam-border);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	justify-content: space-between;
+	padding: 12px 16px;
+}
+
+.ss-hadith-number-link {
+	color: var(--ss-islam-text) !important;
+	font-size: 17px;
+	font-weight: 800;
+}
+
+.ss-hadith-grade-mini {
+	background: var(--ss-islam-accent-soft);
+	border-radius: 999px;
+	color: var(--ss-islam-accent);
+	display: inline-flex;
+	font-size: 13px;
+	font-style: normal;
+	font-weight: 800;
+	line-height: 1;
+	padding: 7px 10px;
+}
+
+.ss-hadith-chapter-ar,
+.ss-hadith-chapter-bn {
+	padding: 18px 20px;
+}
+
+.ss-hadith-chapter-ar h3,
+.ss-hadith-chapter-bn h3 {
+	color: var(--ss-islam-muted);
+	font-size: 17px;
+	font-weight: 800;
+	line-height: 1.4;
+	margin: 0 0 12px;
+}
+
+.ss-hadith-chapter-bn .ss-translation-head {
+	margin-bottom: 12px;
+}
+
+.ss-hadith-chapter-bn .ss-translation-head h3 {
+	margin-bottom: 0;
+}
+
+.ss-hadith-chapter-ar {
+	background: #fffdf8;
+	border-bottom: 1px solid var(--ss-islam-border);
+}
+
+.ss-hadith-chapter-ar p {
+	font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", Georgia, serif;
+	font-size: 26px;
+	line-height: 2.15;
+	margin-bottom: 0;
+	text-align: right;
+}
+
+.ss-hadith-chapter-bn p {
+	font-size: 18px;
+	line-height: 1.95;
+	margin-bottom: 0;
+}
+
+.ss-hadith-narrator {
+	border-top: 1px solid var(--ss-islam-border);
+	color: var(--ss-islam-muted);
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1.7;
+	margin: 0;
+	padding: 12px 20px 16px;
+}
+
+.ss-reference-page {
+	background: #fff;
+	border-bottom: 1px solid var(--ss-islam-border);
+	scroll-margin-top: 80px;
+}
+
+.ss-reference-page-head {
+	align-items: center;
+	background: var(--ss-islam-soft);
+	border-bottom: 1px solid var(--ss-islam-border);
+	display: flex;
+	gap: 12px;
+	justify-content: space-between;
+	padding: 16px 24px;
+}
+
+.ss-reference-page-head h2 {
+	color: var(--ss-islam-text);
+	font-size: 22px;
+	line-height: 1.35;
+	margin: 0;
+}
+
+.ss-reference-page .ss-islam-panel {
+	border-bottom: 1px solid var(--ss-islam-border);
+}
+
+.ss-reference-page .ss-islam-panel h3 {
+	color: var(--ss-islam-muted);
+	font-size: 15px;
+	font-weight: 800;
+	letter-spacing: 0;
+	line-height: 1.35;
+	margin: 0 0 14px;
+	text-transform: uppercase;
+}
+
+.ss-hadith-details p:last-child {
+	margin-bottom: 0;
+}
+
+.ss-hadith-details strong {
+	font-weight: 800;
+}
+
+.ss-hadith-grade {
+	color: var(--ss-hadith-grade-color, var(--ss-islam-accent));
+	font-weight: 800;
+}
+
+.ss-hadith-grade-mini {
+	background: rgba(32, 125, 175, 0.1);
+	border: 1px solid rgba(32, 125, 175, 0.18);
+	border-radius: 999px;
+	color: var(--ss-islam-accent);
+	display: inline-flex;
+	font-size: 13px;
+	font-style: normal;
+	font-weight: 800;
+	line-height: 1;
+	margin: 0 0 8px;
+	padding: 6px 9px;
+	width: max-content;
+}
+
+.ss-quran-arabic {
+	background: #fffdf8;
+}
+
+.ss-quran-arabic p {
+	font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", Georgia, serif;
+	font-size: 30px;
+	line-height: 2.2;
+	text-align: right;
+}
+
+.ss-translation-stack {
+	display: grid;
+	gap: 14px;
+}
+
+.ss-translation-item {
+	background: var(--ss-islam-soft);
+	border: 1px solid var(--ss-islam-border);
+	border-radius: 8px;
+	padding: 16px;
+}
+
+.ss-translation-item strong {
+	color: var(--ss-islam-accent);
+	display: block;
+	font-size: 15px;
+	margin-bottom: 8px;
+}
+
+.ss-translation-item p {
+	font-size: 18px;
+	line-height: 1.9;
+	margin: 0 0 12px;
+}
+
+.ss-translation-item p:last-child,
+.ss-islam-panel p:last-child {
+	margin-bottom: 0;
+}
+
+.ss-tafsir-panel {
+	background: #fbfdff;
+}
+
+.ss-tafsir-panel .ss-translation-item {
+	background: #fff;
+}
+
+.ss-tafsir-panel .ss-translation-item p {
+	font-size: 17px;
+}
+
+.ss-tafsir-text {
+	color: var(--ss-islam-text);
+	font-size: 17px;
+	line-height: 1.9;
+}
+
+.ss-tafsir-text p {
+	margin: 0 0 14px;
+}
+
+.ss-tafsir-source {
+	color: var(--ss-islam-muted);
+	font-size: 15px;
+	line-height: 1.6;
+	margin: 2px 0 14px;
+}
+
+.ss-tafsir-source a {
+	font-weight: 800;
+	margin-inline-start: 6px;
+}
+
+.ss-reference-lead {
+	color: var(--ss-islam-text) !important;
+	font-size: 1.12em !important;
+	font-weight: 800 !important;
+	line-height: 1.65 !important;
+	margin: 0 0 8px !important;
+}
+
+.ss-reference-quote {
+	background: rgba(32, 125, 175, 0.08);
+	border-radius: 6px;
+	color: var(--ss-islam-text);
+	font-weight: 650;
+	padding: 1px 5px;
+	quotes: "“" "”" "‘" "’";
+}
+
+.ss-reference-cite,
+.ss-islam-panel cite {
+	color: var(--ss-islam-muted);
+	font-size: 0.94em;
+	font-style: italic;
+	font-weight: 650;
+	white-space: normal;
+}
+
+.ss-reference-inline-heading {
+	color: var(--ss-islam-accent);
+	font-weight: 850;
+}
+
+.ss-islam-panel em,
+.ss-islam-panel i {
+	color: var(--ss-islam-muted);
+	font-style: italic;
+	font-weight: 600;
+}
+
+.ss-quran-arabic .ss-reference-lead,
+.ss-fathul-arabic .ss-reference-lead,
+.ss-fatwa-arabic .ss-reference-lead {
+	font-size: 1.05em !important;
+	line-height: 1.8 !important;
+}
+
+.ss-fathul-bangla .ss-reference-lead,
+.ss-fatwa-bangla .ss-reference-lead,
+.ss-tafsir-text .ss-reference-lead {
+	border-left: 3px solid var(--ss-islam-accent);
+	padding-left: 10px;
+}
+
+.ss-tafsir-page-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+	gap: 10px;
+	padding-top: 16px;
+}
+
+.ss-tafsir-page-grid a,
+.ss-tafsir-page-toc a {
+	border: 1px solid var(--ss-islam-border);
+	border-radius: 999px;
+	background: var(--ss-islam-soft);
+	color: var(--ss-islam-accent);
+	font-weight: 800;
+	text-align: center;
+	text-decoration: none;
+}
+
+.ss-tafsir-page-grid a {
+	padding: 9px 12px;
+}
+
+.ss-tafsir-page-grid a:hover,
+.ss-tafsir-page-toc a:hover {
+	background: var(--ss-islam-accent);
+	color: #fff;
+}
+
+.ss-tafsir-page-toc {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin: 22px 0 0;
+	padding: 18px 22px;
+	border-top: 1px solid var(--ss-islam-border);
+	border-bottom: 1px solid var(--ss-islam-border);
+	background: var(--ss-islam-surface);
+}
+
+.ss-tafsir-page-toc strong {
+	margin-right: 6px;
+	color: var(--ss-islam-heading);
+}
+
+.ss-tafsir-page-toc a {
+	min-width: 44px;
+	padding: 7px 12px;
+}
+
+.ss-qurtubi-page {
+	scroll-margin-top: 92px;
+}
+
+.ss-qurtubi-arabic p {
+	font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", Georgia, serif;
+	font-size: 25px;
+	line-height: 2.15;
+	text-align: right;
+}
+
+.ss-qurtubi-bangla p {
+	font-size: 19px;
+	line-height: 1.95;
+	text-align: justify;
+}
+
+.ss-manthur-page {
+	scroll-margin-top: 92px;
+}
+
+.ss-manthur-arabic p {
+	font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", Georgia, serif;
+	font-size: 25px;
+	line-height: 2.15;
+	text-align: right;
+}
+
+.ss-manthur-bangla p {
+	font-size: 19px;
+	line-height: 1.95;
+	text-align: justify;
+}
+
+.ss-fathul-page-grid {
+	display: grid;
+	gap: 8px;
+	grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+	padding: 24px;
+}
+
+.ss-fathul-page-grid a {
+	align-items: center;
+	background: #fff;
+	border: 1px solid var(--ss-islam-border);
+	border-radius: 8px;
+	color: var(--ss-islam-accent);
+	display: inline-flex;
+	font-size: 14px;
+	font-weight: 800;
+	justify-content: center;
+	min-height: 46px;
+}
+
+.ss-fathul-page-grid a:hover {
+	background: var(--ss-islam-accent);
+	color: #fff;
+}
+
+.ss-fathul-arabic {
+	background: #fffdf8;
+}
+
+.ss-fathul-arabic p {
+	font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", Georgia, serif;
+	font-size: 25px;
+	line-height: 2.2;
+	text-align: right;
+}
+
+.ss-fathul-bangla p {
+	font-size: 18px;
+	line-height: 1.95;
+	margin-bottom: 14px;
+}
+
+.ss-fatwa-record + .ss-fatwa-record {
+	border-top: 1px solid var(--ss-islam-border);
+	margin-top: 22px;
+	padding-top: 22px;
+}
+
+.ss-fatwa-record {
+	position: relative;
+}
+
+.ss-fatwa-bangla p {
+	line-height: 2;
+}
+
+.ss-fathul-footnotes {
+	background: var(--ss-islam-soft);
+}
+
+.ss-fathul-footnotes ol {
+	margin: 0 0 0 22px;
+}
+
+.ss-fathul-footnotes li {
+	color: var(--ss-islam-text);
+	font-size: 16px;
+	line-height: 1.8;
+	margin-bottom: 10px;
+}
+
+.ss-reference-footnotes {
+	background: var(--ss-islam-soft);
+	border: 1px solid var(--ss-islam-border);
+	border-radius: 8px;
+	margin-top: 16px;
+	padding: 14px 16px;
+}
+
+.ss-reference-footnotes > strong {
+	color: var(--ss-islam-text);
+	display: block;
+	font-size: 16px;
+	margin-bottom: 8px;
+}
+
+.ss-reference-footnotes ol {
+	margin: 0 0 0 20px;
+}
+
+.ss-reference-footnotes li {
+	color: var(--ss-islam-text);
+	font-size: 15px;
+	line-height: 1.75;
+	margin-bottom: 8px;
+}
+
+.ss-reference-footnotes li span {
+	color: var(--ss-islam-accent);
+	font-weight: 800;
+}
+
+.ss-islam-rich-content {
+	font-size: 18px;
+	line-height: 1.9;
+}
+
+.ss-islam-rich-content h2,
+.ss-islam-rich-content h3,
+.ss-islam-rich-content h4 {
+	color: var(--ss-islam-text);
+	line-height: 1.35;
+	margin: 0 0 14px;
+}
+
+.ss-islam-rich-content h2 {
+	font-size: 26px;
+}
+
+.ss-islam-rich-content h3 {
+	font-size: 23px;
+}
+
+.ss-islam-rich-content h4 {
+	font-size: 20px;
+}
+
+.ss-islam-rich-content ul,
+.ss-islam-rich-content ol {
+	margin: 0 0 18px 24px;
+}
+
+.ss-islam-rich-content li {
+	margin-bottom: 8px;
+}
+
+.ss-islam-rich-content blockquote {
+	background: var(--ss-islam-soft);
+	border-left: 4px solid var(--ss-islam-accent);
+	margin: 20px 0;
+	padding: 16px 18px;
+}
+
+.ss-islam-next-prev {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	justify-content: space-between;
+	padding: 22px 28px 28px;
+}
+
+.ss-islam-next-prev a {
+	background: var(--ss-islam-accent);
+	border-radius: 999px;
+	color: #fff !important;
+	display: inline-flex;
+	font-size: 14px;
+	font-weight: 800;
+	line-height: 1;
+	padding: 12px 16px;
+}
+
+html.ss-dark-mode .ss-library-frame,
+html.ss-dark-mode .ss-islam-shell,
+body.wp-dark-mode-active .ss-library-frame,
+body.wp-dark-mode-active .ss-islam-shell {
+	--ss-islam-bg: #142231;
+	--ss-islam-soft: #0f1b28;
+	--ss-islam-border: rgba(155, 200, 218, 0.2);
+	--ss-islam-text: #edf7fb;
+	--ss-islam-muted: #a9bac7;
+	--ss-islam-accent: #7bd8ff;
+	--ss-islam-accent-soft: rgba(123, 216, 255, 0.12);
+	box-shadow: none;
+}
+
+html.ss-dark-mode .ss-islam-hero,
+html.ss-dark-mode .ss-islam-single-head,
+body.wp-dark-mode-active .ss-islam-hero,
+body.wp-dark-mode-active .ss-islam-single-head {
+	background: linear-gradient(135deg, #172b3c 0%, #102032 100%);
+}
+
+html.ss-dark-mode .ss-islam-breadcrumbs,
+html.ss-dark-mode .ss-islam-intro,
+html.ss-dark-mode .ss-islam-tools,
+html.ss-dark-mode .ss-reference-search,
+html.ss-dark-mode .ss-library-sidebar-card,
+html.ss-dark-mode .ss-islam-card,
+html.ss-dark-mode .ss-islam-row,
+html.ss-dark-mode .ss-quran-tree-surah,
+html.ss-dark-mode .ss-quran-ayah-card,
+html.ss-dark-mode .ss-translation-item,
+html.ss-dark-mode .ss-islam-search-form input,
+html.ss-dark-mode .ss-islam-search-result,
+html.ss-dark-mode .ss-google-cse-results,
+html.ss-dark-mode .ss-islam-collapsible,
+html.ss-dark-mode .ss-fathul-page-grid a,
+html.ss-dark-mode .ss-tafsir-page-grid a,
+html.ss-dark-mode .ss-tafsir-page-toc,
+html.ss-dark-mode .ss-tafsir-page-toc a,
+html.ss-dark-mode .ss-reference-footnotes,
+html.ss-dark-mode .ss-hadith-meta,
+html.ss-dark-mode .ss-hadith-details,
+html.ss-dark-mode .ss-hadith-toc,
+html.ss-dark-mode .ss-hadith-toc a,
+html.ss-dark-mode .ss-hadith-chapter-stack,
+html.ss-dark-mode .ss-hadith-chapter-item,
+html.ss-dark-mode .ss-hadith-chapter-item > header,
+html.ss-dark-mode .ss-reference-page,
+html.ss-dark-mode .ss-reference-page-head,
+body.wp-dark-mode-active .ss-islam-breadcrumbs,
+body.wp-dark-mode-active .ss-islam-intro,
+body.wp-dark-mode-active .ss-islam-tools,
+body.wp-dark-mode-active .ss-reference-search,
+body.wp-dark-mode-active .ss-library-sidebar-card,
+body.wp-dark-mode-active .ss-islam-card,
+body.wp-dark-mode-active .ss-islam-row,
+body.wp-dark-mode-active .ss-quran-tree-surah,
+body.wp-dark-mode-active .ss-quran-ayah-card,
+body.wp-dark-mode-active .ss-translation-item,
+body.wp-dark-mode-active .ss-islam-search-form input,
+body.wp-dark-mode-active .ss-islam-search-result,
+body.wp-dark-mode-active .ss-google-cse-results,
+body.wp-dark-mode-active .ss-islam-collapsible,
+body.wp-dark-mode-active .ss-fathul-page-grid a,
+body.wp-dark-mode-active .ss-tafsir-page-grid a,
+body.wp-dark-mode-active .ss-tafsir-page-toc,
+body.wp-dark-mode-active .ss-tafsir-page-toc a,
+body.wp-dark-mode-active .ss-reference-footnotes,
+body.wp-dark-mode-active .ss-hadith-meta,
+body.wp-dark-mode-active .ss-hadith-details,
+body.wp-dark-mode-active .ss-hadith-toc,
+body.wp-dark-mode-active .ss-hadith-toc a,
+body.wp-dark-mode-active .ss-hadith-chapter-stack,
+body.wp-dark-mode-active .ss-hadith-chapter-item,
+body.wp-dark-mode-active .ss-hadith-chapter-item > header,
+body.wp-dark-mode-active .ss-reference-page,
+body.wp-dark-mode-active .ss-reference-page-head {
+	background: #172635;
+}
+
+html.ss-dark-mode .ss-library-sidebar-head strong,
+html.ss-dark-mode .ss-library-tree a,
+html.ss-dark-mode .ss-library-tree span,
+body.wp-dark-mode-active .ss-library-sidebar-head strong,
+body.wp-dark-mode-active .ss-library-tree a,
+body.wp-dark-mode-active .ss-library-tree span {
+	color: #edf7fb;
+}
+
+html.ss-dark-mode .ss-library-sidebar-head span,
+html.ss-dark-mode .ss-library-tree small,
+body.wp-dark-mode-active .ss-library-sidebar-head span,
+body.wp-dark-mode-active .ss-library-tree small {
+	color: #a9bac7;
+}
+
+html.ss-dark-mode .ss-reference-search-copy strong,
+body.wp-dark-mode-active .ss-reference-search-copy strong {
+	color: #edf7fb;
+}
+
+html.ss-dark-mode .ss-reference-search-copy span,
+body.wp-dark-mode-active .ss-reference-search-copy span {
+	color: #a9bac7;
+}
+
+html.ss-dark-mode .ss-google-cse-results .gsc-control-cse,
+html.ss-dark-mode .ss-google-cse-results .gsc-webResult.gsc-result,
+body.wp-dark-mode-active .ss-google-cse-results .gsc-control-cse,
+body.wp-dark-mode-active .ss-google-cse-results .gsc-webResult.gsc-result {
+	background: transparent;
+	border-color: rgba(155, 200, 218, 0.2);
+}
+
+html.ss-dark-mode .ss-google-cse-results .gs-title,
+html.ss-dark-mode .ss-google-cse-results .gs-title *,
+body.wp-dark-mode-active .ss-google-cse-results .gs-title,
+body.wp-dark-mode-active .ss-google-cse-results .gs-title * {
+	color: #7bd8ff;
+}
+
+html.ss-dark-mode .ss-google-cse-results .gs-snippet,
+html.ss-dark-mode .ss-google-cse-results .gsc-url-top,
+html.ss-dark-mode .ss-google-cse-results .gsc-url-bottom,
+body.wp-dark-mode-active .ss-google-cse-results .gs-snippet,
+body.wp-dark-mode-active .ss-google-cse-results .gsc-url-top,
+body.wp-dark-mode-active .ss-google-cse-results .gsc-url-bottom {
+	color: #d4e4ee;
+}
+
+html.ss-dark-mode .ss-quran-arabic,
+html.ss-dark-mode .ss-tafsir-panel,
+html.ss-dark-mode .ss-fathul-arabic,
+html.ss-dark-mode .ss-qurtubi-arabic,
+html.ss-dark-mode .ss-fathul-footnotes,
+html.ss-dark-mode .ss-hadith-arabic,
+html.ss-dark-mode .ss-hadith-chapter-ar,
+html.ss-dark-mode .ss-hadith-meta div,
+body.wp-dark-mode-active .ss-quran-arabic,
+body.wp-dark-mode-active .ss-tafsir-panel,
+body.wp-dark-mode-active .ss-fathul-arabic,
+body.wp-dark-mode-active .ss-qurtubi-arabic,
+body.wp-dark-mode-active .ss-fathul-footnotes,
+body.wp-dark-mode-active .ss-hadith-arabic,
+body.wp-dark-mode-active .ss-hadith-chapter-ar,
+body.wp-dark-mode-active .ss-hadith-meta div {
+	background: #111f2d;
+}
+
+html.ss-dark-mode .ss-reference-quote,
+body.wp-dark-mode-active .ss-reference-quote {
+	background: rgba(123, 216, 255, 0.13);
+}
+
+@media (max-width: 1100px) {
+	.ss-library-layout {
+		grid-template-columns: 1fr;
+	}
+
+	.ss-library-sidebar {
+		order: -1;
+		position: static;
+	}
+
+	.ss-library-sidebar-card {
+		max-height: 460px;
+	}
+}
+
+@media (max-width: 768px) {
+	.ss-islam-theme-row {
+		margin-top: 16px;
+	}
+
+	.ss-library-frame {
+		padding-left: 10px;
+		padding-right: 10px;
+	}
+
+	.ss-islam-grid {
+		grid-template-columns: 1fr;
+		padding: 18px;
+	}
+
+	.ss-islam-list,
+	.ss-quran-ayah-list,
+	.ss-quran-tree,
+	.ss-fathul-page-grid,
+	.ss-hadith-toc-grid,
+	.ss-hadith-chapter-stack {
+		padding: 18px;
+	}
+
+	.ss-islam-hero,
+	.ss-islam-single-head,
+	.ss-reference-search,
+	.ss-islam-intro,
+	.ss-islam-tools,
+	.ss-islam-panel,
+	.ss-islam-next-prev,
+	.ss-hadith-meta,
+	.ss-hadith-details,
+	.ss-reference-page-head,
+	.ss-hadith-chapter-ar,
+	.ss-hadith-chapter-bn {
+		padding-left: 18px;
+		padding-right: 18px;
+	}
+
+	.ss-reference-search {
+		grid-template-columns: 1fr;
+	}
+
+	.ss-reference-search-compact {
+		padding: 12px;
+	}
+
+	.ss-reference-search-compact .ss-reference-search-copy span {
+		display: block;
+	}
+
+	.ss-library-sidebar-card {
+		padding: 14px;
+	}
+
+	.ss-hadith-meta {
+		grid-template-columns: 1fr;
+	}
+
+	.ss-islam-single-head {
+		display: block;
+	}
+
+	.ss-islam-id {
+		margin-top: 14px;
+	}
+
+	.ss-islam-spp,
+	.ss-islam-copy-tools {
+		align-items: flex-start;
+	}
+
+	.ss-islam-copy-btn {
+		max-width: 100%;
+		white-space: normal;
+	}
+
+	.ss-translation-head {
+		display: block;
+	}
+
+	.ss-islam-inline-copy {
+		margin-top: 8px;
+	}
+
+	.ss-islam-row {
+		grid-template-columns: 40px minmax(0, 1fr);
+	}
+
+	.ss-quran-tree-surah summary {
+		grid-template-columns: 40px minmax(0, 1fr) 24px;
+	}
+
+	.ss-islam-row em {
+		grid-column: 2;
+	}
+
+	.ss-quran-tree-surah em {
+		grid-column: 2;
+	}
+
+	.ss-quran-tree-surah summary::after {
+		grid-column: 3;
+		grid-row: 1;
+	}
+
+	.ss-islam-hero h1,
+	.ss-islam-single-head h1 {
+		font-size: 25px;
+	}
+
+	.ss-quran-arabic p,
+	.ss-quran-card-body strong,
+	.ss-hadith-arabic p,
+	.ss-hadith-chapter-ar p,
+	.ss-fathul-arabic p {
+		font-size: 24px;
+	}
+
+	.ss-islam-panel h2 {
+		font-size: 21px;
+	}
+
+	.ss-islam-panel p,
+	.ss-hadith-details p,
+	.ss-translation-item p {
+		font-size: 17px;
+		line-height: 1.9;
+	}
+
+	.ss-islam-search-form {
+		flex-direction: column;
+	}
+
+	.ss-islam-search-form button {
+		width: 100%;
+	}
+}
+
+@media print {
+	.ss-spp-no-print,
+	.ss-islam-tools,
+	.ss-islam-inline-copy,
+	.ss-islam-next-prev,
+	.ss-quran-tree,
+	.ss-islam-search-form {
+		display: none !important;
+	}
+}
+
+.ss-books-cover {
+	background: #f6f8fb;
+	border-bottom: 1px solid var(--ss-islam-border);
+	margin: 0;
+}
+
+.ss-books-cover img {
+	display: block;
+	height: auto;
+	width: 100%;
+}
+
+.ss-books-author-card em {
+	color: var(--ss-islam-muted);
+	display: block;
+	font-style: normal;
+	font-weight: 700;
+	margin-top: 14px;
+}
+
+.ss-books-chapters {
+	padding: 26px 28px 30px;
+}
+
+.ss-books-chapters h2 {
+	color: var(--ss-islam-text);
+	font-size: 24px;
+	line-height: 1.35;
+	margin: 0 0 16px;
+}
+
+.ss-books-chapter-list {
+	display: grid;
+	gap: 12px;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.ss-books-chapter-card {
+	align-items: center;
+	background: #fff;
+	border: 1px solid var(--ss-islam-border);
+	border-radius: 10px;
+	display: grid;
+	gap: 14px;
+	grid-template-columns: 48px minmax(0, 1fr);
+	padding: 16px;
+}
+
+.ss-books-chapter-card span {
+	align-items: center;
+	background: var(--ss-islam-accent-soft);
+	border-radius: 999px;
+	color: var(--ss-islam-accent);
+	display: inline-flex;
+	font-weight: 800;
+	height: 42px;
+	justify-content: center;
+	width: 42px;
+}
+
+.ss-books-chapter-card strong {
+	color: var(--ss-islam-text);
+	font-size: 17px;
+	line-height: 1.5;
+}
+
+.ss-books-content {
+	font-size: inherit;
+	line-height: inherit;
+	padding: 28px;
+}
+
+.ss-books-content p,
+.ss-books-content li {
+	text-align: justify;
+}
+
+.ss-books-content p,
+.ss-books-content ul,
+.ss-books-content ol,
+.ss-books-content blockquote,
+.ss-books-content figure,
+.ss-books-content table,
+.ss-books-content .wp-block-image,
+.ss-books-content .wp-block-table {
+	margin-bottom: 1.5em;
+}
+
+.ss-books-content h2,
+.ss-books-content h3,
+.ss-books-content h4 {
+	margin-bottom: 0.8em;
+	margin-top: 1.8em;
+}
+
+.ss-books-content h2::after,
+.ss-books-content h3::after,
+.ss-books-content h4::after {
+	background: currentColor;
+	content: "";
+	display: block;
+	height: 1px;
+	margin-top: 0.45em;
+	opacity: 0.2;
+	width: 100%;
+}
+
+.ss-books-content > *:first-child {
+	margin-top: 0;
+}
+
+.ss-books-reading-nav {
+	border-top: 1px solid var(--ss-islam-border);
+	padding: 24px 28px;
+}
+
+.ss-books-reading-nav a {
+	background: var(--ss-islam-soft);
+	border: 1px solid var(--ss-islam-border);
+	border-radius: 8px;
+	display: block;
+	padding: 16px 18px;
+}
+
+.ss-books-reading-nav span,
+.ss-books-reading-nav strong {
+	display: block;
+}
+
+.ss-books-reading-nav span {
+	color: var(--ss-islam-muted);
+	font-size: 14px;
+	font-weight: 700;
+	margin-bottom: 5px;
+}
+
+.ss-books-reading-nav strong {
+	color: var(--ss-islam-text);
+	font-size: 18px;
+	line-height: 1.45;
+}
+
+.ss-books-suggestions {
+	border-top: 1px solid var(--ss-islam-border);
+	padding: 26px 28px 30px;
+}
+
+.ss-books-suggestions h2 {
+	margin: 0 0 16px;
+}
+
+.ss-books-toc {
+	background: #fff;
+	border-bottom: 1px solid var(--ss-islam-border);
+	padding: 22px 28px;
+}
+
+.ss-books-toc-head {
+	align-items: center;
+	display: flex;
+	gap: 14px;
+	justify-content: space-between;
+	margin-bottom: 10px;
+}
+
+.ss-books-toc h2 {
+	color: var(--ss-islam-text);
+	font-size: 22px;
+	line-height: 1.35;
+	margin: 0;
+}
+
+.ss-books-toc button {
+	background: var(--ss-islam-accent-soft);
+	border: 1px solid rgba(32, 125, 175, 0.25);
+	border-radius: 999px;
+	color: var(--ss-islam-accent);
+	cursor: pointer;
+	font-weight: 800;
+	padding: 6px 12px;
+}
+
+.ss-books-toc ol {
+	margin: 0;
+	padding-left: 28px;
+}
+
+.ss-books-toc li {
+	font-size: 17px;
+	line-height: 1.65;
+	margin: 4px 0;
+}
+
+.ss-books-search {
+	background: var(--ss-islam-panel, #ffffff);
+	border: 1px solid var(--ss-islam-border, #dbe5ec);
+	border-radius: 10px;
+	margin: 0 0 18px;
+	padding: 12px 16px;
+}
+
+.ss-books-search .gsc-control-cse {
+	background: transparent !important;
+	border: 0 !important;
+	box-sizing: border-box !important;
+	font-family: inherit;
+	padding: 0 !important;
+	width: 100% !important;
+}
+
+.ss-books-search .gsc-control-wrapper-cse,
+.ss-books-search table.gsc-search-box,
+.ss-books-search table.gsc-search-box-tools,
+.ss-books-search .gsc-search-box-tools .gsc-search-box {
+	box-sizing: border-box !important;
+	margin: 0 !important;
+	width: 100% !important;
+}
+
+.ss-books-search .gsc-input-box {
+	background: #fff !important;
+	border: 1px solid var(--ss-islam-border) !important;
+	border-radius: 8px !important;
+	box-shadow: none !important;
+	box-sizing: border-box !important;
+	min-height: 46px;
+	padding: 0 10px !important;
+}
+
+.ss-books-search input.gsc-input {
+	background: transparent !important;
+	box-sizing: border-box !important;
+	color: var(--ss-islam-text) !important;
+	font-family: inherit !important;
+	font-size: 16px !important;
+	min-height: 44px !important;
+	padding: 10px 4px !important;
+}
+
+.ss-books-search .gsc-search-button-v2 {
+	background: var(--ss-islam-accent) !important;
+	border: 1px solid var(--ss-islam-accent) !important;
+	border-radius: 8px !important;
+	box-sizing: border-box !important;
+	margin: 0 0 0 10px !important;
+	min-height: 46px;
+	padding: 10px 16px !important;
+}
+
+.ss-books-search .gsc-search-button-v2:hover {
+	background: #17658f !important;
+	border-color: #17658f !important;
+}
+
+.ss-books-search .gsc-search-box,
+.ss-books-search table.gsc-search-box {
+	margin-bottom: 0 !important;
+}
+
+html.ss-dark-mode .ss-books-search,
+body.wp-dark-mode-active .ss-books-search {
+	background: var(--ss-islam-panel, #172635);
+	border-color: rgba(155, 200, 218, 0.22);
+}
+
+html.ss-dark-mode .ss-books-search .gsc-input-box,
+body.wp-dark-mode-active .ss-books-search .gsc-input-box {
+	background: #20394d !important;
+	border-color: rgba(155, 200, 218, 0.35) !important;
+}
+
+html.ss-dark-mode .ss-books-search input.gsc-input,
+body.wp-dark-mode-active .ss-books-search input.gsc-input {
+	color: #edf7fb !important;
+}
+
+@media (max-width: 560px) {
+	.ss-books-search {
+		padding: 10px 12px;
+	}
+
+	.ss-books-search .gsc-search-box-tools .gsc-search-box,
+	.ss-books-search table.gsc-search-box {
+		display: block !important;
+	}
+
+	.ss-books-search .gsc-input {
+		display: block !important;
+		width: 100% !important;
+	}
+
+	.ss-books-search .gsc-search-button {
+		display: block !important;
+		padding-top: 8px !important;
+		text-align: left !important;
+	}
+
+	.ss-books-search .gsc-search-button-v2 {
+		margin: 0 !important;
+		width: auto !important;
+	}
+}
+
+@media (max-width: 720px) {
+	.ss-books-chapters {
+		padding-left: 18px;
+		padding-right: 18px;
+	}
+
+	.ss-books-toc {
+		padding-left: 18px;
+		padding-right: 18px;
+	}
+}
+
+/* Controlled, theme-friendly virtual internal links and audit panel. */
+.ss-virtual-internal-link {
+	color: var(--ss-islam-accent, #1976ad);
+	text-decoration: underline;
+	text-decoration-thickness: .08em;
+	text-underline-offset: .12em;
+}
+.ss-virtual-related-links {
+	margin-top: 28px;
+}
+.ss-virtual-related-links h2 {
+	margin-top: 0;
+}
+.ss-virtual-related-links ul {
+	margin: 0;
+	padding-left: 1.25em;
+}
+.ss-virtual-related-links li + li {
+	margin-top: 8px;
+}
+.ss-virtual-links-debug {
+	margin: 16px 0;
+	padding: 12px 14px;
+	border: 1px dashed #d63638;
+	background: #fff8f8;
+	color: #3c434a;
+	font-size: 13px;
+}
+.ss-virtual-links-debug ul {
+	margin: 8px 0 0;
+}
+.ss-virtual-admin .ss-internal-links-json {
+	max-width: 1180px;
+	font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.ss-virtual-admin .ss-internal-links-table {
+	max-width: 1180px;
+}
+.ss-virtual-admin .ss-internal-links-table td {
+	vertical-align: top;
+}
+.ss-virtual-admin .ss-internal-links-table code {
+	word-break: break-word;
+}
+html.ss-dark-mode .ss-virtual-related-links,
+body.wp-dark-mode-active .ss-virtual-related-links {
+	background: var(--ss-islam-panel, #172635);
+}
+html.ss-dark-mode .ss-virtual-internal-link,
+body.wp-dark-mode-active .ss-virtual-internal-link {
+	color: #7bd8ff;
+}

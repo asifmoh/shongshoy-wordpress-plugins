@@ -1,0 +1,66 @@
+.ssb-store{--ink:#173433;--accent:#076a59;--line:#d5e0dc;--muted:#526963;--wash:#eff6f2;color:var(--ink);font:17px/1.65 "Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;max-width:1040px;margin:20px auto;text-align:left;overflow-wrap:anywhere;letter-spacing:0}
+.ssb-store *{box-sizing:border-box}
+.ssb-store :is(h2,h3,p,form,nav,summary,div){margin:0;padding:0;letter-spacing:normal;color:inherit}
+.ssb-store p{font:inherit;margin:10px 0}
+.ssb-store :is(h2,h3){font-family:"Noto Serif Bengali",Georgia,serif;font-weight:700;line-height:1.45;text-transform:none;text-wrap:pretty}
+.ssb-store h2{font-size:clamp(23px,3vw,31px)}
+.ssb-store h3{font-size:21px}
+.ssb-store a{color:var(--accent);text-decoration:none}
+.ssb-store a:hover{text-decoration:underline;text-underline-offset:4px}
+.ssb-store :is(a,button,summary,input):focus-visible{outline:3px solid #ca832a;outline-offset:3px}
+.ssb-store .ssb-tabs{display:flex;align-items:center;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:0 0 24px;padding-bottom:10px;background:white;border-radius:8px 8px 0 0;padding:6px}
+.ssb-store .ssb-tabs a{font-size:16px;flex-grow:1;white-space:nowrap;padding:9px 13px;border-radius:6px;text-align:center;color:var(--ink);font-weight:600}
+.ssb-store .ssb-tabs a[aria-current]{background:var(--ink);color:#fff;text-decoration:none}
+.ssb-store .ssb-main{scroll-margin-top:96px}
+.ssb-store .ssb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));gap:20px}
+.ssb-store .ssb-card,.ssb-store .ssb-panel{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--ink)}
+.ssb-store .ssb-card{display:flex;flex-direction:column;transition:box-shadow .2s,border-color .2s}
+.ssb-store .ssb-card:only-child{display:grid;grid-template-columns:minmax(120px,38%) 1fr}
+.ssb-store .ssb-card:hover{box-shadow:0 9px 28px #14292312;border-color:#79a396;text-decoration:none}
+.ssb-store .ssb-art{background:#e8f0ed;padding:24px;display:grid;place-items:center}
+.ssb-store .ssb-card:nth-child(3n+2) .ssb-art{background:#f2ecdf}
+.ssb-store .ssb-card:nth-child(3n+3) .ssb-art{background:#e5e9f1}
+.ssb-store .ssb-cover{width:min(148px,100%);height:auto;max-height:234px;object-fit:contain;display:block;margin:auto;box-shadow:1px 3px 4px #112c3322,4px 10px 20px #132f3428;border-radius:2px 6px 6px 2px}
+.ssb-store .ssb-paper{aspect-ratio:2/3;background:#133e39;color:#fff4d8;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;line-height:1.42;padding:24px 12px 14px;font:600 16px/1.55 "Noto Serif Bengali",serif;border-left:5px solid #1e514b;outline:1px solid #b09968;outline-offset:-8px}
+.ssb-store .ssb-paper span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.ssb-store .ssb-paper small{color:#e1c487}
+.ssb-store .ssb-meta{display:flex;flex-direction:column;gap:6px;align-items:start;padding:19px;flex:1}
+.ssb-store :is(.ssb-minor,small){font:14px/1.6 "Noto Sans Bengali",sans-serif;color:var(--muted);display:block}
+.ssb-store .ssb-cost{font-size:19px;color:var(--accent);display:block;margin:6px 0}
+.ssb-store .ssb-meta .ssb-link{margin-top:auto}
+.ssb-store .ssb-link,.ssb-store .ssb-back{display:inline-block;font:600 16px/1.6 "Noto Sans Bengali",sans-serif;color:var(--accent);background:none;border:0;padding:4px 0;text-decoration:none;cursor:pointer}
+.ssb-store .ssb-link:hover{text-decoration:underline}
+.ssb-store .ssb-panel{padding:clamp(16px,4vw,32px);margin:12px auto 20px}
+.ssb-store .ssb-intro{display:grid;grid-template-columns:minmax(94px,27%) 1fr;gap:clamp(14px,4vw,28px);align-items:center;margin-bottom:20px}
+.ssb-store .ssb-tags,.ssb-store .ssb-actions,.ssb-store .ssb-move{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ssb-store .ssb-move{justify-content:space-between;margin-top:12px}
+.ssb-store .ssb-tags span{font-size:14px;background:var(--wash);padding:4px 9px;border-radius:6px}
+.ssb-store .ssb-summary{line-height:1.85}
+.ssb-store .ssb-info,.ssb-store .ssb-login{background:var(--wash);padding:14px 18px;border-radius:10px;color:var(--ink);margin:14px 0}
+.ssb-store .ssb-choose{font-size:18px;margin:22px 0 12px}
+.ssb-store .ssb-method{border:1px solid var(--line);border-radius:10px;margin:10px 0;overflow:hidden;background:white;color:var(--ink);padding:0}
+.ssb-store .ssb-method summary{display:flex;gap:10px;justify-content:space-between;align-items:center;list-style:none;padding:15px 16px;font-weight:600;cursor:pointer;font-size:17px;line-height:1.45}
+.ssb-store .ssb-method summary::-webkit-details-marker{display:none}
+.ssb-store .ssb-method summary b{margin-left:auto;font-size:15px}
+.ssb-store .ssb-method summary:focus-visible{outline-offset:-3px}
+.ssb-store .ssb-method summary::after{content:"+";font:22px/1 system-ui;color:var(--accent)}
+.ssb-store .ssb-method summary::before{content:"";width:6px;height:20px;background:#395b9f;border-radius:2px}
+.ssb-store .ssb-bkash summary::before{background:#cf2468}
+.ssb-store .ssb-nagad summary::before{background:#e75f28}
+.ssb-store .ssb-rocket summary::before{background:#8c3d9d}
+.ssb-store .ssb-stripe summary::before{background:#6b5ec9}
+.ssb-store .ssb-method[open] summary::after{content:"−"}
+.ssb-store .ssb-method[open] summary,.ssb-store .ssb-method summary:hover{background:var(--wash)}
+.ssb-store .ssb-method form{display:grid;gap:12px;padding:18px;font:inherit}
+.ssb-store .ssb-method p{margin:0;font-size:16px}
+.ssb-store .ssb-method label{display:block;font:inherit;color:var(--ink)}
+.ssb-store .ssb-number{font:700 24px/1.5 system-ui;color:var(--ink);user-select:all;letter-spacing:1px}
+.ssb-store .ssb-method input[type=text]{display:block;background:white;width:100%;margin-top:5px;font:inherit;border:1px solid #8a9f98;border-radius:7px;padding:10px 12px;color:#16382e}
+.ssb-store .ssb-method label.ssb-consent{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.ssb-store input[type=checkbox]{width:18px;height:18px;flex:none;margin:3px 0;accent-color:var(--accent)}
+.ssb-store .ssb-btn{font:600 16px/1.5 "Noto Sans Bengali",system-ui,sans-serif;text-decoration:none;display:inline-block;border:0;border-radius:8px;background:var(--accent);color:white;padding:11px 17px;text-align:center;cursor:pointer}
+.ssb-store .ssb-btn:hover{color:white;background:#114a40;text-decoration:none}
+.ssb-store .ssb-file{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:16px 0;border-bottom:1px solid var(--line);font-size:16px}
+.ssb-store .ssb-file:last-child{padding-bottom:0;border:0}
+.ssb-store .ssb-actions{gap:15px}
+@media(max-width:520px){.ssb-store .ssb-tabs a{flex:1 1 43%;padding:8px 5px;font-size:15px}.ssb-store .ssb-method summary{font-size:15px;gap:7px;padding:13px 10px}.ssb-store .ssb-card:only-child{display:flex}.ssb-store .ssb-paper{font-size:14px}.ssb-store .ssb-intro{align-items:start}.ssb-store .ssb-intro h2{font-size:21px}.ssb-store .ssb-art{padding:20px}.ssb-store .ssb-card .ssb-paper{padding:24px 12px 14px}}

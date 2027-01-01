@@ -1,0 +1,172 @@
+/*
+ * Single News compatibility layer.
+ * Article markup and typography intentionally come entirely from ColorMag and
+ * the active Shongshoy child theme. Only the News information box and the two
+ * dedicated sidebar widgets are styled here.
+ */
+
+.ssn-news-information {
+    position: relative;
+    overflow: hidden;
+    margin-top: 30px;
+    padding: 30px;
+    border: 1px solid var(--cm-border-color, #e2e8f0);
+    border-radius: var(--cm-radius, 16px);
+    background: var(--cm-card-bg, #ffffff);
+    box-shadow: var(--cm-shadow, 0 4px 15px rgba(15, 23, 42, 0.06));
+}
+
+.ssn-news-information::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 4px;
+    background: var(--cm-accent, #207daf);
+}
+
+.ssn-news-information__title {
+    margin: 0 0 22px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ai-fg, #172033);
+    font: inherit;
+    font-size: 2.6rem;
+    line-height: 1.3;
+    font-weight: 800;
+}
+
+.ssn-news-information__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    margin: 0;
+    border-top: 1px solid var(--cm-border-color, #e2e8f0);
+}
+
+.ssn-news-information__item {
+    display: grid;
+    grid-template-columns: minmax(105px, 0.45fr) minmax(0, 1fr);
+    gap: 14px;
+    margin: 0;
+    padding: 15px 18px 15px 0;
+    border-bottom: 1px solid var(--cm-border-color, #e2e8f0);
+}
+
+.ssn-news-information__item:nth-child(odd) {
+    margin-right: 20px;
+}
+
+.ssn-news-information__item dt,
+.ssn-news-information__item dd {
+    margin: 0;
+}
+
+.ssn-news-information__item dt {
+    color: var(--ai-muted, #64748b);
+    font-weight: 700;
+}
+
+.ssn-news-information__item dd {
+    min-width: 0;
+    color: var(--ai-fg, #172033);
+    overflow-wrap: anywhere;
+}
+
+.ssn-news-information__item a {
+    color: var(--cm-accent, #207daf);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Dedicated News sidebar: use ColorMag's native widget structure. */
+.ssn-news-sidebar .ssn-news-sidebar-widget {
+    margin-bottom: 30px;
+}
+
+.ssn-news-sidebar-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ssn-news-sidebar-list li {
+    margin: 0;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--cm-border-color, #e2e8f0);
+}
+
+.ssn-news-sidebar-list li:first-child {
+    padding-top: 0;
+}
+
+.ssn-news-sidebar-list li:last-child {
+    border-bottom: 0;
+}
+
+.ssn-news-sidebar-list a {
+    display: block;
+    color: var(--ai-fg, #172033);
+    font-weight: 700;
+    line-height: 1.45;
+    text-decoration: none;
+}
+
+.ssn-news-sidebar-list a:hover,
+.ssn-news-sidebar-list a:focus {
+    color: var(--cm-accent, #207daf);
+}
+
+.ssn-news-sidebar-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+    color: var(--ai-muted, #64748b);
+    font-size: 1.3rem;
+    line-height: 1.45;
+}
+
+html[data-wp-dark-mode-active] .ssn-news-information,
+.wp-dark-mode-active .ssn-news-information {
+    border-color: var(--cm-border-color, #334155);
+    background: var(--cm-card-bg, #1f2933);
+}
+
+html[data-wp-dark-mode-active] .ssn-news-information__title,
+html[data-wp-dark-mode-active] .ssn-news-information__item dd,
+html[data-wp-dark-mode-active] .ssn-news-sidebar-list a,
+.wp-dark-mode-active .ssn-news-information__title,
+.wp-dark-mode-active .ssn-news-information__item dd,
+.wp-dark-mode-active .ssn-news-sidebar-list a {
+    color: var(--ai-fg, #f8fafc);
+}
+
+@media (max-width: 768px) {
+    .ssn-news-information {
+        padding: 24px 20px;
+    }
+
+    .ssn-news-information__title {
+        font-size: 2.3rem;
+    }
+
+    .ssn-news-information__list {
+        grid-template-columns: 1fr;
+    }
+
+    .ssn-news-information__item,
+    .ssn-news-information__item:nth-child(odd) {
+        margin-right: 0;
+        padding-right: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .ssn-news-information__item {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}

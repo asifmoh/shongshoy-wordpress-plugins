@@ -1,0 +1,4774 @@
+{
+  "manifest_type": "volume_manifest",
+  "book_id": 2,
+  "book_title_ar": "تفسير القرطبي",
+  "book_title_bn": "তাফসীর আল ক্বুরতুবী",
+  "source": "HadithBN Quran Tafsir",
+  "source_base_url": "https://quran.hadithbn.com/tafsir.php?b=2&id={id}",
+  "source_page_range": {
+    "start_id": 1,
+    "end_id": 7474,
+    "count": 7474
+  },
+  "volume_count": 20,
+  "page_file_count": 7474,
+  "assigned_page_file_count": 7447,
+  "unassigned_file_count": 27,
+  "unassigned_files": [
+    {
+      "source_file": "qurtubi_tafsir_0001.json",
+      "part_page_label": "| Page",
+      "likely_role": "book metadata or preliminary matter"
+    },
+    {
+      "source_file": "qurtubi_tafsir_0002.json",
+      "part_page_label": "| Page",
+      "likely_role": "book metadata or preliminary matter"
+    },
+    {
+      "source_file": "qurtubi_tafsir_0003.json",
+      "part_page_label": "| Page 3",
+      "likely_role": "book metadata or preliminary matter"
+    },
+    {
+      "source_file": "qurtubi_tafsir_0004.json",
+      "part_page_label": "| Page 4",
+      "likely_role": "book metadata or preliminary matter"
+    },
+    {
+      "source_file": "qurtubi_tafsir_0005.json",
+      "part_page_label": "| Page 5",
+      "likely_role": "book metadata or preliminary matter"
+    },
+    {
+      "source_file": "qurtubi_tafsir_0006.json",
+      "part_page_label": "| Page 6",
+      "likely_role": "book metadata or preliminary matter"
+    },
+    {
+      "source_file": "qurtubi_tafsir_0007.json",
+      "part_page_label": "| Page 7",
+      "likely_role": "book metadata or preliminary matter"
+    },
+    {
+      "source_file": "qurtubi_tafsir_0008.json",
+      "part_page_label": "| Page",
+      "likely_role": "book metadata or preliminary matter"
+    },
+    {
+      "source_file": "qurtubi_tafsir_0475.json",
+      "part_page_label": "| Page",
+      "likely_role": "book metadata or preliminary matter"
+    },
+    {
+      "source_file": "qurtubi_tafsir_0912.json",
+      "part_page_label": "| Page",
+      "likely_role": "book metadata or preliminary matter"
+    },
+    {
+      "source_file": "qurtubi_tafsir_1348.json",
+      "part_page_label": "| Page",
+      "likely_role": "book metadata or preliminary matter"
+    },
+    {
+      "source_file": "qurtubi_tafsir_1676.json",
+      "part_page_label": "| Page",
+      "likely_role": "book metadata or preliminary matter"
+    },
+    {
+      "source_file": "qurtubi_tafsir_2104.json",
+      "part_page_label": "| Page",
+      "likely_role": "book metadata or preliminary matter"
+    },
+    {
+      "source_file": "qurtubi_tafsir_2545.json",
+      "part_page_label": "| Page",
+      "likely_role": "book metadata or preliminary matter"
+    },
+    {
+      "source_file": "qurtubi_tafsir_2951.json",
+      "part_page_label": "| Page",
+      "likely_role": "book metadata or preliminary matter"
+    },
+    {
+      "source_file": "qurtubi_tafsir_3341.json",
+      "part_page_label": "| Page",
+      "likely_role": "book metadata or preliminary matter"
+    },
+    {
+      "source_file": "qurtubi_tafsir_3728.json",
+      "part_page_label": "| Page",
+      "likely_role": "book metadata or preliminary matter"
+    },
+    {
+      "source_file": "qurtubi_tafsir_4151.json",
+      "part_page_label": "| Page",
+      "likely_role": "book metadata or preliminary matter"
+    },
+    {
+      "source_file": "qurtubi_tafsir_4503.json",
+      "part_page_label": "| Page",
+      "likely_role": "book metadata or preliminary matter"
+    },
+    {
+      "source_file": "qurtubi_tafsir_4828.json",
+      "part_page_label": "| Page",
+      "likely_role": "book metadata or preliminary matter"
+    },
+    {
+      "source_file": "qurtubi_tafsir_5194.json",
+      "part_page_label": "| Page",
+      "likely_role": "book metadata or preliminary matter"
+    },
+    {
+      "source_file": "qurtubi_tafsir_5557.json",
+      "part_page_label": "| Page",
+      "likely_role": "book metadata or preliminary matter"
+    },
+    {
+      "source_file": "qurtubi_tafsir_5934.json",
+      "part_page_label": "| Page",
+      "likely_role": "book metadata or preliminary matter"
+    },
+    {
+      "source_file": "qurtubi_tafsir_6285.json",
+      "part_page_label": "| Page",
+      "likely_role": "book metadata or preliminary matter"
+    },
+    {
+      "source_file": "qurtubi_tafsir_6595.json",
+      "part_page_label": "| Page",
+      "likely_role": "book metadata or preliminary matter"
+    },
+    {
+      "source_file": "qurtubi_tafsir_6910.json",
+      "part_page_label": "| Page",
+      "likely_role": "book metadata or preliminary matter"
+    },
+    {
+      "source_file": "qurtubi_tafsir_7210.json",
+      "part_page_label": "| Page",
+      "likely_role": "book metadata or preliminary matter"
+    }
+  ],
+  "volume_assignment_rule": "volume and printed page are read from each JSON record's part_page_label",
+  "topic_rule": "topics are source-derived surah headings found in Bengali or Arabic page text; they are not editorial summaries",
+  "volumes": [
+    {
+      "volume": 1,
+      "page_count": 466,
+      "printed_page_start": 1,
+      "printed_page_end": 466,
+      "source_file_start": "qurtubi_tafsir_0009.json",
+      "source_file_end": "qurtubi_tafsir_0474.json",
+      "source_file_number_start": 9,
+      "source_file_number_end": 474,
+      "source_file_pattern": "qurtubi_tafsir_NNNN.json",
+      "topics": [
+        "আল-ফাতিহা",
+        "বাকারাহ",
+        "হিজর",
+        "আল-আ’রাফ",
+        "আল-বাকারাহ",
+        "আল-বাকারা",
+        "আল-আহযাব",
+        "আল-মুনাফিকুন",
+        "লুকমান",
+        "সাবা",
+        "ফুসসিলাত",
+        "আরাফ",
+        "যুমার",
+        "আন-নূর",
+        "আল-আ'রাফ",
+        "আল-আনকাবুত",
+        "আল-বাক্বারাহ",
+        "আন-নিসা",
+        "আলে ইমরান",
+        "বাকারা",
+        "হজ",
+        "আস-সাজদাহ",
+        "আল-জাছিয়া",
+        "আল-জাসিয়া",
+        "আন-নামল",
+        "আত-তালাক",
+        "মুযাম্মিল",
+        "আস-সাফফাত",
+        "ত্বাহা",
+        "আল-বাক্বারা",
+        "সদ",
+        "আল-আহকাফ",
+        "গাফির",
+        "আল-ইনসান",
+        "আয-জুমার",
+        "আল-মুমিনুন",
+        "ইবরাহিম",
+        "আর-রুম",
+        "আজ-জুমার",
+        "আল-হাক্কাহ",
+        "আল-কাহফ",
+        "আল-মায়িদা",
+        "বনী ইসরাঈল",
+        "ইনসান",
+        "সাফফাত"
+      ],
+      "topic_locations": [
+        {
+          "topic": "আল-ফাতিহা",
+          "source_file": "qurtubi_tafsir_0099.json",
+          "printed_page": 91
+        },
+        {
+          "topic": "বাকারাহ",
+          "source_file": "qurtubi_tafsir_0118.json",
+          "printed_page": 110
+        },
+        {
+          "topic": "হিজর",
+          "source_file": "qurtubi_tafsir_0123.json",
+          "printed_page": 115
+        },
+        {
+          "topic": "আল-আ’রাফ",
+          "source_file": "qurtubi_tafsir_0155.json",
+          "printed_page": 147
+        },
+        {
+          "topic": "আল-বাকারাহ",
+          "source_file": "qurtubi_tafsir_0162.json",
+          "printed_page": 154
+        },
+        {
+          "topic": "আল-বাকারা",
+          "source_file": "qurtubi_tafsir_0170.json",
+          "printed_page": 162
+        },
+        {
+          "topic": "আল-আহযাব",
+          "source_file": "qurtubi_tafsir_0207.json",
+          "printed_page": 199
+        },
+        {
+          "topic": "আল-মুনাফিকুন",
+          "source_file": "qurtubi_tafsir_0208.json",
+          "printed_page": 200
+        },
+        {
+          "topic": "লুকমান",
+          "source_file": "qurtubi_tafsir_0212.json",
+          "printed_page": 204
+        },
+        {
+          "topic": "সাবা",
+          "source_file": "qurtubi_tafsir_0223.json",
+          "printed_page": 215
+        },
+        {
+          "topic": "ফুসসিলাত",
+          "source_file": "qurtubi_tafsir_0227.json",
+          "printed_page": 219
+        },
+        {
+          "topic": "আরাফ",
+          "source_file": "qurtubi_tafsir_0227.json",
+          "printed_page": 219
+        },
+        {
+          "topic": "যুমার",
+          "source_file": "qurtubi_tafsir_0227.json",
+          "printed_page": 219
+        },
+        {
+          "topic": "আন-নূর",
+          "source_file": "qurtubi_tafsir_0230.json",
+          "printed_page": 222
+        },
+        {
+          "topic": "আল-আ'রাফ",
+          "source_file": "qurtubi_tafsir_0230.json",
+          "printed_page": 222
+        },
+        {
+          "topic": "আল-আনকাবুত",
+          "source_file": "qurtubi_tafsir_0234.json",
+          "printed_page": 226
+        },
+        {
+          "topic": "আল-বাক্বারাহ",
+          "source_file": "qurtubi_tafsir_0239.json",
+          "printed_page": 231
+        },
+        {
+          "topic": "আন-নিসা",
+          "source_file": "qurtubi_tafsir_0245.json",
+          "printed_page": 237
+        },
+        {
+          "topic": "আলে ইমরান",
+          "source_file": "qurtubi_tafsir_0245.json",
+          "printed_page": 237
+        },
+        {
+          "topic": "বাকারা",
+          "source_file": "qurtubi_tafsir_0249.json",
+          "printed_page": 241
+        },
+        {
+          "topic": "হজ",
+          "source_file": "qurtubi_tafsir_0249.json",
+          "printed_page": 241
+        },
+        {
+          "topic": "আস-সাজদাহ",
+          "source_file": "qurtubi_tafsir_0253.json",
+          "printed_page": 245
+        },
+        {
+          "topic": "আল-জাছিয়া",
+          "source_file": "qurtubi_tafsir_0259.json",
+          "printed_page": 251
+        },
+        {
+          "topic": "আল-জাসিয়া",
+          "source_file": "qurtubi_tafsir_0261.json",
+          "printed_page": 253
+        },
+        {
+          "topic": "আন-নামল",
+          "source_file": "qurtubi_tafsir_0261.json",
+          "printed_page": 253
+        },
+        {
+          "topic": "আত-তালাক",
+          "source_file": "qurtubi_tafsir_0266.json",
+          "printed_page": 258
+        },
+        {
+          "topic": "মুযাম্মিল",
+          "source_file": "qurtubi_tafsir_0284.json",
+          "printed_page": 276
+        },
+        {
+          "topic": "আস-সাফফাত",
+          "source_file": "qurtubi_tafsir_0284.json",
+          "printed_page": 276
+        },
+        {
+          "topic": "ত্বাহা",
+          "source_file": "qurtubi_tafsir_0287.json",
+          "printed_page": 279
+        },
+        {
+          "topic": "আল-বাক্বারা",
+          "source_file": "qurtubi_tafsir_0296.json",
+          "printed_page": 288
+        },
+        {
+          "topic": "সদ",
+          "source_file": "qurtubi_tafsir_0305.json",
+          "printed_page": 297
+        },
+        {
+          "topic": "আল-আহকাফ",
+          "source_file": "qurtubi_tafsir_0323.json",
+          "printed_page": 315
+        },
+        {
+          "topic": "গাফির",
+          "source_file": "qurtubi_tafsir_0329.json",
+          "printed_page": 321
+        },
+        {
+          "topic": "আল-ইনসান",
+          "source_file": "qurtubi_tafsir_0330.json",
+          "printed_page": 322
+        },
+        {
+          "topic": "আয-জুমার",
+          "source_file": "qurtubi_tafsir_0330.json",
+          "printed_page": 322
+        },
+        {
+          "topic": "আল-মুমিনুন",
+          "source_file": "qurtubi_tafsir_0330.json",
+          "printed_page": 322
+        },
+        {
+          "topic": "ইবরাহিম",
+          "source_file": "qurtubi_tafsir_0330.json",
+          "printed_page": 322
+        },
+        {
+          "topic": "আর-রুম",
+          "source_file": "qurtubi_tafsir_0330.json",
+          "printed_page": 322
+        },
+        {
+          "topic": "আজ-জুমার",
+          "source_file": "qurtubi_tafsir_0383.json",
+          "printed_page": 375
+        },
+        {
+          "topic": "আল-হাক্কাহ",
+          "source_file": "qurtubi_tafsir_0383.json",
+          "printed_page": 375
+        },
+        {
+          "topic": "আল-কাহফ",
+          "source_file": "qurtubi_tafsir_0383.json",
+          "printed_page": 375
+        },
+        {
+          "topic": "আল-মায়িদা",
+          "source_file": "qurtubi_tafsir_0400.json",
+          "printed_page": 392
+        },
+        {
+          "topic": "বনী ইসরাঈল",
+          "source_file": "qurtubi_tafsir_0437.json",
+          "printed_page": 429
+        },
+        {
+          "topic": "ইনসান",
+          "source_file": "qurtubi_tafsir_0471.json",
+          "printed_page": 463
+        },
+        {
+          "topic": "সাফফাত",
+          "source_file": "qurtubi_tafsir_0471.json",
+          "printed_page": 463
+        }
+      ],
+      "opening_topic": "খন্ডঃ 1 | পৃষ্ঠাঃ 1"
+    },
+    {
+      "volume": 2,
+      "page_count": 436,
+      "printed_page_start": 1,
+      "printed_page_end": 436,
+      "source_file_start": "qurtubi_tafsir_0476.json",
+      "source_file_end": "qurtubi_tafsir_0911.json",
+      "source_file_number_start": 476,
+      "source_file_number_end": 911,
+      "source_file_pattern": "qurtubi_tafsir_NNNN.json",
+      "topics": [
+        "আল-বাকারার তাফসীরের অবশিষ্টাংশ",
+        "আল-বাকারা",
+        "আল-বাকারাহ",
+        "আল-বাক্বারাহ",
+        "বাকারা",
+        "আল-মায়িদাহ",
+        "গাফির",
+        "আল-মুযযাম্মিল",
+        "আন-নিসা",
+        "আত-তাওবাহ"
+      ],
+      "topic_locations": [
+        {
+          "topic": "আল-বাকারার তাফসীরের অবশিষ্টাংশ",
+          "source_file": "qurtubi_tafsir_0476.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "আল-বাকারা",
+          "source_file": "qurtubi_tafsir_0476.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "আল-বাকারাহ",
+          "source_file": "qurtubi_tafsir_0478.json",
+          "printed_page": 3
+        },
+        {
+          "topic": "আল-বাক্বারাহ",
+          "source_file": "qurtubi_tafsir_0506.json",
+          "printed_page": 31
+        },
+        {
+          "topic": "বাকারা",
+          "source_file": "qurtubi_tafsir_0573.json",
+          "printed_page": 98
+        },
+        {
+          "topic": "আল-মায়িদাহ",
+          "source_file": "qurtubi_tafsir_0722.json",
+          "printed_page": 247
+        },
+        {
+          "topic": "গাফির",
+          "source_file": "qurtubi_tafsir_0783.json",
+          "printed_page": 308
+        },
+        {
+          "topic": "আল-মুযযাম্মিল",
+          "source_file": "qurtubi_tafsir_0792.json",
+          "printed_page": 317
+        },
+        {
+          "topic": "আন-নিসা",
+          "source_file": "qurtubi_tafsir_0792.json",
+          "printed_page": 317
+        },
+        {
+          "topic": "আত-তাওবাহ",
+          "source_file": "qurtubi_tafsir_0792.json",
+          "printed_page": 317
+        }
+      ],
+      "opening_topic": "খন্ডঃ 2 | পৃষ্ঠাঃ 1"
+    },
+    {
+      "volume": 3,
+      "page_count": 435,
+      "printed_page_start": 1,
+      "printed_page_end": 435,
+      "source_file_start": "qurtubi_tafsir_0913.json",
+      "source_file_end": "qurtubi_tafsir_1347.json",
+      "source_file_number_start": 913,
+      "source_file_number_end": 1347,
+      "source_file_pattern": "qurtubi_tafsir_NNNN.json",
+      "topics": [
+        "আল-বাকারার তাফসীরের অবশিষ্টাংশ",
+        "আল-বাকারা",
+        "আল-বাকারাহ"
+      ],
+      "topic_locations": [
+        {
+          "topic": "আল-বাকারার তাফসীরের অবশিষ্টাংশ",
+          "source_file": "qurtubi_tafsir_0913.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "আল-বাকারা",
+          "source_file": "qurtubi_tafsir_0913.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "আল-বাকারাহ",
+          "source_file": "qurtubi_tafsir_0928.json",
+          "printed_page": 16
+        }
+      ],
+      "opening_topic": "খন্ডঃ 3 | পৃষ্ঠাঃ 1"
+    },
+    {
+      "volume": 4,
+      "page_count": 327,
+      "printed_page_start": 1,
+      "printed_page_end": 327,
+      "source_file_start": "qurtubi_tafsir_1349.json",
+      "source_file_end": "qurtubi_tafsir_1675.json",
+      "source_file_number_start": 1349,
+      "source_file_number_end": 1675,
+      "source_file_pattern": "qurtubi_tafsir_NNNN.json",
+      "topics": [
+        "আল ইমরান",
+        "আলে ইমরান",
+        "আল-ইমরান",
+        "আল-মায়িদাহ",
+        "তওবা",
+        "যুমার",
+        "ইয়াসীন",
+        "হুদ",
+        "হিজর",
+        "আল-মায়েদাহ",
+        "মারইয়ামে রয়েছে",
+        "আল-মুলক",
+        "আস-সাজদাহ",
+        "বাকারাহ",
+        "আনকাবুত",
+        "হুজুরাত",
+        "হজ",
+        "আল-আনফাল",
+        "আল-বাকারা",
+        "আল-আনআম",
+        "কাহাফ",
+        "আন-নাহল",
+        "আল-আম্বিয়া",
+        "বাকারা",
+        "মু'মিন"
+      ],
+      "topic_locations": [
+        {
+          "topic": "আল ইমরান",
+          "source_file": "qurtubi_tafsir_1349.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "আলে ইমরান",
+          "source_file": "qurtubi_tafsir_1369.json",
+          "printed_page": 21
+        },
+        {
+          "topic": "আল-ইমরান",
+          "source_file": "qurtubi_tafsir_1370.json",
+          "printed_page": 22
+        },
+        {
+          "topic": "আল-মায়িদাহ",
+          "source_file": "qurtubi_tafsir_1408.json",
+          "printed_page": 60
+        },
+        {
+          "topic": "তওবা",
+          "source_file": "qurtubi_tafsir_1412.json",
+          "printed_page": 64
+        },
+        {
+          "topic": "যুমার",
+          "source_file": "qurtubi_tafsir_1423.json",
+          "printed_page": 75
+        },
+        {
+          "topic": "ইয়াসীন",
+          "source_file": "qurtubi_tafsir_1423.json",
+          "printed_page": 75
+        },
+        {
+          "topic": "হুদ",
+          "source_file": "qurtubi_tafsir_1423.json",
+          "printed_page": 75
+        },
+        {
+          "topic": "হিজর",
+          "source_file": "qurtubi_tafsir_1423.json",
+          "printed_page": 75
+        },
+        {
+          "topic": "আল-মায়েদাহ",
+          "source_file": "qurtubi_tafsir_1434.json",
+          "printed_page": 86
+        },
+        {
+          "topic": "মারইয়ামে রয়েছে",
+          "source_file": "qurtubi_tafsir_1440.json",
+          "printed_page": 92
+        },
+        {
+          "topic": "আল-মুলক",
+          "source_file": "qurtubi_tafsir_1443.json",
+          "printed_page": 95
+        },
+        {
+          "topic": "আস-সাজদাহ",
+          "source_file": "qurtubi_tafsir_1443.json",
+          "printed_page": 95
+        },
+        {
+          "topic": "বাকারাহ",
+          "source_file": "qurtubi_tafsir_1458.json",
+          "printed_page": 110
+        },
+        {
+          "topic": "আনকাবুত",
+          "source_file": "qurtubi_tafsir_1489.json",
+          "printed_page": 141
+        },
+        {
+          "topic": "হুজুরাত",
+          "source_file": "qurtubi_tafsir_1529.json",
+          "printed_page": 181
+        },
+        {
+          "topic": "হজ",
+          "source_file": "qurtubi_tafsir_1531.json",
+          "printed_page": 183
+        },
+        {
+          "topic": "আল-আনফাল",
+          "source_file": "qurtubi_tafsir_1541.json",
+          "printed_page": 193
+        },
+        {
+          "topic": "আল-বাকারা",
+          "source_file": "qurtubi_tafsir_1562.json",
+          "printed_page": 214
+        },
+        {
+          "topic": "আল-আনআম",
+          "source_file": "qurtubi_tafsir_1605.json",
+          "printed_page": 257
+        },
+        {
+          "topic": "কাহাফ",
+          "source_file": "qurtubi_tafsir_1630.json",
+          "printed_page": 282
+        },
+        {
+          "topic": "আন-নাহল",
+          "source_file": "qurtubi_tafsir_1631.json",
+          "printed_page": 283
+        },
+        {
+          "topic": "আল-আম্বিয়া",
+          "source_file": "qurtubi_tafsir_1642.json",
+          "printed_page": 294
+        },
+        {
+          "topic": "বাকারা",
+          "source_file": "qurtubi_tafsir_1651.json",
+          "printed_page": 303
+        },
+        {
+          "topic": "মু'মিন",
+          "source_file": "qurtubi_tafsir_1662.json",
+          "printed_page": 314
+        }
+      ],
+      "opening_topic": "খন্ডঃ 4 | পৃষ্ঠাঃ 1"
+    },
+    {
+      "volume": 5,
+      "page_count": 427,
+      "printed_page_start": 1,
+      "printed_page_end": 427,
+      "source_file_start": "qurtubi_tafsir_1677.json",
+      "source_file_end": "qurtubi_tafsir_2103.json",
+      "source_file_number_start": 1677,
+      "source_file_number_end": 2103,
+      "source_file_pattern": "qurtubi_tafsir_NNNN.json",
+      "topics": [
+        "আন-নিসার তাফসীর",
+        "আন-নিসা",
+        "বাকারায়"
+      ],
+      "topic_locations": [
+        {
+          "topic": "আন-নিসার তাফসীর",
+          "source_file": "qurtubi_tafsir_1677.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "আন-নিসা",
+          "source_file": "qurtubi_tafsir_1677.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "বাকারায়",
+          "source_file": "qurtubi_tafsir_2057.json",
+          "printed_page": 381
+        }
+      ],
+      "opening_topic": "খন্ডঃ 5 | পৃষ্ঠাঃ 1"
+    },
+    {
+      "volume": 6,
+      "page_count": 440,
+      "printed_page_start": 1,
+      "printed_page_end": 440,
+      "source_file_start": "qurtubi_tafsir_2105.json",
+      "source_file_end": "qurtubi_tafsir_2544.json",
+      "source_file_number_start": 2105,
+      "source_file_number_end": 2544,
+      "source_file_pattern": "qurtubi_tafsir_NNNN.json",
+      "topics": [
+        "আন-নিসার তাফসীরের অবশিষ্টাংশ",
+        "আন-নিসা",
+        "আল-আহজাব",
+        "নিসা",
+        "আল-মায়িদাহ",
+        "আল-মায়িদাহ",
+        "আল-হাজ্জ",
+        "আল-বাকারাহ",
+        "আল-মায়েদা",
+        "হজ",
+        "লোকমান",
+        "আল-মায়েদাহ",
+        "আল-আম্বিয়া",
+        "আল-মায়িদা",
+        "ইয়াসিন",
+        "দুখান",
+        "আল-বাকারা",
+        "মুয্যাম্মিল",
+        "আল-মায়েদাহ",
+        "আল-মায়িদা",
+        "আন-নাহল",
+        "আল-ফাতহ",
+        "আল-ইসরা",
+        "সাদ",
+        "আলে ইমরান",
+        "ইয়াসিন",
+        "আত-তালাক",
+        "আল-জিন",
+        "আল-আরাফ",
+        "ইবরাহীম",
+        "আল-কাসাস",
+        "আল-আনকাবুত",
+        "মায়িদাহ",
+        "আস-সাফ",
+        "যুমার",
+        "আনআম",
+        "আম্বিয়া",
+        "আল-আনআম",
+        "ত্বাহা",
+        "আল-আন'আম",
+        "আল-আন’আম",
+        "আয-যুমার"
+      ],
+      "topic_locations": [
+        {
+          "topic": "আন-নিসার তাফসীরের অবশিষ্টাংশ",
+          "source_file": "qurtubi_tafsir_2105.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "আন-নিসা",
+          "source_file": "qurtubi_tafsir_2105.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "আল-আহজাব",
+          "source_file": "qurtubi_tafsir_2120.json",
+          "printed_page": 16
+        },
+        {
+          "topic": "নিসা",
+          "source_file": "qurtubi_tafsir_2121.json",
+          "printed_page": 17
+        },
+        {
+          "topic": "আল-মায়িদাহ",
+          "source_file": "qurtubi_tafsir_2135.json",
+          "printed_page": 31
+        },
+        {
+          "topic": "আল-মায়িদাহ",
+          "source_file": "qurtubi_tafsir_2141.json",
+          "printed_page": 37
+        },
+        {
+          "topic": "আল-হাজ্জ",
+          "source_file": "qurtubi_tafsir_2141.json",
+          "printed_page": 37
+        },
+        {
+          "topic": "আল-বাকারাহ",
+          "source_file": "qurtubi_tafsir_2143.json",
+          "printed_page": 39
+        },
+        {
+          "topic": "আল-মায়েদা",
+          "source_file": "qurtubi_tafsir_2151.json",
+          "printed_page": 47
+        },
+        {
+          "topic": "হজ",
+          "source_file": "qurtubi_tafsir_2161.json",
+          "printed_page": 57
+        },
+        {
+          "topic": "লোকমান",
+          "source_file": "qurtubi_tafsir_2162.json",
+          "printed_page": 58
+        },
+        {
+          "topic": "আল-মায়েদাহ",
+          "source_file": "qurtubi_tafsir_2164.json",
+          "printed_page": 60
+        },
+        {
+          "topic": "আল-আম্বিয়া",
+          "source_file": "qurtubi_tafsir_2179.json",
+          "printed_page": 75
+        },
+        {
+          "topic": "আল-মায়িদা",
+          "source_file": "qurtubi_tafsir_2214.json",
+          "printed_page": 110
+        },
+        {
+          "topic": "ইয়াসিন",
+          "source_file": "qurtubi_tafsir_2226.json",
+          "printed_page": 122
+        },
+        {
+          "topic": "দুখান",
+          "source_file": "qurtubi_tafsir_2232.json",
+          "printed_page": 128
+        },
+        {
+          "topic": "আল-বাকারা",
+          "source_file": "qurtubi_tafsir_2242.json",
+          "printed_page": 138
+        },
+        {
+          "topic": "মুয্যাম্মিল",
+          "source_file": "qurtubi_tafsir_2261.json",
+          "printed_page": 157
+        },
+        {
+          "topic": "আল-মায়েদাহ",
+          "source_file": "qurtubi_tafsir_2262.json",
+          "printed_page": 158
+        },
+        {
+          "topic": "আল-মায়িদা",
+          "source_file": "qurtubi_tafsir_2295.json",
+          "printed_page": 191
+        },
+        {
+          "topic": "আন-নাহল",
+          "source_file": "qurtubi_tafsir_2306.json",
+          "printed_page": 202
+        },
+        {
+          "topic": "আল-ফাতহ",
+          "source_file": "qurtubi_tafsir_2324.json",
+          "printed_page": 220
+        },
+        {
+          "topic": "আল-ইসরা",
+          "source_file": "qurtubi_tafsir_2342.json",
+          "printed_page": 238
+        },
+        {
+          "topic": "সাদ",
+          "source_file": "qurtubi_tafsir_2342.json",
+          "printed_page": 238
+        },
+        {
+          "topic": "আলে ইমরান",
+          "source_file": "qurtubi_tafsir_2342.json",
+          "printed_page": 238
+        },
+        {
+          "topic": "ইয়াসিন",
+          "source_file": "qurtubi_tafsir_2342.json",
+          "printed_page": 238
+        },
+        {
+          "topic": "আত-তালাক",
+          "source_file": "qurtubi_tafsir_2345.json",
+          "printed_page": 241
+        },
+        {
+          "topic": "আল-জিন",
+          "source_file": "qurtubi_tafsir_2345.json",
+          "printed_page": 241
+        },
+        {
+          "topic": "আল-আরাফ",
+          "source_file": "qurtubi_tafsir_2345.json",
+          "printed_page": 241
+        },
+        {
+          "topic": "ইবরাহীম",
+          "source_file": "qurtubi_tafsir_2345.json",
+          "printed_page": 241
+        },
+        {
+          "topic": "আল-কাসাস",
+          "source_file": "qurtubi_tafsir_2360.json",
+          "printed_page": 256
+        },
+        {
+          "topic": "আল-আনকাবুত",
+          "source_file": "qurtubi_tafsir_2429.json",
+          "printed_page": 325
+        },
+        {
+          "topic": "মায়িদাহ",
+          "source_file": "qurtubi_tafsir_2435.json",
+          "printed_page": 331
+        },
+        {
+          "topic": "আস-সাফ",
+          "source_file": "qurtubi_tafsir_2468.json",
+          "printed_page": 364
+        },
+        {
+          "topic": "যুমার",
+          "source_file": "qurtubi_tafsir_2481.json",
+          "printed_page": 377
+        },
+        {
+          "topic": "আনআম",
+          "source_file": "qurtubi_tafsir_2481.json",
+          "printed_page": 377
+        },
+        {
+          "topic": "আম্বিয়া",
+          "source_file": "qurtubi_tafsir_2481.json",
+          "printed_page": 377
+        },
+        {
+          "topic": "আল-আনআম",
+          "source_file": "qurtubi_tafsir_2487.json",
+          "printed_page": 383
+        },
+        {
+          "topic": "ত্বাহা",
+          "source_file": "qurtubi_tafsir_2492.json",
+          "printed_page": 388
+        },
+        {
+          "topic": "আল-আন'আম",
+          "source_file": "qurtubi_tafsir_2494.json",
+          "printed_page": 390
+        },
+        {
+          "topic": "আল-আন’আম",
+          "source_file": "qurtubi_tafsir_2495.json",
+          "printed_page": 391
+        },
+        {
+          "topic": "আয-যুমার",
+          "source_file": "qurtubi_tafsir_2538.json",
+          "printed_page": 434
+        }
+      ],
+      "opening_topic": "খন্ডঃ 6 | পৃষ্ঠাঃ 1"
+    },
+    {
+      "volume": 7,
+      "page_count": 405,
+      "printed_page_start": 1,
+      "printed_page_end": 405,
+      "source_file_start": "qurtubi_tafsir_2546.json",
+      "source_file_end": "qurtubi_tafsir_2950.json",
+      "source_file_number_start": 2546,
+      "source_file_number_end": 2950,
+      "source_file_pattern": "qurtubi_tafsir_NNNN.json",
+      "topics": [
+        "আল-আনআমের তাফসীরের অবশিষ্টাংশ",
+        "আল-আনআম",
+        "আল-আন‘আম",
+        "আল-আন’আম",
+        "আল-আন'আম",
+        "আল-আ'রাফ",
+        "আল-আরাফ",
+        "আল-আ’রাফ",
+        "আল-আ'راফ",
+        "আল-আনফাল"
+      ],
+      "topic_locations": [
+        {
+          "topic": "আল-আনআমের তাফসীরের অবশিষ্টাংশ",
+          "source_file": "qurtubi_tafsir_2546.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "আল-আনআম",
+          "source_file": "qurtubi_tafsir_2546.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "আল-আন‘আম",
+          "source_file": "qurtubi_tafsir_2554.json",
+          "printed_page": 9
+        },
+        {
+          "topic": "আল-আন’আম",
+          "source_file": "qurtubi_tafsir_2568.json",
+          "printed_page": 23
+        },
+        {
+          "topic": "আল-আন'আম",
+          "source_file": "qurtubi_tafsir_2573.json",
+          "printed_page": 28
+        },
+        {
+          "topic": "আল-আ'রাফ",
+          "source_file": "qurtubi_tafsir_2706.json",
+          "printed_page": 161
+        },
+        {
+          "topic": "আল-আরাফ",
+          "source_file": "qurtubi_tafsir_2707.json",
+          "printed_page": 162
+        },
+        {
+          "topic": "আল-আ’রাফ",
+          "source_file": "qurtubi_tafsir_2718.json",
+          "printed_page": 173
+        },
+        {
+          "topic": "আল-আ'راফ",
+          "source_file": "qurtubi_tafsir_2858.json",
+          "printed_page": 313
+        },
+        {
+          "topic": "আল-আনফাল",
+          "source_file": "qurtubi_tafsir_2905.json",
+          "printed_page": 360
+        }
+      ],
+      "opening_topic": "খন্ডঃ 7 | পৃষ্ঠাঃ 1"
+    },
+    {
+      "volume": 8,
+      "page_count": 389,
+      "printed_page_start": 1,
+      "printed_page_end": 389,
+      "source_file_start": "qurtubi_tafsir_2952.json",
+      "source_file_end": "qurtubi_tafsir_3340.json",
+      "source_file_number_start": 2952,
+      "source_file_number_end": 3340,
+      "source_file_pattern": "qurtubi_tafsir_NNNN.json",
+      "topics": [
+        "আল-আনফালের তাফসীরের অবশিষ্টাংশ",
+        "আল-আনফাল",
+        "বাকারা",
+        "আল-আদিয়াত",
+        "আল-বাকারাহ",
+        "আত-তাওবাহ",
+        "মুহাম্মদ",
+        "আত-তাওবা",
+        "আল-আহকাফ",
+        "আল-ফুরকান",
+        "আল-আম্বিয়া",
+        "আয-যুখরুফ",
+        "কাহাফ",
+        "আলে ইমরান",
+        "আল-মায়িদাহ",
+        "আল-কাহাফ",
+        "আল-হাজ্জ",
+        "আন-নিসা",
+        "আদ-দুহা",
+        "আল-আরাফ",
+        "আন-নামল",
+        "আল-মায়িদা",
+        "মুনাফিকুন",
+        "মুতাফফিফীন",
+        "আল-বাকারা",
+        "আন-নূর",
+        "হুদ",
+        "আন-নাহল",
+        "আল-হুজুরাত",
+        "আল-ইসরা",
+        "বাকারায় «১»",
+        "হজ",
+        "ইউনুস",
+        "ফুসসিলাত",
+        "হিজর",
+        "নূহ",
+        "আল-ইনসান"
+      ],
+      "topic_locations": [
+        {
+          "topic": "আল-আনফালের তাফসীরের অবশিষ্টাংশ",
+          "source_file": "qurtubi_tafsir_2952.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "আল-আনফাল",
+          "source_file": "qurtubi_tafsir_2952.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "বাকারা",
+          "source_file": "qurtubi_tafsir_2978.json",
+          "printed_page": 27
+        },
+        {
+          "topic": "আল-আদিয়াত",
+          "source_file": "qurtubi_tafsir_2988.json",
+          "printed_page": 37
+        },
+        {
+          "topic": "আল-বাকারাহ",
+          "source_file": "qurtubi_tafsir_2988.json",
+          "printed_page": 37
+        },
+        {
+          "topic": "আত-তাওবাহ",
+          "source_file": "qurtubi_tafsir_3015.json",
+          "printed_page": 64
+        },
+        {
+          "topic": "মুহাম্মদ",
+          "source_file": "qurtubi_tafsir_3024.json",
+          "printed_page": 73
+        },
+        {
+          "topic": "আত-তাওবা",
+          "source_file": "qurtubi_tafsir_3039.json",
+          "printed_page": 88
+        },
+        {
+          "topic": "আল-আহকাফ",
+          "source_file": "qurtubi_tafsir_3043.json",
+          "printed_page": 92
+        },
+        {
+          "topic": "আল-ফুরকান",
+          "source_file": "qurtubi_tafsir_3044.json",
+          "printed_page": 93
+        },
+        {
+          "topic": "আল-আম্বিয়া",
+          "source_file": "qurtubi_tafsir_3059.json",
+          "printed_page": 108
+        },
+        {
+          "topic": "আয-যুখরুফ",
+          "source_file": "qurtubi_tafsir_3060.json",
+          "printed_page": 109
+        },
+        {
+          "topic": "কাহাফ",
+          "source_file": "qurtubi_tafsir_3071.json",
+          "printed_page": 120
+        },
+        {
+          "topic": "আলে ইমরান",
+          "source_file": "qurtubi_tafsir_3076.json",
+          "printed_page": 125
+        },
+        {
+          "topic": "আল-মায়িদাহ",
+          "source_file": "qurtubi_tafsir_3108.json",
+          "printed_page": 157
+        },
+        {
+          "topic": "আল-কাহাফ",
+          "source_file": "qurtubi_tafsir_3121.json",
+          "printed_page": 170
+        },
+        {
+          "topic": "আল-হাজ্জ",
+          "source_file": "qurtubi_tafsir_3121.json",
+          "printed_page": 170
+        },
+        {
+          "topic": "আন-নিসা",
+          "source_file": "qurtubi_tafsir_3121.json",
+          "printed_page": 170
+        },
+        {
+          "topic": "আদ-দুহা",
+          "source_file": "qurtubi_tafsir_3124.json",
+          "printed_page": 173
+        },
+        {
+          "topic": "আল-আরাফ",
+          "source_file": "qurtubi_tafsir_3144.json",
+          "printed_page": 193
+        },
+        {
+          "topic": "আন-নামল",
+          "source_file": "qurtubi_tafsir_3144.json",
+          "printed_page": 193
+        },
+        {
+          "topic": "আল-মায়িদা",
+          "source_file": "qurtubi_tafsir_3144.json",
+          "printed_page": 193
+        },
+        {
+          "topic": "মুনাফিকুন",
+          "source_file": "qurtubi_tafsir_3164.json",
+          "printed_page": 213
+        },
+        {
+          "topic": "মুতাফফিফীন",
+          "source_file": "qurtubi_tafsir_3172.json",
+          "printed_page": 221
+        },
+        {
+          "topic": "আল-বাকারা",
+          "source_file": "qurtubi_tafsir_3177.json",
+          "printed_page": 226
+        },
+        {
+          "topic": "আন-নূর",
+          "source_file": "qurtubi_tafsir_3177.json",
+          "printed_page": 226
+        },
+        {
+          "topic": "হুদ",
+          "source_file": "qurtubi_tafsir_3182.json",
+          "printed_page": 231
+        },
+        {
+          "topic": "আন-নাহল",
+          "source_file": "qurtubi_tafsir_3245.json",
+          "printed_page": 294
+        },
+        {
+          "topic": "আল-হুজুরাত",
+          "source_file": "qurtubi_tafsir_3245.json",
+          "printed_page": 294
+        },
+        {
+          "topic": "আল-ইসরা",
+          "source_file": "qurtubi_tafsir_3247.json",
+          "printed_page": 296
+        },
+        {
+          "topic": "বাকারায় «১»",
+          "source_file": "qurtubi_tafsir_3253.json",
+          "printed_page": 302
+        },
+        {
+          "topic": "হজ",
+          "source_file": "qurtubi_tafsir_3253.json",
+          "printed_page": 302
+        },
+        {
+          "topic": "ইউনুস",
+          "source_file": "qurtubi_tafsir_3255.json",
+          "printed_page": 304
+        },
+        {
+          "topic": "ফুসসিলাত",
+          "source_file": "qurtubi_tafsir_3264.json",
+          "printed_page": 313
+        },
+        {
+          "topic": "হিজর",
+          "source_file": "qurtubi_tafsir_3315.json",
+          "printed_page": 364
+        },
+        {
+          "topic": "নূহ",
+          "source_file": "qurtubi_tafsir_3326.json",
+          "printed_page": 375
+        },
+        {
+          "topic": "আল-ইনসান",
+          "source_file": "qurtubi_tafsir_3330.json",
+          "printed_page": 379
+        }
+      ],
+      "opening_topic": "খন্ডঃ 8 | পৃষ্ঠাঃ 1"
+    },
+    {
+      "volume": 9,
+      "page_count": 386,
+      "printed_page_start": 1,
+      "printed_page_end": 386,
+      "source_file_start": "qurtubi_tafsir_3342.json",
+      "source_file_end": "qurtubi_tafsir_3727.json",
+      "source_file_number_start": 3342,
+      "source_file_number_end": 3727,
+      "source_file_pattern": "qurtubi_tafsir_NNNN.json",
+      "topics": [
+        "হূদ",
+        "আয-যারিয়াত",
+        "হুদ",
+        "আল-আরাফ",
+        "আল-আ'রাফ",
+        "আত-তাহরীম",
+        "নূর",
+        "সাফফাত",
+        "হজ",
+        "আলাক",
+        "আরাফ",
+        "আল-মুমিনুন",
+        "আল-কামার",
+        "আন-নামল",
+        "যুমার",
+        "নিসা",
+        "ইউসুফ",
+        "কাসাস",
+        "আল-বাকারা",
+        "গাফির",
+        "আল-আনফালে ১",
+        "কদর",
+        "সাদ",
+        "আল-আনআম",
+        "আল-বাকারাহ",
+        "আশ-শুয়ারা",
+        "যুখরুফ",
+        "আল-কলাম",
+        "আয-রুখরুফ",
+        "আর-রাদ",
+        "আল-আনফাল",
+        "ক্বাফ",
+        "আর-রা'দ",
+        "তালাক",
+        "আল-আম্বিয়া",
+        "ইব্রাহিম",
+        "ইবরাহিম",
+        "ইবরাহীম"
+      ],
+      "topic_locations": [
+        {
+          "topic": "হূদ",
+          "source_file": "qurtubi_tafsir_3343.json",
+          "printed_page": 2
+        },
+        {
+          "topic": "আয-যারিয়াত",
+          "source_file": "qurtubi_tafsir_3347.json",
+          "printed_page": 6
+        },
+        {
+          "topic": "হুদ",
+          "source_file": "qurtubi_tafsir_3349.json",
+          "printed_page": 8
+        },
+        {
+          "topic": "আল-আরাফ",
+          "source_file": "qurtubi_tafsir_3358.json",
+          "printed_page": 17
+        },
+        {
+          "topic": "আল-আ'রাফ",
+          "source_file": "qurtubi_tafsir_3365.json",
+          "printed_page": 24
+        },
+        {
+          "topic": "আত-তাহরীম",
+          "source_file": "qurtubi_tafsir_3387.json",
+          "printed_page": 46
+        },
+        {
+          "topic": "নূর",
+          "source_file": "qurtubi_tafsir_3389.json",
+          "printed_page": 48
+        },
+        {
+          "topic": "সাফফাত",
+          "source_file": "qurtubi_tafsir_3389.json",
+          "printed_page": 48
+        },
+        {
+          "topic": "হজ",
+          "source_file": "qurtubi_tafsir_3392.json",
+          "printed_page": 51
+        },
+        {
+          "topic": "আলাক",
+          "source_file": "qurtubi_tafsir_3394.json",
+          "printed_page": 53
+        },
+        {
+          "topic": "আরাফ",
+          "source_file": "qurtubi_tafsir_3394.json",
+          "printed_page": 53
+        },
+        {
+          "topic": "আল-মুমিনুন",
+          "source_file": "qurtubi_tafsir_3395.json",
+          "printed_page": 54
+        },
+        {
+          "topic": "আল-কামার",
+          "source_file": "qurtubi_tafsir_3419.json",
+          "printed_page": 78
+        },
+        {
+          "topic": "আন-নামল",
+          "source_file": "qurtubi_tafsir_3429.json",
+          "printed_page": 88
+        },
+        {
+          "topic": "যুমার",
+          "source_file": "qurtubi_tafsir_3440.json",
+          "printed_page": 99
+        },
+        {
+          "topic": "নিসা",
+          "source_file": "qurtubi_tafsir_3440.json",
+          "printed_page": 99
+        },
+        {
+          "topic": "ইউসুফ",
+          "source_file": "qurtubi_tafsir_3460.json",
+          "printed_page": 119
+        },
+        {
+          "topic": "কাসাস",
+          "source_file": "qurtubi_tafsir_3460.json",
+          "printed_page": 119
+        },
+        {
+          "topic": "আল-বাকারা",
+          "source_file": "qurtubi_tafsir_3499.json",
+          "printed_page": 158
+        },
+        {
+          "topic": "গাফির",
+          "source_file": "qurtubi_tafsir_3499.json",
+          "printed_page": 158
+        },
+        {
+          "topic": "আল-আনফালে ১",
+          "source_file": "qurtubi_tafsir_3516.json",
+          "printed_page": 175
+        },
+        {
+          "topic": "কদর",
+          "source_file": "qurtubi_tafsir_3528.json",
+          "printed_page": 187
+        },
+        {
+          "topic": "সাদ",
+          "source_file": "qurtubi_tafsir_3558.json",
+          "printed_page": 217
+        },
+        {
+          "topic": "আল-আনআম",
+          "source_file": "qurtubi_tafsir_3558.json",
+          "printed_page": 217
+        },
+        {
+          "topic": "আল-বাকারাহ",
+          "source_file": "qurtubi_tafsir_3568.json",
+          "printed_page": 227
+        },
+        {
+          "topic": "আশ-শুয়ারা",
+          "source_file": "qurtubi_tafsir_3572.json",
+          "printed_page": 231
+        },
+        {
+          "topic": "যুখরুফ",
+          "source_file": "qurtubi_tafsir_3586.json",
+          "printed_page": 245
+        },
+        {
+          "topic": "আল-কলাম",
+          "source_file": "qurtubi_tafsir_3590.json",
+          "printed_page": 249
+        },
+        {
+          "topic": "আয-রুখরুফ",
+          "source_file": "qurtubi_tafsir_3613.json",
+          "printed_page": 272
+        },
+        {
+          "topic": "আর-রাদ",
+          "source_file": "qurtubi_tafsir_3620.json",
+          "printed_page": 279
+        },
+        {
+          "topic": "আল-আনফাল",
+          "source_file": "qurtubi_tafsir_3625.json",
+          "printed_page": 284
+        },
+        {
+          "topic": "ক্বাফ",
+          "source_file": "qurtubi_tafsir_3635.json",
+          "printed_page": 294
+        },
+        {
+          "topic": "আর-রা'দ",
+          "source_file": "qurtubi_tafsir_3647.json",
+          "printed_page": 306
+        },
+        {
+          "topic": "তালাক",
+          "source_file": "qurtubi_tafsir_3655.json",
+          "printed_page": 314
+        },
+        {
+          "topic": "আল-আম্বিয়া",
+          "source_file": "qurtubi_tafsir_3674.json",
+          "printed_page": 333
+        },
+        {
+          "topic": "ইব্রাহিম",
+          "source_file": "qurtubi_tafsir_3679.json",
+          "printed_page": 338
+        },
+        {
+          "topic": "ইবরাহিম",
+          "source_file": "qurtubi_tafsir_3680.json",
+          "printed_page": 339
+        },
+        {
+          "topic": "ইবরাহীম",
+          "source_file": "qurtubi_tafsir_3681.json",
+          "printed_page": 340
+        }
+      ],
+      "opening_topic": "খন্ডঃ 9 | পৃষ্ঠাঃ 1"
+    },
+    {
+      "volume": 10,
+      "page_count": 422,
+      "printed_page_start": 1,
+      "printed_page_end": 422,
+      "source_file_start": "qurtubi_tafsir_3729.json",
+      "source_file_end": "qurtubi_tafsir_4150.json",
+      "source_file_number_start": 3729,
+      "source_file_number_end": 4150,
+      "source_file_pattern": "qurtubi_tafsir_NNNN.json",
+      "topics": [
+        "আল-হিজর",
+        "আন-নাহল",
+        "আল-ইসরা",
+        "আল-কাহফ",
+        "আল-কাহাফ"
+      ],
+      "topic_locations": [
+        {
+          "topic": "আল-হিজর",
+          "source_file": "qurtubi_tafsir_3729.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "আন-নাহল",
+          "source_file": "qurtubi_tafsir_3796.json",
+          "printed_page": 68
+        },
+        {
+          "topic": "আল-ইসরা",
+          "source_file": "qurtubi_tafsir_3932.json",
+          "printed_page": 204
+        },
+        {
+          "topic": "আল-কাহফ",
+          "source_file": "qurtubi_tafsir_4074.json",
+          "printed_page": 346
+        },
+        {
+          "topic": "আল-কাহাফ",
+          "source_file": "qurtubi_tafsir_4092.json",
+          "printed_page": 364
+        }
+      ],
+      "opening_topic": "খন্ডঃ 10 | পৃষ্ঠাঃ 1"
+    },
+    {
+      "volume": 11,
+      "page_count": 351,
+      "printed_page_start": 1,
+      "printed_page_end": 351,
+      "source_file_start": "qurtubi_tafsir_4152.json",
+      "source_file_end": "qurtubi_tafsir_4502.json",
+      "source_file_number_start": 4152,
+      "source_file_number_end": 4502,
+      "source_file_pattern": "qurtubi_tafsir_NNNN.json",
+      "topics": [
+        "আল-কাহাফের তাফসীরের অবশিষ্টাংশ",
+        "আল-কাহাফ",
+        "আল-কাহফ",
+        "আল-আরাফ",
+        "আনফাল",
+        "মারইয়াম",
+        "মারইয়াম",
+        "মারয়াম",
+        "মারিয়াম",
+        "আল-ফুরকান",
+        "ত্ব-হা (আলাইহিস সালাম)",
+        "তহা",
+        "ত্বহা",
+        "ত্ব-হা",
+        "তাহা",
+        "ত্বা-হা",
+        "তহা ২০",
+        "আল-মুজাদালাহ",
+        "গাফির",
+        "২০",
+        "আল-আনকাবুত",
+        "মায়িদা",
+        "আল ইমরান",
+        "লুকমান",
+        "ত্বাহা",
+        "আল-আম্বিয়া",
+        "আল-আম্বিয়া",
+        "আল-মুমিনুন",
+        "আম্বিয়া",
+        "বাকারা",
+        "আলে ইমরান",
+        "নূহ",
+        "আল-কামার",
+        "আল-কলম",
+        "আস-সাফফাত",
+        "আল-ইমরান",
+        "আর-রাদ",
+        "আত-তালাক",
+        "আল-বাকারা",
+        "ফুসসিলাত"
+      ],
+      "topic_locations": [
+        {
+          "topic": "আল-কাহাফের তাফসীরের অবশিষ্টাংশ",
+          "source_file": "qurtubi_tafsir_4152.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "আল-কাহাফ",
+          "source_file": "qurtubi_tafsir_4152.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "আল-কাহফ",
+          "source_file": "qurtubi_tafsir_4155.json",
+          "printed_page": 4
+        },
+        {
+          "topic": "আল-আরাফ",
+          "source_file": "qurtubi_tafsir_4190.json",
+          "printed_page": 39
+        },
+        {
+          "topic": "আনফাল",
+          "source_file": "qurtubi_tafsir_4232.json",
+          "printed_page": 81
+        },
+        {
+          "topic": "মারইয়াম",
+          "source_file": "qurtubi_tafsir_4240.json",
+          "printed_page": 89
+        },
+        {
+          "topic": "মারইয়াম",
+          "source_file": "qurtubi_tafsir_4250.json",
+          "printed_page": 99
+        },
+        {
+          "topic": "মারয়াম",
+          "source_file": "qurtubi_tafsir_4256.json",
+          "printed_page": 105
+        },
+        {
+          "topic": "মারিয়াম",
+          "source_file": "qurtubi_tafsir_4265.json",
+          "printed_page": 114
+        },
+        {
+          "topic": "আল-ফুরকান",
+          "source_file": "qurtubi_tafsir_4276.json",
+          "printed_page": 125
+        },
+        {
+          "topic": "ত্ব-হা (আলাইহিস সালাম)",
+          "source_file": "qurtubi_tafsir_4314.json",
+          "printed_page": 163
+        },
+        {
+          "topic": "তহা",
+          "source_file": "qurtubi_tafsir_4316.json",
+          "printed_page": 165
+        },
+        {
+          "topic": "ত্বহা",
+          "source_file": "qurtubi_tafsir_4336.json",
+          "printed_page": 185
+        },
+        {
+          "topic": "ত্ব-হা",
+          "source_file": "qurtubi_tafsir_4341.json",
+          "printed_page": 190
+        },
+        {
+          "topic": "তাহা",
+          "source_file": "qurtubi_tafsir_4345.json",
+          "printed_page": 194
+        },
+        {
+          "topic": "ত্বা-হা",
+          "source_file": "qurtubi_tafsir_4350.json",
+          "printed_page": 199
+        },
+        {
+          "topic": "তহা ২০",
+          "source_file": "qurtubi_tafsir_4363.json",
+          "printed_page": 212
+        },
+        {
+          "topic": "আল-মুজাদালাহ",
+          "source_file": "qurtubi_tafsir_4369.json",
+          "printed_page": 218
+        },
+        {
+          "topic": "গাফির",
+          "source_file": "qurtubi_tafsir_4371.json",
+          "printed_page": 220
+        },
+        {
+          "topic": "২০",
+          "source_file": "qurtubi_tafsir_4373.json",
+          "printed_page": 222
+        },
+        {
+          "topic": "আল-আনকাবুত",
+          "source_file": "qurtubi_tafsir_4375.json",
+          "printed_page": 224
+        },
+        {
+          "topic": "মায়িদা",
+          "source_file": "qurtubi_tafsir_4407.json",
+          "printed_page": 256
+        },
+        {
+          "topic": "আল ইমরান",
+          "source_file": "qurtubi_tafsir_4407.json",
+          "printed_page": 256
+        },
+        {
+          "topic": "লুকমান",
+          "source_file": "qurtubi_tafsir_4407.json",
+          "printed_page": 256
+        },
+        {
+          "topic": "ত্বাহা",
+          "source_file": "qurtubi_tafsir_4408.json",
+          "printed_page": 257
+        },
+        {
+          "topic": "আল-আম্বিয়া",
+          "source_file": "qurtubi_tafsir_4417.json",
+          "printed_page": 266
+        },
+        {
+          "topic": "আল-আম্বিয়া",
+          "source_file": "qurtubi_tafsir_4422.json",
+          "printed_page": 271
+        },
+        {
+          "topic": "আল-মুমিনুন",
+          "source_file": "qurtubi_tafsir_4423.json",
+          "printed_page": 272
+        },
+        {
+          "topic": "আম্বিয়া",
+          "source_file": "qurtubi_tafsir_4434.json",
+          "printed_page": 283
+        },
+        {
+          "topic": "বাকারা",
+          "source_file": "qurtubi_tafsir_4434.json",
+          "printed_page": 283
+        },
+        {
+          "topic": "আলে ইমরান",
+          "source_file": "qurtubi_tafsir_4447.json",
+          "printed_page": 296
+        },
+        {
+          "topic": "নূহ",
+          "source_file": "qurtubi_tafsir_4457.json",
+          "printed_page": 306
+        },
+        {
+          "topic": "আল-কামার",
+          "source_file": "qurtubi_tafsir_4457.json",
+          "printed_page": 306
+        },
+        {
+          "topic": "আল-কলম",
+          "source_file": "qurtubi_tafsir_4481.json",
+          "printed_page": 330
+        },
+        {
+          "topic": "আস-সাফফাত",
+          "source_file": "qurtubi_tafsir_4481.json",
+          "printed_page": 330
+        },
+        {
+          "topic": "আল-ইমরান",
+          "source_file": "qurtubi_tafsir_4482.json",
+          "printed_page": 331
+        },
+        {
+          "topic": "আর-রাদ",
+          "source_file": "qurtubi_tafsir_4482.json",
+          "printed_page": 331
+        },
+        {
+          "topic": "আত-তালাক",
+          "source_file": "qurtubi_tafsir_4482.json",
+          "printed_page": 331
+        },
+        {
+          "topic": "আল-বাকারা",
+          "source_file": "qurtubi_tafsir_4495.json",
+          "printed_page": 344
+        },
+        {
+          "topic": "ফুসসিলাত",
+          "source_file": "qurtubi_tafsir_4497.json",
+          "printed_page": 346
+        }
+      ],
+      "opening_topic": "খন্ডঃ 11 | পৃষ্ঠাঃ 1"
+    },
+    {
+      "volume": 12,
+      "page_count": 324,
+      "printed_page_start": 1,
+      "printed_page_end": 324,
+      "source_file_start": "qurtubi_tafsir_4504.json",
+      "source_file_end": "qurtubi_tafsir_4827.json",
+      "source_file_number_start": 4504,
+      "source_file_number_end": 4827,
+      "source_file_pattern": "qurtubi_tafsir_NNNN.json",
+      "topics": [
+        "আল-হজ্জের তাফসীর",
+        "আল-হজ্জ",
+        "আল-হাজ্জ",
+        "আত-তালাক",
+        "আন-নাবা",
+        "আন-নামল",
+        "আল-হজ",
+        "হাজ্জ",
+        "আল-আরাফ",
+        "ছোয়াদ",
+        "বাকারা",
+        "আল-ইসরা",
+        "আত-তাওবাহ",
+        "বনী ইসরাঈল",
+        "আল-আনফাল",
+        "আয-যারিয়াত",
+        "আল-বাকারাহ",
+        "আল-মুমিনুন ২২",
+        "আল-মুমিনুন",
+        "আশ-শুআরা",
+        "আনআম",
+        "আল-মু'মিনুন",
+        "হুদ",
+        "আল-মুমিনূন",
+        "আলে ইমরান",
+        "আয-যুখরুফ",
+        "আল-জিন",
+        "কুরাইশ",
+        "ক্বাফ",
+        "আন-নিসা",
+        "আল-আম্বিয়া",
+        "আন-নূর",
+        "নিসা",
+        "আল-মায়িদাহ",
+        "আয-যুমার",
+        "আল-আহযাব",
+        "আশ-শুরা",
+        "আশ-শূরা",
+        "আদ-দুহা",
+        "আল-জুমুআ",
+        "আর-রাদ",
+        "আল-হুজুরাত"
+      ],
+      "topic_locations": [
+        {
+          "topic": "আল-হজ্জের তাফসীর",
+          "source_file": "qurtubi_tafsir_4504.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "আল-হজ্জ",
+          "source_file": "qurtubi_tafsir_4505.json",
+          "printed_page": 2
+        },
+        {
+          "topic": "আল-হাজ্জ",
+          "source_file": "qurtubi_tafsir_4507.json",
+          "printed_page": 4
+        },
+        {
+          "topic": "আত-তালাক",
+          "source_file": "qurtubi_tafsir_4514.json",
+          "printed_page": 11
+        },
+        {
+          "topic": "আন-নাবা",
+          "source_file": "qurtubi_tafsir_4530.json",
+          "printed_page": 27
+        },
+        {
+          "topic": "আন-নামল",
+          "source_file": "qurtubi_tafsir_4539.json",
+          "printed_page": 36
+        },
+        {
+          "topic": "আল-হজ",
+          "source_file": "qurtubi_tafsir_4540.json",
+          "printed_page": 37
+        },
+        {
+          "topic": "হাজ্জ",
+          "source_file": "qurtubi_tafsir_4550.json",
+          "printed_page": 47
+        },
+        {
+          "topic": "আল-আরাফ",
+          "source_file": "qurtubi_tafsir_4552.json",
+          "printed_page": 49
+        },
+        {
+          "topic": "ছোয়াদ",
+          "source_file": "qurtubi_tafsir_4565.json",
+          "printed_page": 62
+        },
+        {
+          "topic": "বাকারা",
+          "source_file": "qurtubi_tafsir_4569.json",
+          "printed_page": 66
+        },
+        {
+          "topic": "আল-ইসরা",
+          "source_file": "qurtubi_tafsir_4572.json",
+          "printed_page": 69
+        },
+        {
+          "topic": "আত-তাওবাহ",
+          "source_file": "qurtubi_tafsir_4572.json",
+          "printed_page": 69
+        },
+        {
+          "topic": "বনী ইসরাঈল",
+          "source_file": "qurtubi_tafsir_4580.json",
+          "printed_page": 77
+        },
+        {
+          "topic": "আল-আনফাল",
+          "source_file": "qurtubi_tafsir_4580.json",
+          "printed_page": 77
+        },
+        {
+          "topic": "আয-যারিয়াত",
+          "source_file": "qurtubi_tafsir_4590.json",
+          "printed_page": 87
+        },
+        {
+          "topic": "আল-বাকারাহ",
+          "source_file": "qurtubi_tafsir_4604.json",
+          "printed_page": 101
+        },
+        {
+          "topic": "আল-মুমিনুন ২২",
+          "source_file": "qurtubi_tafsir_4605.json",
+          "printed_page": 102
+        },
+        {
+          "topic": "আল-মুমিনুন",
+          "source_file": "qurtubi_tafsir_4605.json",
+          "printed_page": 102
+        },
+        {
+          "topic": "আশ-শুআরা",
+          "source_file": "qurtubi_tafsir_4609.json",
+          "printed_page": 106
+        },
+        {
+          "topic": "আনআম",
+          "source_file": "qurtubi_tafsir_4613.json",
+          "printed_page": 110
+        },
+        {
+          "topic": "আল-মু'মিনুন",
+          "source_file": "qurtubi_tafsir_4622.json",
+          "printed_page": 119
+        },
+        {
+          "topic": "হুদ",
+          "source_file": "qurtubi_tafsir_4624.json",
+          "printed_page": 121
+        },
+        {
+          "topic": "আল-মুমিনূন",
+          "source_file": "qurtubi_tafsir_4627.json",
+          "printed_page": 124
+        },
+        {
+          "topic": "আলে ইমরান",
+          "source_file": "qurtubi_tafsir_4630.json",
+          "printed_page": 127
+        },
+        {
+          "topic": "আয-যুখরুফ",
+          "source_file": "qurtubi_tafsir_4632.json",
+          "printed_page": 129
+        },
+        {
+          "topic": "আল-জিন",
+          "source_file": "qurtubi_tafsir_4632.json",
+          "printed_page": 129
+        },
+        {
+          "topic": "কুরাইশ",
+          "source_file": "qurtubi_tafsir_4632.json",
+          "printed_page": 129
+        },
+        {
+          "topic": "ক্বাফ",
+          "source_file": "qurtubi_tafsir_4652.json",
+          "printed_page": 149
+        },
+        {
+          "topic": "আন-নিসা",
+          "source_file": "qurtubi_tafsir_4655.json",
+          "printed_page": 152
+        },
+        {
+          "topic": "আল-আম্বিয়া",
+          "source_file": "qurtubi_tafsir_4655.json",
+          "printed_page": 152
+        },
+        {
+          "topic": "আন-নূর",
+          "source_file": "qurtubi_tafsir_4661.json",
+          "printed_page": 158
+        },
+        {
+          "topic": "নিসা",
+          "source_file": "qurtubi_tafsir_4662.json",
+          "printed_page": 159
+        },
+        {
+          "topic": "আল-মায়িদাহ",
+          "source_file": "qurtubi_tafsir_4664.json",
+          "printed_page": 161
+        },
+        {
+          "topic": "আয-যুমার",
+          "source_file": "qurtubi_tafsir_4711.json",
+          "printed_page": 208
+        },
+        {
+          "topic": "আল-আহযাব",
+          "source_file": "qurtubi_tafsir_4711.json",
+          "printed_page": 208
+        },
+        {
+          "topic": "আশ-শুরা",
+          "source_file": "qurtubi_tafsir_4711.json",
+          "printed_page": 208
+        },
+        {
+          "topic": "আশ-শূরা",
+          "source_file": "qurtubi_tafsir_4712.json",
+          "printed_page": 209
+        },
+        {
+          "topic": "আদ-দুহা",
+          "source_file": "qurtubi_tafsir_4712.json",
+          "printed_page": 209
+        },
+        {
+          "topic": "আল-জুমুআ",
+          "source_file": "qurtubi_tafsir_4782.json",
+          "printed_page": 279
+        },
+        {
+          "topic": "আর-রাদ",
+          "source_file": "qurtubi_tafsir_4795.json",
+          "printed_page": 292
+        },
+        {
+          "topic": "আল-হুজুরাত",
+          "source_file": "qurtubi_tafsir_4825.json",
+          "printed_page": 322
+        }
+      ],
+      "opening_topic": "খন্ডঃ 12 | পৃষ্ঠাঃ 1"
+    },
+    {
+      "volume": 13,
+      "page_count": 365,
+      "printed_page_start": 1,
+      "printed_page_end": 365,
+      "source_file_start": "qurtubi_tafsir_4829.json",
+      "source_file_end": "qurtubi_tafsir_5193.json",
+      "source_file_number_start": 4829,
+      "source_file_number_end": 5193,
+      "source_file_pattern": "qurtubi_tafsir_NNNN.json",
+      "topics": [
+        "আল-ফুরকান",
+        "আশ-শুআরা",
+        "আশ-শুয়ারা",
+        "আন-নামল",
+        "আল-কাসাস",
+        "আল-আনকাবুত"
+      ],
+      "topic_locations": [
+        {
+          "topic": "আল-ফুরকান",
+          "source_file": "qurtubi_tafsir_4829.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "আশ-শুআরা",
+          "source_file": "qurtubi_tafsir_4919.json",
+          "printed_page": 91
+        },
+        {
+          "topic": "আশ-শুয়ারা",
+          "source_file": "qurtubi_tafsir_4921.json",
+          "printed_page": 93
+        },
+        {
+          "topic": "আন-নামল",
+          "source_file": "qurtubi_tafsir_4982.json",
+          "printed_page": 154
+        },
+        {
+          "topic": "আল-কাসাস",
+          "source_file": "qurtubi_tafsir_5075.json",
+          "printed_page": 247
+        },
+        {
+          "topic": "আল-আনকাবুত",
+          "source_file": "qurtubi_tafsir_5151.json",
+          "printed_page": 323
+        }
+      ],
+      "opening_topic": "খন্ডঃ 13 | পৃষ্ঠাঃ 1"
+    },
+    {
+      "volume": 14,
+      "page_count": 362,
+      "printed_page_start": 1,
+      "printed_page_end": 362,
+      "source_file_start": "qurtubi_tafsir_5195.json",
+      "source_file_end": "qurtubi_tafsir_5556.json",
+      "source_file_number_start": 5195,
+      "source_file_number_end": 5556,
+      "source_file_pattern": "qurtubi_tafsir_NNNN.json",
+      "topics": [
+        "আর-রূমের তাফসীর",
+        "আর-রূম",
+        "আর-রুম",
+        "আল-বাকারা",
+        "যুমার",
+        "আর-রাদ",
+        "আন-নামল",
+        "আল-হিজর",
+        "আল-আনফাল",
+        "লোকমানের তাফসীর",
+        "লোকমান",
+        "আল-আনআম",
+        "লুকমান",
+        "আল-আন'আম",
+        "ত্বহা",
+        "আলে ইমরান",
+        "বনী ইসরাইল",
+        "আস-সাজদাহর তাফসীর",
+        "আস-সাজদাহ",
+        "আল-ফরকান",
+        "আল-মা'আরিজ",
+        "আল-মাআরিজ",
+        "সাজদাহ",
+        "আল-আহযাব",
+        "আল-আহজাব",
+        "আল-ইমরান",
+        "ইউনুস",
+        "আশ-শূরা",
+        "আহযাব",
+        "আল-আনকাবুত",
+        "নিসা",
+        "বাকারা",
+        "আল-ফুরকান",
+        "সাবা",
+        "আল-বাকারাহ",
+        "সাদ",
+        "আল-ইনশিকাক",
+        "আয-যারিয়াত",
+        "আশ-শুআরা",
+        "আল-মাসাদ",
+        "ফাতির",
+        "আন-নিসা",
+        "আল-আ'রাফ",
+        "আল-ফাতহ",
+        "ইয়াসিন",
+        "হাশর",
+        "আল-আহকাফ"
+      ],
+      "topic_locations": [
+        {
+          "topic": "আর-রূমের তাফসীর",
+          "source_file": "qurtubi_tafsir_5195.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "আর-রূম",
+          "source_file": "qurtubi_tafsir_5195.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "আর-রুম",
+          "source_file": "qurtubi_tafsir_5204.json",
+          "printed_page": 10
+        },
+        {
+          "topic": "আল-বাকারা",
+          "source_file": "qurtubi_tafsir_5208.json",
+          "printed_page": 14
+        },
+        {
+          "topic": "যুমার",
+          "source_file": "qurtubi_tafsir_5213.json",
+          "printed_page": 19
+        },
+        {
+          "topic": "আর-রাদ",
+          "source_file": "qurtubi_tafsir_5216.json",
+          "printed_page": 22
+        },
+        {
+          "topic": "আন-নামল",
+          "source_file": "qurtubi_tafsir_5228.json",
+          "printed_page": 34
+        },
+        {
+          "topic": "আল-হিজর",
+          "source_file": "qurtubi_tafsir_5228.json",
+          "printed_page": 34
+        },
+        {
+          "topic": "আল-আনফাল",
+          "source_file": "qurtubi_tafsir_5229.json",
+          "printed_page": 35
+        },
+        {
+          "topic": "লোকমানের তাফসীর",
+          "source_file": "qurtubi_tafsir_5244.json",
+          "printed_page": 50
+        },
+        {
+          "topic": "লোকমান",
+          "source_file": "qurtubi_tafsir_5244.json",
+          "printed_page": 50
+        },
+        {
+          "topic": "আল-আনআম",
+          "source_file": "qurtubi_tafsir_5250.json",
+          "printed_page": 56
+        },
+        {
+          "topic": "লুকমান",
+          "source_file": "qurtubi_tafsir_5251.json",
+          "printed_page": 57
+        },
+        {
+          "topic": "আল-আন'আম",
+          "source_file": "qurtubi_tafsir_5268.json",
+          "printed_page": 74
+        },
+        {
+          "topic": "ত্বহা",
+          "source_file": "qurtubi_tafsir_5268.json",
+          "printed_page": 74
+        },
+        {
+          "topic": "আলে ইমরান",
+          "source_file": "qurtubi_tafsir_5268.json",
+          "printed_page": 74
+        },
+        {
+          "topic": "বনী ইসরাইল",
+          "source_file": "qurtubi_tafsir_5270.json",
+          "printed_page": 76
+        },
+        {
+          "topic": "আস-সাজদাহর তাফসীর",
+          "source_file": "qurtubi_tafsir_5278.json",
+          "printed_page": 84
+        },
+        {
+          "topic": "আস-সাজদাহ",
+          "source_file": "qurtubi_tafsir_5278.json",
+          "printed_page": 84
+        },
+        {
+          "topic": "আল-ফরকান",
+          "source_file": "qurtubi_tafsir_5280.json",
+          "printed_page": 86
+        },
+        {
+          "topic": "আল-মা'আরিজ",
+          "source_file": "qurtubi_tafsir_5281.json",
+          "printed_page": 87
+        },
+        {
+          "topic": "আল-মাআরিজ",
+          "source_file": "qurtubi_tafsir_5282.json",
+          "printed_page": 88
+        },
+        {
+          "topic": "সাজদাহ",
+          "source_file": "qurtubi_tafsir_5294.json",
+          "printed_page": 100
+        },
+        {
+          "topic": "আল-আহযাব",
+          "source_file": "qurtubi_tafsir_5307.json",
+          "printed_page": 113
+        },
+        {
+          "topic": "আল-আহজাব",
+          "source_file": "qurtubi_tafsir_5308.json",
+          "printed_page": 114
+        },
+        {
+          "topic": "আল-ইমরান",
+          "source_file": "qurtubi_tafsir_5343.json",
+          "printed_page": 149
+        },
+        {
+          "topic": "ইউনুস",
+          "source_file": "qurtubi_tafsir_5393.json",
+          "printed_page": 199
+        },
+        {
+          "topic": "আশ-শূরা",
+          "source_file": "qurtubi_tafsir_5396.json",
+          "printed_page": 202
+        },
+        {
+          "topic": "আহযাব",
+          "source_file": "qurtubi_tafsir_5402.json",
+          "printed_page": 208
+        },
+        {
+          "topic": "আল-আনকাবুত",
+          "source_file": "qurtubi_tafsir_5406.json",
+          "printed_page": 212
+        },
+        {
+          "topic": "নিসা",
+          "source_file": "qurtubi_tafsir_5411.json",
+          "printed_page": 217
+        },
+        {
+          "topic": "বাকারা",
+          "source_file": "qurtubi_tafsir_5425.json",
+          "printed_page": 231
+        },
+        {
+          "topic": "আল-ফুরকান",
+          "source_file": "qurtubi_tafsir_5443.json",
+          "printed_page": 249
+        },
+        {
+          "topic": "সাবা",
+          "source_file": "qurtubi_tafsir_5452.json",
+          "printed_page": 258
+        },
+        {
+          "topic": "আল-বাকারাহ",
+          "source_file": "qurtubi_tafsir_5455.json",
+          "printed_page": 261
+        },
+        {
+          "topic": "সাদ",
+          "source_file": "qurtubi_tafsir_5459.json",
+          "printed_page": 265
+        },
+        {
+          "topic": "আল-ইনশিকাক",
+          "source_file": "qurtubi_tafsir_5483.json",
+          "printed_page": 289
+        },
+        {
+          "topic": "আয-যারিয়াত",
+          "source_file": "qurtubi_tafsir_5502.json",
+          "printed_page": 308
+        },
+        {
+          "topic": "আশ-শুআরা",
+          "source_file": "qurtubi_tafsir_5506.json",
+          "printed_page": 312
+        },
+        {
+          "topic": "আল-মাসাদ",
+          "source_file": "qurtubi_tafsir_5506.json",
+          "printed_page": 312
+        },
+        {
+          "topic": "ফাতির",
+          "source_file": "qurtubi_tafsir_5513.json",
+          "printed_page": 319
+        },
+        {
+          "topic": "আন-নিসা",
+          "source_file": "qurtubi_tafsir_5517.json",
+          "printed_page": 323
+        },
+        {
+          "topic": "আল-আ'রাফ",
+          "source_file": "qurtubi_tafsir_5517.json",
+          "printed_page": 323
+        },
+        {
+          "topic": "আল-ফাতহ",
+          "source_file": "qurtubi_tafsir_5526.json",
+          "printed_page": 332
+        },
+        {
+          "topic": "ইয়াসিন",
+          "source_file": "qurtubi_tafsir_5533.json",
+          "printed_page": 339
+        },
+        {
+          "topic": "হাশর",
+          "source_file": "qurtubi_tafsir_5543.json",
+          "printed_page": 349
+        },
+        {
+          "topic": "আল-আহকাফ",
+          "source_file": "qurtubi_tafsir_5547.json",
+          "printed_page": 353
+        }
+      ],
+      "opening_topic": "খন্ডঃ 14 | পৃষ্ঠাঃ 1"
+    },
+    {
+      "volume": 15,
+      "page_count": 376,
+      "printed_page_start": 1,
+      "printed_page_end": 376,
+      "source_file_start": "qurtubi_tafsir_5558.json",
+      "source_file_end": "qurtubi_tafsir_5933.json",
+      "source_file_number_start": 5558,
+      "source_file_number_end": 5933,
+      "source_file_pattern": "qurtubi_tafsir_NNNN.json",
+      "topics": [
+        "ইয়াসিনের তাফসীর- ৩৬",
+        "ইয়াসীন",
+        "ইয়াসিন",
+        "বনী ইসরাঈল",
+        "গাফির",
+        "ইয়াসিন",
+        "সাদ",
+        "আল-মুমিনুন",
+        "হূদ-এ",
+        "আল-আন’আম",
+        "ইয়াসীন",
+        "বাকারা",
+        "আনকাবুত",
+        "আল-ওয়াকিআ",
+        "আস-সাফফাতের তাফসীর",
+        "আস-সাফফাত",
+        "তূর",
+        "আল-মায়িদাহ",
+        "আন-নূর",
+        "আশ-শুরা",
+        "আল-বালাদ",
+        "আম্বিয়া",
+        "আলে ইমরান",
+        "হুদ",
+        "যারিয়াত",
+        "বনি ইসরাঈল",
+        "সোয়াদ",
+        "সদ",
+        "সোয়াদ",
+        "কাহাফ",
+        "আল-কাহাফ",
+        "শুআরা",
+        "কাহফ",
+        "আল-মায়িদাহ-১",
+        "মারইয়াম",
+        "আয-যুমারের তাফসীর",
+        "আয-যুমার",
+        "আয-জুমার",
+        "যুমার",
+        "আল-ফাতহ",
+        "আজ-জুমার",
+        "আল-কালাম",
+        "আল-হাশর",
+        "আল-বাকারা",
+        "আল-আসর",
+        "আল-আনআম",
+        "আল-ওয়াকিয়া",
+        "আস-সাজদাহ",
+        "হাক্কাহ",
+        "তাওবাহ",
+        "তাহরীম",
+        "ইনসান",
+        "গাফিরের তাফসীর",
+        "আন-নিসা",
+        "আল-হজ্জ",
+        "আল-আন'আম",
+        "আল-আরাফ",
+        "আর-রহমান",
+        "আল-হাক্কাহ",
+        "ইউসুফ",
+        "আল-কাসাস ১",
+        "মাসাদ",
+        "আর-রুম",
+        "ফুসসিলাতের তাফসীর",
+        "ফুসসিলাত",
+        "সাবা",
+        "আল-কাহফ"
+      ],
+      "topic_locations": [
+        {
+          "topic": "ইয়াসিনের তাফসীর- ৩৬",
+          "source_file": "qurtubi_tafsir_5558.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "ইয়াসীন",
+          "source_file": "qurtubi_tafsir_5560.json",
+          "printed_page": 3
+        },
+        {
+          "topic": "ইয়াসিন",
+          "source_file": "qurtubi_tafsir_5563.json",
+          "printed_page": 6
+        },
+        {
+          "topic": "বনী ইসরাঈল",
+          "source_file": "qurtubi_tafsir_5566.json",
+          "printed_page": 9
+        },
+        {
+          "topic": "গাফির",
+          "source_file": "qurtubi_tafsir_5566.json",
+          "printed_page": 9
+        },
+        {
+          "topic": "ইয়াসিন",
+          "source_file": "qurtubi_tafsir_5570.json",
+          "printed_page": 13
+        },
+        {
+          "topic": "সাদ",
+          "source_file": "qurtubi_tafsir_5571.json",
+          "printed_page": 14
+        },
+        {
+          "topic": "আল-মুমিনুন",
+          "source_file": "qurtubi_tafsir_5581.json",
+          "printed_page": 24
+        },
+        {
+          "topic": "হূদ-এ",
+          "source_file": "qurtubi_tafsir_5581.json",
+          "printed_page": 24
+        },
+        {
+          "topic": "আল-আন’আম",
+          "source_file": "qurtubi_tafsir_5584.json",
+          "printed_page": 27
+        },
+        {
+          "topic": "ইয়াসীন",
+          "source_file": "qurtubi_tafsir_5605.json",
+          "printed_page": 48
+        },
+        {
+          "topic": "বাকারা",
+          "source_file": "qurtubi_tafsir_5611.json",
+          "printed_page": 54
+        },
+        {
+          "topic": "আনকাবুত",
+          "source_file": "qurtubi_tafsir_5611.json",
+          "printed_page": 54
+        },
+        {
+          "topic": "আল-ওয়াকিআ",
+          "source_file": "qurtubi_tafsir_5617.json",
+          "printed_page": 60
+        },
+        {
+          "topic": "আস-সাফফাতের তাফসীর",
+          "source_file": "qurtubi_tafsir_5618.json",
+          "printed_page": 61
+        },
+        {
+          "topic": "আস-সাফফাত",
+          "source_file": "qurtubi_tafsir_5618.json",
+          "printed_page": 61
+        },
+        {
+          "topic": "তূর",
+          "source_file": "qurtubi_tafsir_5636.json",
+          "printed_page": 79
+        },
+        {
+          "topic": "আল-মায়িদাহ",
+          "source_file": "qurtubi_tafsir_5639.json",
+          "printed_page": 82
+        },
+        {
+          "topic": "আন-নূর",
+          "source_file": "qurtubi_tafsir_5647.json",
+          "printed_page": 90
+        },
+        {
+          "topic": "আশ-শুরা",
+          "source_file": "qurtubi_tafsir_5647.json",
+          "printed_page": 90
+        },
+        {
+          "topic": "আল-বালাদ",
+          "source_file": "qurtubi_tafsir_5647.json",
+          "printed_page": 90
+        },
+        {
+          "topic": "আম্বিয়া",
+          "source_file": "qurtubi_tafsir_5655.json",
+          "printed_page": 98
+        },
+        {
+          "topic": "আলে ইমরান",
+          "source_file": "qurtubi_tafsir_5655.json",
+          "printed_page": 98
+        },
+        {
+          "topic": "হুদ",
+          "source_file": "qurtubi_tafsir_5655.json",
+          "printed_page": 98
+        },
+        {
+          "topic": "যারিয়াত",
+          "source_file": "qurtubi_tafsir_5655.json",
+          "printed_page": 98
+        },
+        {
+          "topic": "বনি ইসরাঈল",
+          "source_file": "qurtubi_tafsir_5656.json",
+          "printed_page": 99
+        },
+        {
+          "topic": "সোয়াদ",
+          "source_file": "qurtubi_tafsir_5699.json",
+          "printed_page": 142
+        },
+        {
+          "topic": "সদ",
+          "source_file": "qurtubi_tafsir_5711.json",
+          "printed_page": 154
+        },
+        {
+          "topic": "সোয়াদ",
+          "source_file": "qurtubi_tafsir_5712.json",
+          "printed_page": 155
+        },
+        {
+          "topic": "কাহাফ",
+          "source_file": "qurtubi_tafsir_5729.json",
+          "printed_page": 172
+        },
+        {
+          "topic": "আল-কাহাফ",
+          "source_file": "qurtubi_tafsir_5745.json",
+          "printed_page": 188
+        },
+        {
+          "topic": "শুআরা",
+          "source_file": "qurtubi_tafsir_5767.json",
+          "printed_page": 210
+        },
+        {
+          "topic": "কাহফ",
+          "source_file": "qurtubi_tafsir_5767.json",
+          "printed_page": 210
+        },
+        {
+          "topic": "আল-মায়িদাহ-১",
+          "source_file": "qurtubi_tafsir_5771.json",
+          "printed_page": 214
+        },
+        {
+          "topic": "মারইয়াম",
+          "source_file": "qurtubi_tafsir_5775.json",
+          "printed_page": 218
+        },
+        {
+          "topic": "আয-যুমারের তাফসীর",
+          "source_file": "qurtubi_tafsir_5789.json",
+          "printed_page": 232
+        },
+        {
+          "topic": "আয-যুমার",
+          "source_file": "qurtubi_tafsir_5789.json",
+          "printed_page": 232
+        },
+        {
+          "topic": "আয-জুমার",
+          "source_file": "qurtubi_tafsir_5794.json",
+          "printed_page": 237
+        },
+        {
+          "topic": "যুমার",
+          "source_file": "qurtubi_tafsir_5798.json",
+          "printed_page": 241
+        },
+        {
+          "topic": "আল-ফাতহ",
+          "source_file": "qurtubi_tafsir_5799.json",
+          "printed_page": 242
+        },
+        {
+          "topic": "আজ-জুমার",
+          "source_file": "qurtubi_tafsir_5802.json",
+          "printed_page": 245
+        },
+        {
+          "topic": "আল-কালাম",
+          "source_file": "qurtubi_tafsir_5806.json",
+          "printed_page": 249
+        },
+        {
+          "topic": "আল-হাশর",
+          "source_file": "qurtubi_tafsir_5807.json",
+          "printed_page": 250
+        },
+        {
+          "topic": "আল-বাকারা",
+          "source_file": "qurtubi_tafsir_5813.json",
+          "printed_page": 256
+        },
+        {
+          "topic": "আল-আসর",
+          "source_file": "qurtubi_tafsir_5814.json",
+          "printed_page": 257
+        },
+        {
+          "topic": "আল-আনআম",
+          "source_file": "qurtubi_tafsir_5814.json",
+          "printed_page": 257
+        },
+        {
+          "topic": "আল-ওয়াকিয়া",
+          "source_file": "qurtubi_tafsir_5819.json",
+          "printed_page": 262
+        },
+        {
+          "topic": "আস-সাজদাহ",
+          "source_file": "qurtubi_tafsir_5841.json",
+          "printed_page": 284
+        },
+        {
+          "topic": "হাক্কাহ",
+          "source_file": "qurtubi_tafsir_5842.json",
+          "printed_page": 285
+        },
+        {
+          "topic": "তাওবাহ",
+          "source_file": "qurtubi_tafsir_5842.json",
+          "printed_page": 285
+        },
+        {
+          "topic": "তাহরীম",
+          "source_file": "qurtubi_tafsir_5842.json",
+          "printed_page": 285
+        },
+        {
+          "topic": "ইনসান",
+          "source_file": "qurtubi_tafsir_5843.json",
+          "printed_page": 286
+        },
+        {
+          "topic": "গাফিরের তাফসীর",
+          "source_file": "qurtubi_tafsir_5845.json",
+          "printed_page": 288
+        },
+        {
+          "topic": "আন-নিসা",
+          "source_file": "qurtubi_tafsir_5848.json",
+          "printed_page": 291
+        },
+        {
+          "topic": "আল-হজ্জ",
+          "source_file": "qurtubi_tafsir_5850.json",
+          "printed_page": 293
+        },
+        {
+          "topic": "আল-আন'আম",
+          "source_file": "qurtubi_tafsir_5855.json",
+          "printed_page": 298
+        },
+        {
+          "topic": "আল-আরাফ",
+          "source_file": "qurtubi_tafsir_5868.json",
+          "printed_page": 311
+        },
+        {
+          "topic": "আর-রহমান",
+          "source_file": "qurtubi_tafsir_5868.json",
+          "printed_page": 311
+        },
+        {
+          "topic": "আল-হাক্কাহ",
+          "source_file": "qurtubi_tafsir_5868.json",
+          "printed_page": 311
+        },
+        {
+          "topic": "ইউসুফ",
+          "source_file": "qurtubi_tafsir_5869.json",
+          "printed_page": 312
+        },
+        {
+          "topic": "আল-কাসাস ১",
+          "source_file": "qurtubi_tafsir_5871.json",
+          "printed_page": 314
+        },
+        {
+          "topic": "মাসাদ",
+          "source_file": "qurtubi_tafsir_5872.json",
+          "printed_page": 315
+        },
+        {
+          "topic": "আর-রুম",
+          "source_file": "qurtubi_tafsir_5893.json",
+          "printed_page": 336
+        },
+        {
+          "topic": "ফুসসিলাতের তাফসীর",
+          "source_file": "qurtubi_tafsir_5894.json",
+          "printed_page": 337
+        },
+        {
+          "topic": "ফুসসিলাত",
+          "source_file": "qurtubi_tafsir_5894.json",
+          "printed_page": 337
+        },
+        {
+          "topic": "সাবা",
+          "source_file": "qurtubi_tafsir_5906.json",
+          "printed_page": 349
+        },
+        {
+          "topic": "আল-কাহফ",
+          "source_file": "qurtubi_tafsir_5933.json",
+          "printed_page": 376
+        }
+      ],
+      "opening_topic": "খন্ডঃ 15 | পৃষ্ঠাঃ 1"
+    },
+    {
+      "volume": 16,
+      "page_count": 350,
+      "printed_page_start": 1,
+      "printed_page_end": 350,
+      "source_file_start": "qurtubi_tafsir_5935.json",
+      "source_file_end": "qurtubi_tafsir_6284.json",
+      "source_file_number_start": 5935,
+      "source_file_number_end": 6284,
+      "source_file_pattern": "qurtubi_tafsir_NNNN.json",
+      "topics": [
+        "আশ-শূরার তাফসীর",
+        "আশ-শূরা",
+        "ইনফিতার",
+        "বাকারা",
+        "গাফির",
+        "আল-বাকারা",
+        "আল-হাদীদ",
+        "আল-আরাফ",
+        "আল-মুমিনুন",
+        "সাবা",
+        "আশ-শুরা",
+        "নিসা",
+        "আল-হাক্কাহ",
+        "আল-বাকারাহ",
+        "আয-যুখরুফের তাফসীর",
+        "আয-যুখরুফ",
+        "ক্বাফ",
+        "লুকমান",
+        "আল-আম্বিয়া",
+        "আল-কাহফ",
+        "আয-জুখরুফ",
+        "ফুসসিলাত",
+        "আল-ওয়াকিয়াহ",
+        "আল-যুখরুফ",
+        "আল-আম্বিয়া",
+        "যুখরুফ",
+        "আল-জুখরুফ",
+        "আদ-দুখান",
+        "আল-জাথিয়ার তাফসীর",
+        "আল-জাথিয়া",
+        "আল-জাছিয়াহ",
+        "ইবরাহিম",
+        "বাকারাহ",
+        "নূহ",
+        "আল-জাসিয়া",
+        "আল-জাসিয়া",
+        "আল-আহক্বাফ",
+        "আল-আহকাফ",
+        "আল-কাসাস",
+        "ইউনুস",
+        "আল-আনআম",
+        "মুহাম্মাদের তাফসির",
+        "মুহাম্মাদ",
+        "মুহাম্মদ",
+        "আম্বিয়া",
+        "আনফাল",
+        "আল-ফুরকান",
+        "আল-ফাতহ",
+        "আল-মায়িদাহ",
+        "আন-নিসা",
+        "আল-হুজুরাতের তাফসীর",
+        "আল-হুজুরাত",
+        "মায়িদা"
+      ],
+      "topic_locations": [
+        {
+          "topic": "আশ-শূরার তাফসীর",
+          "source_file": "qurtubi_tafsir_5935.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "আশ-শূরা",
+          "source_file": "qurtubi_tafsir_5935.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "ইনফিতার",
+          "source_file": "qurtubi_tafsir_5938.json",
+          "printed_page": 4
+        },
+        {
+          "topic": "বাকারা",
+          "source_file": "qurtubi_tafsir_5938.json",
+          "printed_page": 4
+        },
+        {
+          "topic": "গাফির",
+          "source_file": "qurtubi_tafsir_5938.json",
+          "printed_page": 4
+        },
+        {
+          "topic": "আল-বাকারা",
+          "source_file": "qurtubi_tafsir_5942.json",
+          "printed_page": 8
+        },
+        {
+          "topic": "আল-হাদীদ",
+          "source_file": "qurtubi_tafsir_5949.json",
+          "printed_page": 15
+        },
+        {
+          "topic": "আল-আরাফ",
+          "source_file": "qurtubi_tafsir_5949.json",
+          "printed_page": 15
+        },
+        {
+          "topic": "আল-মুমিনুন",
+          "source_file": "qurtubi_tafsir_5950.json",
+          "printed_page": 16
+        },
+        {
+          "topic": "সাবা",
+          "source_file": "qurtubi_tafsir_5957.json",
+          "printed_page": 23
+        },
+        {
+          "topic": "আশ-শুরা",
+          "source_file": "qurtubi_tafsir_5960.json",
+          "printed_page": 26
+        },
+        {
+          "topic": "নিসা",
+          "source_file": "qurtubi_tafsir_5965.json",
+          "printed_page": 31
+        },
+        {
+          "topic": "আল-হাক্কাহ",
+          "source_file": "qurtubi_tafsir_5966.json",
+          "printed_page": 32
+        },
+        {
+          "topic": "আল-বাকারাহ",
+          "source_file": "qurtubi_tafsir_5991.json",
+          "printed_page": 57
+        },
+        {
+          "topic": "আয-যুখরুফের তাফসীর",
+          "source_file": "qurtubi_tafsir_5995.json",
+          "printed_page": 61
+        },
+        {
+          "topic": "আয-যুখরুফ",
+          "source_file": "qurtubi_tafsir_5995.json",
+          "printed_page": 61
+        },
+        {
+          "topic": "ক্বাফ",
+          "source_file": "qurtubi_tafsir_5999.json",
+          "printed_page": 65
+        },
+        {
+          "topic": "লুকমান",
+          "source_file": "qurtubi_tafsir_5999.json",
+          "printed_page": 65
+        },
+        {
+          "topic": "আল-আম্বিয়া",
+          "source_file": "qurtubi_tafsir_6006.json",
+          "printed_page": 72
+        },
+        {
+          "topic": "আল-কাহফ",
+          "source_file": "qurtubi_tafsir_6006.json",
+          "printed_page": 72
+        },
+        {
+          "topic": "আয-জুখরুফ",
+          "source_file": "qurtubi_tafsir_6008.json",
+          "printed_page": 74
+        },
+        {
+          "topic": "ফুসসিলাত",
+          "source_file": "qurtubi_tafsir_6009.json",
+          "printed_page": 75
+        },
+        {
+          "topic": "আল-ওয়াকিয়াহ",
+          "source_file": "qurtubi_tafsir_6014.json",
+          "printed_page": 80
+        },
+        {
+          "topic": "আল-যুখরুফ",
+          "source_file": "qurtubi_tafsir_6018.json",
+          "printed_page": 84
+        },
+        {
+          "topic": "আল-আম্বিয়া",
+          "source_file": "qurtubi_tafsir_6027.json",
+          "printed_page": 93
+        },
+        {
+          "topic": "যুখরুফ",
+          "source_file": "qurtubi_tafsir_6043.json",
+          "printed_page": 109
+        },
+        {
+          "topic": "আল-জুখরুফ",
+          "source_file": "qurtubi_tafsir_6054.json",
+          "printed_page": 120
+        },
+        {
+          "topic": "আদ-দুখান",
+          "source_file": "qurtubi_tafsir_6059.json",
+          "printed_page": 125
+        },
+        {
+          "topic": "আল-জাথিয়ার তাফসীর",
+          "source_file": "qurtubi_tafsir_6090.json",
+          "printed_page": 156
+        },
+        {
+          "topic": "আল-জাথিয়া",
+          "source_file": "qurtubi_tafsir_6090.json",
+          "printed_page": 156
+        },
+        {
+          "topic": "আল-জাছিয়াহ",
+          "source_file": "qurtubi_tafsir_6093.json",
+          "printed_page": 159
+        },
+        {
+          "topic": "ইবরাহিম",
+          "source_file": "qurtubi_tafsir_6094.json",
+          "printed_page": 160
+        },
+        {
+          "topic": "বাকারাহ",
+          "source_file": "qurtubi_tafsir_6095.json",
+          "printed_page": 161
+        },
+        {
+          "topic": "নূহ",
+          "source_file": "qurtubi_tafsir_6095.json",
+          "printed_page": 161
+        },
+        {
+          "topic": "আল-জাসিয়া",
+          "source_file": "qurtubi_tafsir_6096.json",
+          "printed_page": 162
+        },
+        {
+          "topic": "আল-জাসিয়া",
+          "source_file": "qurtubi_tafsir_6099.json",
+          "printed_page": 165
+        },
+        {
+          "topic": "আল-আহক্বাফ",
+          "source_file": "qurtubi_tafsir_6113.json",
+          "printed_page": 179
+        },
+        {
+          "topic": "আল-আহকাফ",
+          "source_file": "qurtubi_tafsir_6117.json",
+          "printed_page": 183
+        },
+        {
+          "topic": "আল-কাসাস",
+          "source_file": "qurtubi_tafsir_6117.json",
+          "printed_page": 183
+        },
+        {
+          "topic": "ইউনুস",
+          "source_file": "qurtubi_tafsir_6143.json",
+          "printed_page": 209
+        },
+        {
+          "topic": "আল-আনআম",
+          "source_file": "qurtubi_tafsir_6152.json",
+          "printed_page": 218
+        },
+        {
+          "topic": "মুহাম্মাদের তাফসির",
+          "source_file": "qurtubi_tafsir_6157.json",
+          "printed_page": 223
+        },
+        {
+          "topic": "মুহাম্মাদ",
+          "source_file": "qurtubi_tafsir_6157.json",
+          "printed_page": 223
+        },
+        {
+          "topic": "মুহাম্মদ",
+          "source_file": "qurtubi_tafsir_6164.json",
+          "printed_page": 230
+        },
+        {
+          "topic": "আম্বিয়া",
+          "source_file": "qurtubi_tafsir_6180.json",
+          "printed_page": 246
+        },
+        {
+          "topic": "আনফাল",
+          "source_file": "qurtubi_tafsir_6188.json",
+          "printed_page": 254
+        },
+        {
+          "topic": "আল-ফুরকান",
+          "source_file": "qurtubi_tafsir_6191.json",
+          "printed_page": 257
+        },
+        {
+          "topic": "আল-ফাতহ",
+          "source_file": "qurtubi_tafsir_6194.json",
+          "printed_page": 260
+        },
+        {
+          "topic": "আল-মায়িদাহ",
+          "source_file": "qurtubi_tafsir_6198.json",
+          "printed_page": 264
+        },
+        {
+          "topic": "আন-নিসা",
+          "source_file": "qurtubi_tafsir_6201.json",
+          "printed_page": 267
+        },
+        {
+          "topic": "আল-হুজুরাতের তাফসীর",
+          "source_file": "qurtubi_tafsir_6234.json",
+          "printed_page": 300
+        },
+        {
+          "topic": "আল-হুজুরাত",
+          "source_file": "qurtubi_tafsir_6234.json",
+          "printed_page": 300
+        },
+        {
+          "topic": "মায়িদা",
+          "source_file": "qurtubi_tafsir_6257.json",
+          "printed_page": 323
+        }
+      ],
+      "opening_topic": "খন্ডঃ 16 | পৃষ্ঠাঃ 1"
+    },
+    {
+      "volume": 17,
+      "page_count": 309,
+      "printed_page_start": 1,
+      "printed_page_end": 309,
+      "source_file_start": "qurtubi_tafsir_6286.json",
+      "source_file_end": "qurtubi_tafsir_6594.json",
+      "source_file_number_start": 6286,
+      "source_file_number_end": 6594,
+      "source_file_pattern": "qurtubi_tafsir_NNNN.json",
+      "topics": [
+        "কাফ",
+        "ক্বাফ",
+        "আয-যারিয়াত",
+        "আয-যারিয়াত",
+        "আদ-যারিয়াত",
+        "আত-তুরের তাফসীর",
+        "আত-তুর",
+        "আত-তূর",
+        "আন-নাজম",
+        "আল-কামারের তাফসীর",
+        "আল-কামার",
+        "আর-রহমানের তাফসীর",
+        "আর-রহমান",
+        "আল-ওয়াকিআহ্-র তাফসির",
+        "আল-ওয়াকিআহ্",
+        "আল-ওয়াকিয়াহ",
+        "আল-ওয়াকিয়া",
+        "আল-ওয়াকিয়াহ",
+        "আল-ওয়াকিআ",
+        "আল-ওয়াকিআহ",
+        "আল-ওয়াকিয়া",
+        "الحديد",
+        "আল-হাদীদ",
+        "আল-হাদিদ",
+        "আল-মুজাদিলাহ",
+        "আল-মুজাদিলা",
+        "আল-মুজাদালাহ",
+        "আল-মুজাদালা"
+      ],
+      "topic_locations": [
+        {
+          "topic": "কাফ",
+          "source_file": "qurtubi_tafsir_6286.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "ক্বাফ",
+          "source_file": "qurtubi_tafsir_6290.json",
+          "printed_page": 5
+        },
+        {
+          "topic": "আয-যারিয়াত",
+          "source_file": "qurtubi_tafsir_6314.json",
+          "printed_page": 29
+        },
+        {
+          "topic": "আয-যারিয়াত",
+          "source_file": "qurtubi_tafsir_6316.json",
+          "printed_page": 31
+        },
+        {
+          "topic": "আদ-যারিয়াত",
+          "source_file": "qurtubi_tafsir_6336.json",
+          "printed_page": 51
+        },
+        {
+          "topic": "আত-তুরের তাফসীর",
+          "source_file": "qurtubi_tafsir_6343.json",
+          "printed_page": 58
+        },
+        {
+          "topic": "আত-তুর",
+          "source_file": "qurtubi_tafsir_6343.json",
+          "printed_page": 58
+        },
+        {
+          "topic": "আত-তূর",
+          "source_file": "qurtubi_tafsir_6347.json",
+          "printed_page": 62
+        },
+        {
+          "topic": "আন-নাজম",
+          "source_file": "qurtubi_tafsir_6366.json",
+          "printed_page": 81
+        },
+        {
+          "topic": "আল-কামারের তাফসীর",
+          "source_file": "qurtubi_tafsir_6410.json",
+          "printed_page": 125
+        },
+        {
+          "topic": "আল-কামার",
+          "source_file": "qurtubi_tafsir_6410.json",
+          "printed_page": 125
+        },
+        {
+          "topic": "আর-রহমানের তাফসীর",
+          "source_file": "qurtubi_tafsir_6436.json",
+          "printed_page": 151
+        },
+        {
+          "topic": "আর-রহমান",
+          "source_file": "qurtubi_tafsir_6437.json",
+          "printed_page": 152
+        },
+        {
+          "topic": "আল-ওয়াকিআহ্-র তাফসির",
+          "source_file": "qurtubi_tafsir_6479.json",
+          "printed_page": 194
+        },
+        {
+          "topic": "আল-ওয়াকিআহ্",
+          "source_file": "qurtubi_tafsir_6479.json",
+          "printed_page": 194
+        },
+        {
+          "topic": "আল-ওয়াকিয়াহ",
+          "source_file": "qurtubi_tafsir_6483.json",
+          "printed_page": 198
+        },
+        {
+          "topic": "আল-ওয়াকিয়া",
+          "source_file": "qurtubi_tafsir_6485.json",
+          "printed_page": 200
+        },
+        {
+          "topic": "আল-ওয়াকিয়াহ",
+          "source_file": "qurtubi_tafsir_6492.json",
+          "printed_page": 207
+        },
+        {
+          "topic": "আল-ওয়াকিআ",
+          "source_file": "qurtubi_tafsir_6501.json",
+          "printed_page": 216
+        },
+        {
+          "topic": "আল-ওয়াকিআহ",
+          "source_file": "qurtubi_tafsir_6505.json",
+          "printed_page": 220
+        },
+        {
+          "topic": "আল-ওয়াকিয়া",
+          "source_file": "qurtubi_tafsir_6512.json",
+          "printed_page": 227
+        },
+        {
+          "topic": "الحديد",
+          "source_file": "qurtubi_tafsir_6520.json",
+          "printed_page": 235
+        },
+        {
+          "topic": "আল-হাদীদ",
+          "source_file": "qurtubi_tafsir_6521.json",
+          "printed_page": 236
+        },
+        {
+          "topic": "আল-হাদিদ",
+          "source_file": "qurtubi_tafsir_6523.json",
+          "printed_page": 238
+        },
+        {
+          "topic": "আল-মুজাদিলাহ",
+          "source_file": "qurtubi_tafsir_6554.json",
+          "printed_page": 269
+        },
+        {
+          "topic": "আল-মুজাদিলা",
+          "source_file": "qurtubi_tafsir_6557.json",
+          "printed_page": 272
+        },
+        {
+          "topic": "আল-মুজাদালাহ",
+          "source_file": "qurtubi_tafsir_6564.json",
+          "printed_page": 279
+        },
+        {
+          "topic": "আল-মুজাদালা",
+          "source_file": "qurtubi_tafsir_6573.json",
+          "printed_page": 288
+        }
+      ],
+      "opening_topic": "খন্ডঃ 17 | পৃষ্ঠাঃ 1"
+    },
+    {
+      "volume": 18,
+      "page_count": 314,
+      "printed_page_start": 1,
+      "printed_page_end": 314,
+      "source_file_start": "qurtubi_tafsir_6596.json",
+      "source_file_end": "qurtubi_tafsir_6909.json",
+      "source_file_number_start": 6596,
+      "source_file_number_end": 6909,
+      "source_file_pattern": "qurtubi_tafsir_NNNN.json",
+      "topics": [
+        "আল-হাশরের তাফসীর",
+        "আল-হাশর",
+        "আল-বাকারাহ",
+        "আল-আন'আম",
+        "আত-তাকভীর",
+        "আল-মুমতাহিনার তাফসীর",
+        "আল-মুমতাহিনা",
+        "আল-আনআম",
+        "আদ-দুখান",
+        "বাকারা",
+        "আল-জাছিয়া ২৪",
+        "আস-সাফ",
+        "আল-আরাফ",
+        "আল-মায়েদাহ",
+        "আত-তাওবাহ",
+        "আল-জুমুআহর তাফসীর",
+        "আল-জুমুআহ",
+        "আল-জুমুআ",
+        "আল-মায়িদাহ",
+        "আল-বাকারা",
+        "আল-মায়িদাহ",
+        "আয-জুখরুফ",
+        "ক্বাফ",
+        "المنافقين",
+        "আল-মুনাফিকুন",
+        "আত-তাগাবুনের তাফসীর",
+        "আত-তাগাবুন",
+        "আল-মুমিনুন",
+        "আত-তালাকের তাফসীর",
+        "আত-তালাক",
+        "আত-তাহরীম",
+        "আল-আহযাব",
+        "আন-নিসা",
+        "মুহাম্মদ",
+        "আর-রূম",
+        "الملك",
+        "আল-মুলক",
+        "আল-আ'রাফ",
+        "আলে ইমরান",
+        "মুলক",
+        "নূন ও আল-কলমের তাফসির",
+        "আল-কলাম",
+        "আল-কলম",
+        "আল-ইসরা",
+        "আল-কালাম",
+        "হজ",
+        "আল-ক্বলম",
+        "যুখরুফ",
+        "আল-হাক্কাহ-র তাফসীর",
+        "আল-হাক্কাহ",
+        "আল-কামার",
+        "আল-ফুরকান",
+        "হুদ",
+        "গাশিয়া",
+        "আল-মাআরিজ",
+        "মারইয়াম",
+        "আল-আনফাল",
+        "কলম",
+        "আল-মা'আরিজ",
+        "আল-আসর",
+        "নূহের তাফসীর",
+        "নূহ",
+        "নুহ"
+      ],
+      "topic_locations": [
+        {
+          "topic": "আল-হাশরের তাফসীর",
+          "source_file": "qurtubi_tafsir_6596.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "আল-হাশর",
+          "source_file": "qurtubi_tafsir_6596.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "আল-বাকারাহ",
+          "source_file": "qurtubi_tafsir_6622.json",
+          "printed_page": 27
+        },
+        {
+          "topic": "আল-আন'আম",
+          "source_file": "qurtubi_tafsir_6629.json",
+          "printed_page": 34
+        },
+        {
+          "topic": "আত-তাকভীর",
+          "source_file": "qurtubi_tafsir_6632.json",
+          "printed_page": 37
+        },
+        {
+          "topic": "আল-মুমতাহিনার তাফসীর",
+          "source_file": "qurtubi_tafsir_6644.json",
+          "printed_page": 49
+        },
+        {
+          "topic": "আল-মুমতাহিনা",
+          "source_file": "qurtubi_tafsir_6644.json",
+          "printed_page": 49
+        },
+        {
+          "topic": "আল-আনআম",
+          "source_file": "qurtubi_tafsir_6650.json",
+          "printed_page": 55
+        },
+        {
+          "topic": "আদ-দুখান",
+          "source_file": "qurtubi_tafsir_6650.json",
+          "printed_page": 55
+        },
+        {
+          "topic": "বাকারা",
+          "source_file": "qurtubi_tafsir_6661.json",
+          "printed_page": 66
+        },
+        {
+          "topic": "আল-জাছিয়া ২৪",
+          "source_file": "qurtubi_tafsir_6671.json",
+          "printed_page": 76
+        },
+        {
+          "topic": "আস-সাফ",
+          "source_file": "qurtubi_tafsir_6672.json",
+          "printed_page": 77
+        },
+        {
+          "topic": "আল-আরাফ",
+          "source_file": "qurtubi_tafsir_6677.json",
+          "printed_page": 82
+        },
+        {
+          "topic": "আল-মায়েদাহ",
+          "source_file": "qurtubi_tafsir_6677.json",
+          "printed_page": 82
+        },
+        {
+          "topic": "আত-তাওবাহ",
+          "source_file": "qurtubi_tafsir_6682.json",
+          "printed_page": 87
+        },
+        {
+          "topic": "আল-জুমুআহর তাফসীর",
+          "source_file": "qurtubi_tafsir_6686.json",
+          "printed_page": 91
+        },
+        {
+          "topic": "আল-জুমুআহ",
+          "source_file": "qurtubi_tafsir_6686.json",
+          "printed_page": 91
+        },
+        {
+          "topic": "আল-জুমুআ",
+          "source_file": "qurtubi_tafsir_6688.json",
+          "printed_page": 93
+        },
+        {
+          "topic": "আল-মায়িদাহ",
+          "source_file": "qurtubi_tafsir_6691.json",
+          "printed_page": 96
+        },
+        {
+          "topic": "আল-বাকারা",
+          "source_file": "qurtubi_tafsir_6691.json",
+          "printed_page": 96
+        },
+        {
+          "topic": "আল-মায়িদাহ",
+          "source_file": "qurtubi_tafsir_6695.json",
+          "printed_page": 100
+        },
+        {
+          "topic": "আয-জুখরুফ",
+          "source_file": "qurtubi_tafsir_6710.json",
+          "printed_page": 115
+        },
+        {
+          "topic": "ক্বাফ",
+          "source_file": "qurtubi_tafsir_6710.json",
+          "printed_page": 115
+        },
+        {
+          "topic": "المنافقين",
+          "source_file": "qurtubi_tafsir_6715.json",
+          "printed_page": 120
+        },
+        {
+          "topic": "আল-মুনাফিকুন",
+          "source_file": "qurtubi_tafsir_6718.json",
+          "printed_page": 123
+        },
+        {
+          "topic": "আত-তাগাবুনের তাফসীর",
+          "source_file": "qurtubi_tafsir_6726.json",
+          "printed_page": 131
+        },
+        {
+          "topic": "আত-তাগাবুন",
+          "source_file": "qurtubi_tafsir_6727.json",
+          "printed_page": 132
+        },
+        {
+          "topic": "আল-মুমিনুন",
+          "source_file": "qurtubi_tafsir_6732.json",
+          "printed_page": 137
+        },
+        {
+          "topic": "আত-তালাকের তাফসীর",
+          "source_file": "qurtubi_tafsir_6742.json",
+          "printed_page": 147
+        },
+        {
+          "topic": "আত-তালাক",
+          "source_file": "qurtubi_tafsir_6742.json",
+          "printed_page": 147
+        },
+        {
+          "topic": "আত-তাহরীম",
+          "source_file": "qurtubi_tafsir_6772.json",
+          "printed_page": 177
+        },
+        {
+          "topic": "আল-আহযাব",
+          "source_file": "qurtubi_tafsir_6781.json",
+          "printed_page": 186
+        },
+        {
+          "topic": "আন-নিসা",
+          "source_file": "qurtubi_tafsir_6786.json",
+          "printed_page": 191
+        },
+        {
+          "topic": "মুহাম্মদ",
+          "source_file": "qurtubi_tafsir_6788.json",
+          "printed_page": 193
+        },
+        {
+          "topic": "আর-রূম",
+          "source_file": "qurtubi_tafsir_6792.json",
+          "printed_page": 197
+        },
+        {
+          "topic": "الملك",
+          "source_file": "qurtubi_tafsir_6800.json",
+          "printed_page": 205
+        },
+        {
+          "topic": "আল-মুলক",
+          "source_file": "qurtubi_tafsir_6803.json",
+          "printed_page": 208
+        },
+        {
+          "topic": "আল-আ'রাফ",
+          "source_file": "qurtubi_tafsir_6815.json",
+          "printed_page": 220
+        },
+        {
+          "topic": "আলে ইমরান",
+          "source_file": "qurtubi_tafsir_6815.json",
+          "printed_page": 220
+        },
+        {
+          "topic": "মুলক",
+          "source_file": "qurtubi_tafsir_6816.json",
+          "printed_page": 221
+        },
+        {
+          "topic": "নূন ও আল-কলমের তাফসির",
+          "source_file": "qurtubi_tafsir_6817.json",
+          "printed_page": 222
+        },
+        {
+          "topic": "আল-কলাম",
+          "source_file": "qurtubi_tafsir_6818.json",
+          "printed_page": 223
+        },
+        {
+          "topic": "আল-কলম",
+          "source_file": "qurtubi_tafsir_6822.json",
+          "printed_page": 227
+        },
+        {
+          "topic": "আল-ইসরা",
+          "source_file": "qurtubi_tafsir_6825.json",
+          "printed_page": 230
+        },
+        {
+          "topic": "আল-কালাম",
+          "source_file": "qurtubi_tafsir_6830.json",
+          "printed_page": 235
+        },
+        {
+          "topic": "হজ",
+          "source_file": "qurtubi_tafsir_6836.json",
+          "printed_page": 241
+        },
+        {
+          "topic": "আল-ক্বলম",
+          "source_file": "qurtubi_tafsir_6840.json",
+          "printed_page": 245
+        },
+        {
+          "topic": "যুখরুফ",
+          "source_file": "qurtubi_tafsir_6851.json",
+          "printed_page": 256
+        },
+        {
+          "topic": "আল-হাক্কাহ-র তাফসীর",
+          "source_file": "qurtubi_tafsir_6851.json",
+          "printed_page": 256
+        },
+        {
+          "topic": "আল-হাক্কাহ",
+          "source_file": "qurtubi_tafsir_6853.json",
+          "printed_page": 258
+        },
+        {
+          "topic": "আল-কামার",
+          "source_file": "qurtubi_tafsir_6853.json",
+          "printed_page": 258
+        },
+        {
+          "topic": "আল-ফুরকান",
+          "source_file": "qurtubi_tafsir_6860.json",
+          "printed_page": 265
+        },
+        {
+          "topic": "হুদ",
+          "source_file": "qurtubi_tafsir_6863.json",
+          "printed_page": 268
+        },
+        {
+          "topic": "গাশিয়া",
+          "source_file": "qurtubi_tafsir_6868.json",
+          "printed_page": 273
+        },
+        {
+          "topic": "আল-মাআরিজ",
+          "source_file": "qurtubi_tafsir_6873.json",
+          "printed_page": 278
+        },
+        {
+          "topic": "মারইয়াম",
+          "source_file": "qurtubi_tafsir_6873.json",
+          "printed_page": 278
+        },
+        {
+          "topic": "আল-আনফাল",
+          "source_file": "qurtubi_tafsir_6873.json",
+          "printed_page": 278
+        },
+        {
+          "topic": "কলম",
+          "source_file": "qurtubi_tafsir_6881.json",
+          "printed_page": 286
+        },
+        {
+          "topic": "আল-মা'আরিজ",
+          "source_file": "qurtubi_tafsir_6884.json",
+          "printed_page": 289
+        },
+        {
+          "topic": "আল-আসর",
+          "source_file": "qurtubi_tafsir_6886.json",
+          "printed_page": 291
+        },
+        {
+          "topic": "নূহের তাফসীর",
+          "source_file": "qurtubi_tafsir_6893.json",
+          "printed_page": 298
+        },
+        {
+          "topic": "নূহ",
+          "source_file": "qurtubi_tafsir_6893.json",
+          "printed_page": 298
+        },
+        {
+          "topic": "নুহ",
+          "source_file": "qurtubi_tafsir_6900.json",
+          "printed_page": 305
+        }
+      ],
+      "opening_topic": "খন্ডঃ 18 | পৃষ্ঠাঃ 1"
+    },
+    {
+      "volume": 19,
+      "page_count": 299,
+      "printed_page_start": 1,
+      "printed_page_end": 299,
+      "source_file_start": "qurtubi_tafsir_6911.json",
+      "source_file_end": "qurtubi_tafsir_7209.json",
+      "source_file_number_start": 6911,
+      "source_file_number_end": 7209,
+      "source_file_pattern": "qurtubi_tafsir_NNNN.json",
+      "topics": [
+        "আল-জিনের তাফসীর",
+        "আল-জিন",
+        "আল-আহকাফ",
+        "হজ",
+        "আল-মুযযাম্মিল",
+        "আল-ইসরা",
+        "আল-মুজ্জাম্মিল",
+        "আল-হজ্জ",
+        "আয-যুখরুফ",
+        "আল-গাশিয়াহ",
+        "আদ-দুখান",
+        "আল-মুদ্দাসসিরের তাফসীর",
+        "আল-মুদ্দাসসির",
+        "আল-আরাফ",
+        "আল-আনআম",
+        "জিন",
+        "আশ-শুআরা",
+        "আল-কিয়ামাহর তাফসীর",
+        "আল-কিয়ামাহ",
+        "আল-আনকাবুত",
+        "আন-নাহল",
+        "আল-কিয়ামাহ",
+        "আন-নূর",
+        "কিয়ামাহ",
+        "আল-ইনসানের তাফসির",
+        "আল-ইনসান",
+        "যুখরুফ",
+        "আল-বালাদ",
+        "আল-মুরসালাতের তাফসীর",
+        "আল-মুরসালাত",
+        "আল-ওয়াকিয়া",
+        "আত-ত্বরিক",
+        "‘আম্মা’-র তাফসীর, যাকে সূরা আন-নাবা-ও বলা হয়",
+        "আন-নাবা",
+        "আল-ফুরকান",
+        "ফজর",
+        "আন-নাজিআত",
+        "আল-আদিয়াত",
+        "আল-বাকারা",
+        "আন-নাযিআত",
+        "আন-নাযিয়াত",
+        "গাফির",
+        "ইয়াসিন",
+        "আল-কলম",
+        "আল-আম্বিয়া",
+        "আবাসা",
+        "ফুসসিলাত",
+        "আলে ইমরান",
+        "আল-মুমিনুন",
+        "আত-তাকবীরের তাফসীর",
+        "আত-তাকবীর",
+        "কাহাফ",
+        "হাক্কাহ",
+        "ওয়াকিয়া",
+        "বনী ইসরাঈল",
+        "আম্বিয়া",
+        "আত-তাকভীর",
+        "আল-ইনফিতার",
+        "ইনফিতার",
+        "আল-মুতাফফিফীনের তাফসীর",
+        "আল-মুতাফফিফীন",
+        "আল-মুতাফফিফিন",
+        "সাজদাহ",
+        "আল-ইনশিকাকের তাফসীর",
+        "আল-ইনশিকাক",
+        "আল-বুরুজের তাফসীর",
+        "আল-বুরুজ",
+        "আল-বুরূজ"
+      ],
+      "topic_locations": [
+        {
+          "topic": "আল-জিনের তাফসীর",
+          "source_file": "qurtubi_tafsir_6911.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "আল-জিন",
+          "source_file": "qurtubi_tafsir_6911.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "আল-আহকাফ",
+          "source_file": "qurtubi_tafsir_6925.json",
+          "printed_page": 15
+        },
+        {
+          "topic": "হজ",
+          "source_file": "qurtubi_tafsir_6931.json",
+          "printed_page": 21
+        },
+        {
+          "topic": "আল-মুযযাম্মিল",
+          "source_file": "qurtubi_tafsir_6941.json",
+          "printed_page": 31
+        },
+        {
+          "topic": "আল-ইসরা",
+          "source_file": "qurtubi_tafsir_6946.json",
+          "printed_page": 36
+        },
+        {
+          "topic": "আল-মুজ্জাম্মিল",
+          "source_file": "qurtubi_tafsir_6948.json",
+          "printed_page": 38
+        },
+        {
+          "topic": "আল-হজ্জ",
+          "source_file": "qurtubi_tafsir_6949.json",
+          "printed_page": 39
+        },
+        {
+          "topic": "আয-যুখরুফ",
+          "source_file": "qurtubi_tafsir_6949.json",
+          "printed_page": 39
+        },
+        {
+          "topic": "আল-গাশিয়াহ",
+          "source_file": "qurtubi_tafsir_6956.json",
+          "printed_page": 46
+        },
+        {
+          "topic": "আদ-দুখান",
+          "source_file": "qurtubi_tafsir_6956.json",
+          "printed_page": 46
+        },
+        {
+          "topic": "আল-মুদ্দাসসিরের তাফসীর",
+          "source_file": "qurtubi_tafsir_6969.json",
+          "printed_page": 59
+        },
+        {
+          "topic": "আল-মুদ্দাসসির",
+          "source_file": "qurtubi_tafsir_6969.json",
+          "printed_page": 59
+        },
+        {
+          "topic": "আল-আরাফ",
+          "source_file": "qurtubi_tafsir_6977.json",
+          "printed_page": 67
+        },
+        {
+          "topic": "আল-আনআম",
+          "source_file": "qurtubi_tafsir_6982.json",
+          "printed_page": 72
+        },
+        {
+          "topic": "জিন",
+          "source_file": "qurtubi_tafsir_6983.json",
+          "printed_page": 73
+        },
+        {
+          "topic": "আশ-শুআরা",
+          "source_file": "qurtubi_tafsir_6988.json",
+          "printed_page": 78
+        },
+        {
+          "topic": "আল-কিয়ামাহর তাফসীর",
+          "source_file": "qurtubi_tafsir_7001.json",
+          "printed_page": 91
+        },
+        {
+          "topic": "আল-কিয়ামাহ",
+          "source_file": "qurtubi_tafsir_7001.json",
+          "printed_page": 91
+        },
+        {
+          "topic": "আল-আনকাবুত",
+          "source_file": "qurtubi_tafsir_7009.json",
+          "printed_page": 99
+        },
+        {
+          "topic": "আন-নাহল",
+          "source_file": "qurtubi_tafsir_7009.json",
+          "printed_page": 99
+        },
+        {
+          "topic": "আল-কিয়ামাহ",
+          "source_file": "qurtubi_tafsir_7009.json",
+          "printed_page": 99
+        },
+        {
+          "topic": "আন-নূর",
+          "source_file": "qurtubi_tafsir_7010.json",
+          "printed_page": 100
+        },
+        {
+          "topic": "কিয়ামাহ",
+          "source_file": "qurtubi_tafsir_7017.json",
+          "printed_page": 107
+        },
+        {
+          "topic": "আল-ইনসানের তাফসির",
+          "source_file": "qurtubi_tafsir_7028.json",
+          "printed_page": 118
+        },
+        {
+          "topic": "আল-ইনসান",
+          "source_file": "qurtubi_tafsir_7028.json",
+          "printed_page": 118
+        },
+        {
+          "topic": "যুখরুফ",
+          "source_file": "qurtubi_tafsir_7029.json",
+          "printed_page": 119
+        },
+        {
+          "topic": "আল-বালাদ",
+          "source_file": "qurtubi_tafsir_7032.json",
+          "printed_page": 122
+        },
+        {
+          "topic": "আল-মুরসালাতের তাফসীর",
+          "source_file": "qurtubi_tafsir_7063.json",
+          "printed_page": 153
+        },
+        {
+          "topic": "আল-মুরসালাত",
+          "source_file": "qurtubi_tafsir_7064.json",
+          "printed_page": 154
+        },
+        {
+          "topic": "আল-ওয়াকিয়া",
+          "source_file": "qurtubi_tafsir_7070.json",
+          "printed_page": 160
+        },
+        {
+          "topic": "আত-ত্বরিক",
+          "source_file": "qurtubi_tafsir_7070.json",
+          "printed_page": 160
+        },
+        {
+          "topic": "‘আম্মা’-র তাফসীর, যাকে সূরা আন-নাবা-ও বলা হয়",
+          "source_file": "qurtubi_tafsir_7079.json",
+          "printed_page": 169
+        },
+        {
+          "topic": "আন-নাবা",
+          "source_file": "qurtubi_tafsir_7079.json",
+          "printed_page": 169
+        },
+        {
+          "topic": "আল-ফুরকান",
+          "source_file": "qurtubi_tafsir_7086.json",
+          "printed_page": 176
+        },
+        {
+          "topic": "ফজর",
+          "source_file": "qurtubi_tafsir_7097.json",
+          "printed_page": 187
+        },
+        {
+          "topic": "আন-নাজিআত",
+          "source_file": "qurtubi_tafsir_7100.json",
+          "printed_page": 190
+        },
+        {
+          "topic": "আল-আদিয়াত",
+          "source_file": "qurtubi_tafsir_7101.json",
+          "printed_page": 191
+        },
+        {
+          "topic": "আল-বাকারা",
+          "source_file": "qurtubi_tafsir_7104.json",
+          "printed_page": 194
+        },
+        {
+          "topic": "আন-নাযিআত",
+          "source_file": "qurtubi_tafsir_7110.json",
+          "printed_page": 200
+        },
+        {
+          "topic": "আন-নাযিয়াত",
+          "source_file": "qurtubi_tafsir_7113.json",
+          "printed_page": 203
+        },
+        {
+          "topic": "গাফির",
+          "source_file": "qurtubi_tafsir_7113.json",
+          "printed_page": 203
+        },
+        {
+          "topic": "ইয়াসিন",
+          "source_file": "qurtubi_tafsir_7113.json",
+          "printed_page": 203
+        },
+        {
+          "topic": "আল-কলম",
+          "source_file": "qurtubi_tafsir_7115.json",
+          "printed_page": 205
+        },
+        {
+          "topic": "আল-আম্বিয়া",
+          "source_file": "qurtubi_tafsir_7115.json",
+          "printed_page": 205
+        },
+        {
+          "topic": "আবাসা",
+          "source_file": "qurtubi_tafsir_7121.json",
+          "printed_page": 211
+        },
+        {
+          "topic": "ফুসসিলাত",
+          "source_file": "qurtubi_tafsir_7129.json",
+          "printed_page": 219
+        },
+        {
+          "topic": "আলে ইমরান",
+          "source_file": "qurtubi_tafsir_7129.json",
+          "printed_page": 219
+        },
+        {
+          "topic": "আল-মুমিনুন",
+          "source_file": "qurtubi_tafsir_7129.json",
+          "printed_page": 219
+        },
+        {
+          "topic": "আত-তাকবীরের তাফসীর",
+          "source_file": "qurtubi_tafsir_7136.json",
+          "printed_page": 226
+        },
+        {
+          "topic": "আত-তাকবীর",
+          "source_file": "qurtubi_tafsir_7137.json",
+          "printed_page": 227
+        },
+        {
+          "topic": "কাহাফ",
+          "source_file": "qurtubi_tafsir_7144.json",
+          "printed_page": 234
+        },
+        {
+          "topic": "হাক্কাহ",
+          "source_file": "qurtubi_tafsir_7144.json",
+          "printed_page": 234
+        },
+        {
+          "topic": "ওয়াকিয়া",
+          "source_file": "qurtubi_tafsir_7144.json",
+          "printed_page": 234
+        },
+        {
+          "topic": "বনী ইসরাঈল",
+          "source_file": "qurtubi_tafsir_7144.json",
+          "printed_page": 234
+        },
+        {
+          "topic": "আম্বিয়া",
+          "source_file": "qurtubi_tafsir_7145.json",
+          "printed_page": 235
+        },
+        {
+          "topic": "আত-তাকভীর",
+          "source_file": "qurtubi_tafsir_7146.json",
+          "printed_page": 236
+        },
+        {
+          "topic": "আল-ইনফিতার",
+          "source_file": "qurtubi_tafsir_7154.json",
+          "printed_page": 244
+        },
+        {
+          "topic": "ইনফিতার",
+          "source_file": "qurtubi_tafsir_7157.json",
+          "printed_page": 247
+        },
+        {
+          "topic": "আল-মুতাফফিফীনের তাফসীর",
+          "source_file": "qurtubi_tafsir_7160.json",
+          "printed_page": 250
+        },
+        {
+          "topic": "আল-মুতাফফিফীন",
+          "source_file": "qurtubi_tafsir_7160.json",
+          "printed_page": 250
+        },
+        {
+          "topic": "আল-মুতাফফিফিন",
+          "source_file": "qurtubi_tafsir_7169.json",
+          "printed_page": 259
+        },
+        {
+          "topic": "সাজদাহ",
+          "source_file": "qurtubi_tafsir_7176.json",
+          "printed_page": 266
+        },
+        {
+          "topic": "আল-ইনশিকাকের তাফসীর",
+          "source_file": "qurtubi_tafsir_7179.json",
+          "printed_page": 269
+        },
+        {
+          "topic": "আল-ইনশিকাক",
+          "source_file": "qurtubi_tafsir_7179.json",
+          "printed_page": 269
+        },
+        {
+          "topic": "আল-বুরুজের তাফসীর",
+          "source_file": "qurtubi_tafsir_7193.json",
+          "printed_page": 283
+        },
+        {
+          "topic": "আল-বুরুজ",
+          "source_file": "qurtubi_tafsir_7193.json",
+          "printed_page": 283
+        },
+        {
+          "topic": "আল-বুরূজ",
+          "source_file": "qurtubi_tafsir_7205.json",
+          "printed_page": 295
+        }
+      ],
+      "opening_topic": "খন্ডঃ 19 | পৃষ্ঠাঃ 1"
+    },
+    {
+      "volume": 20,
+      "page_count": 264,
+      "printed_page_start": 1,
+      "printed_page_end": 264,
+      "source_file_start": "qurtubi_tafsir_7211.json",
+      "source_file_end": "qurtubi_tafsir_7474.json",
+      "source_file_number_start": 7211,
+      "source_file_number_end": 7474,
+      "source_file_pattern": "qurtubi_tafsir_NNNN.json",
+      "topics": [
+        "আত-তারিকের তাফসির",
+        "আত-তারিক",
+        "আত-তারেক",
+        "আল-আ'লার তাফসীর",
+        "আল-আ'লা",
+        "আল-আলা",
+        "আল-গাশিয়াহ",
+        "আল-গাশিয়া",
+        "আল-গাশিয়া",
+        "আল-বাকারা",
+        "আত-তূর",
+        "আল-ফজরের তাফসির",
+        "আল-ফজর",
+        "হিজর",
+        "আত-তালাক",
+        "আল-বালাদ",
+        "আল-ক্বিয়ামা",
+        "আশ-শামসের তাফসীর",
+        "আশ-শামস",
+        "শামস",
+        "সাদ",
+        "ইয়াসীন",
+        "আল-লাইলের তাফসীর",
+        "লাইল",
+        "আল-লায়ল",
+        "ইউনুস",
+        "আল-লাইল",
+        "আদ-দুহার তাফসির",
+        "আদ-দুহা",
+        "মারইয়াম",
+        "আল-আহযাব",
+        "আলাম নাশরাহ",
+        "আশ-শারহ",
+        "আত-তীনের তাফসীর",
+        "আত-তীন",
+        "আল-আলাকের তাফসীর",
+        "আল-আলাক",
+        "আল-মুমিনূন",
+        "আন-নিসা",
+        "আন-নাহল",
+        "আল-কদরের তাফসির",
+        "আল-কদর",
+        "কাউসার",
+        "আল-বাইয়্যিনাহ্",
+        "আল-বাইয়্যিনাহ",
+        "আল-বাইয়্যিনাহ",
+        "আয-যালযালাহ",
+        "আয-যিলযাল",
+        "আল-যিলযাল",
+        "আল-আদিয়াত",
+        "আল-হিজর",
+        "আল-মায়িদাহ",
+        "আল-ক্বারিয়ার তাফসীর",
+        "আল-ক্বারিয়া",
+        "আল-কারিআহ",
+        "আত-তাকাসুর",
+        "আল-আসর",
+        "আল-হুমাজাহ",
+        "আল-হুমাযাহ",
+        "ক্বাফ",
+        "আল-মাআরিজ",
+        "আল-ফিলের তাফসীর",
+        "আল-ফিল",
+        "আশ-শুরা",
+        "কুরাইশ",
+        "আল-মাউনের তাফসীর",
+        "আল-মাউন",
+        "আল-কাওসারের তাফসীর",
+        "আল-কাওসার",
+        "আল-কাফিরুনের তাফসীর",
+        "আল-কাফিরুন",
+        "আর-রহমান",
+        "মুরসালাত/মুতাফফিফিন",
+        "আন-নাবা",
+        "আন-নাসরের তাফসীর",
+        "আন-নাসর",
+        "তাব্বাত",
+        "আল-মাসাদ",
+        "আল-ইখলাসের তাফসীর",
+        "আল-ইখলাস",
+        "আল-ফালকের তাফসীর",
+        "আল-ফালাক",
+        "আন-নাসের তাফসির",
+        "আন-নাস"
+      ],
+      "topic_locations": [
+        {
+          "topic": "আত-তারিকের তাফসির",
+          "source_file": "qurtubi_tafsir_7211.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "আত-তারিক",
+          "source_file": "qurtubi_tafsir_7211.json",
+          "printed_page": 1
+        },
+        {
+          "topic": "আত-তারেক",
+          "source_file": "qurtubi_tafsir_7214.json",
+          "printed_page": 4
+        },
+        {
+          "topic": "আল-আ'লার তাফসীর",
+          "source_file": "qurtubi_tafsir_7223.json",
+          "printed_page": 13
+        },
+        {
+          "topic": "আল-আ'লা",
+          "source_file": "qurtubi_tafsir_7223.json",
+          "printed_page": 13
+        },
+        {
+          "topic": "আল-আলা",
+          "source_file": "qurtubi_tafsir_7233.json",
+          "printed_page": 23
+        },
+        {
+          "topic": "আল-গাশিয়াহ",
+          "source_file": "qurtubi_tafsir_7235.json",
+          "printed_page": 25
+        },
+        {
+          "topic": "আল-গাশিয়া",
+          "source_file": "qurtubi_tafsir_7236.json",
+          "printed_page": 26
+        },
+        {
+          "topic": "আল-গাশিয়া",
+          "source_file": "qurtubi_tafsir_7239.json",
+          "printed_page": 29
+        },
+        {
+          "topic": "আল-বাকারা",
+          "source_file": "qurtubi_tafsir_7244.json",
+          "printed_page": 34
+        },
+        {
+          "topic": "আত-তূর",
+          "source_file": "qurtubi_tafsir_7247.json",
+          "printed_page": 37
+        },
+        {
+          "topic": "আল-ফজরের তাফসির",
+          "source_file": "qurtubi_tafsir_7248.json",
+          "printed_page": 38
+        },
+        {
+          "topic": "আল-ফজর",
+          "source_file": "qurtubi_tafsir_7248.json",
+          "printed_page": 38
+        },
+        {
+          "topic": "হিজর",
+          "source_file": "qurtubi_tafsir_7258.json",
+          "printed_page": 48
+        },
+        {
+          "topic": "আত-তালাক",
+          "source_file": "qurtubi_tafsir_7261.json",
+          "printed_page": 51
+        },
+        {
+          "topic": "আল-বালাদ",
+          "source_file": "qurtubi_tafsir_7269.json",
+          "printed_page": 59
+        },
+        {
+          "topic": "আল-ক্বিয়ামা",
+          "source_file": "qurtubi_tafsir_7276.json",
+          "printed_page": 66
+        },
+        {
+          "topic": "আশ-শামসের তাফসীর",
+          "source_file": "qurtubi_tafsir_7282.json",
+          "printed_page": 72
+        },
+        {
+          "topic": "আশ-শামস",
+          "source_file": "qurtubi_tafsir_7282.json",
+          "printed_page": 72
+        },
+        {
+          "topic": "শামস",
+          "source_file": "qurtubi_tafsir_7283.json",
+          "printed_page": 73
+        },
+        {
+          "topic": "সাদ",
+          "source_file": "qurtubi_tafsir_7284.json",
+          "printed_page": 74
+        },
+        {
+          "topic": "ইয়াসীন",
+          "source_file": "qurtubi_tafsir_7284.json",
+          "printed_page": 74
+        },
+        {
+          "topic": "আল-লাইলের তাফসীর",
+          "source_file": "qurtubi_tafsir_7290.json",
+          "printed_page": 80
+        },
+        {
+          "topic": "লাইল",
+          "source_file": "qurtubi_tafsir_7290.json",
+          "printed_page": 80
+        },
+        {
+          "topic": "আল-লায়ল",
+          "source_file": "qurtubi_tafsir_7292.json",
+          "printed_page": 82
+        },
+        {
+          "topic": "ইউনুস",
+          "source_file": "qurtubi_tafsir_7293.json",
+          "printed_page": 83
+        },
+        {
+          "topic": "আল-লাইল",
+          "source_file": "qurtubi_tafsir_7295.json",
+          "printed_page": 85
+        },
+        {
+          "topic": "আদ-দুহার তাফসির",
+          "source_file": "qurtubi_tafsir_7301.json",
+          "printed_page": 91
+        },
+        {
+          "topic": "আদ-দুহা",
+          "source_file": "qurtubi_tafsir_7301.json",
+          "printed_page": 91
+        },
+        {
+          "topic": "মারইয়াম",
+          "source_file": "qurtubi_tafsir_7304.json",
+          "printed_page": 94
+        },
+        {
+          "topic": "আল-আহযাব",
+          "source_file": "qurtubi_tafsir_7304.json",
+          "printed_page": 94
+        },
+        {
+          "topic": "আলাম নাশরাহ",
+          "source_file": "qurtubi_tafsir_7314.json",
+          "printed_page": 104
+        },
+        {
+          "topic": "আশ-শারহ",
+          "source_file": "qurtubi_tafsir_7314.json",
+          "printed_page": 104
+        },
+        {
+          "topic": "আত-তীনের তাফসীর",
+          "source_file": "qurtubi_tafsir_7320.json",
+          "printed_page": 110
+        },
+        {
+          "topic": "আত-তীন",
+          "source_file": "qurtubi_tafsir_7320.json",
+          "printed_page": 110
+        },
+        {
+          "topic": "আল-আলাকের তাফসীর",
+          "source_file": "qurtubi_tafsir_7327.json",
+          "printed_page": 117
+        },
+        {
+          "topic": "আল-আলাক",
+          "source_file": "qurtubi_tafsir_7327.json",
+          "printed_page": 117
+        },
+        {
+          "topic": "আল-মুমিনূন",
+          "source_file": "qurtubi_tafsir_7329.json",
+          "printed_page": 119
+        },
+        {
+          "topic": "আন-নিসা",
+          "source_file": "qurtubi_tafsir_7332.json",
+          "printed_page": 122
+        },
+        {
+          "topic": "আন-নাহল",
+          "source_file": "qurtubi_tafsir_7332.json",
+          "printed_page": 122
+        },
+        {
+          "topic": "আল-কদরের তাফসির",
+          "source_file": "qurtubi_tafsir_7339.json",
+          "printed_page": 129
+        },
+        {
+          "topic": "আল-কদর",
+          "source_file": "qurtubi_tafsir_7339.json",
+          "printed_page": 129
+        },
+        {
+          "topic": "কাউসার",
+          "source_file": "qurtubi_tafsir_7343.json",
+          "printed_page": 133
+        },
+        {
+          "topic": "আল-বাইয়্যিনাহ্",
+          "source_file": "qurtubi_tafsir_7348.json",
+          "printed_page": 138
+        },
+        {
+          "topic": "আল-বাইয়্যিনাহ",
+          "source_file": "qurtubi_tafsir_7350.json",
+          "printed_page": 140
+        },
+        {
+          "topic": "আল-বাইয়্যিনাহ",
+          "source_file": "qurtubi_tafsir_7355.json",
+          "printed_page": 145
+        },
+        {
+          "topic": "আয-যালযালাহ",
+          "source_file": "qurtubi_tafsir_7356.json",
+          "printed_page": 146
+        },
+        {
+          "topic": "আয-যিলযাল",
+          "source_file": "qurtubi_tafsir_7357.json",
+          "printed_page": 147
+        },
+        {
+          "topic": "আল-যিলযাল",
+          "source_file": "qurtubi_tafsir_7358.json",
+          "printed_page": 148
+        },
+        {
+          "topic": "আল-আদিয়াত",
+          "source_file": "qurtubi_tafsir_7363.json",
+          "printed_page": 153
+        },
+        {
+          "topic": "আল-হিজর",
+          "source_file": "qurtubi_tafsir_7364.json",
+          "printed_page": 154
+        },
+        {
+          "topic": "আল-মায়িদাহ",
+          "source_file": "qurtubi_tafsir_7367.json",
+          "printed_page": 157
+        },
+        {
+          "topic": "আল-ক্বারিয়ার তাফসীর",
+          "source_file": "qurtubi_tafsir_7374.json",
+          "printed_page": 164
+        },
+        {
+          "topic": "আল-ক্বারিয়া",
+          "source_file": "qurtubi_tafsir_7374.json",
+          "printed_page": 164
+        },
+        {
+          "topic": "আল-কারিআহ",
+          "source_file": "qurtubi_tafsir_7375.json",
+          "printed_page": 165
+        },
+        {
+          "topic": "আত-তাকাসুর",
+          "source_file": "qurtubi_tafsir_7378.json",
+          "printed_page": 168
+        },
+        {
+          "topic": "আল-আসর",
+          "source_file": "qurtubi_tafsir_7388.json",
+          "printed_page": 178
+        },
+        {
+          "topic": "আল-হুমাজাহ",
+          "source_file": "qurtubi_tafsir_7391.json",
+          "printed_page": 181
+        },
+        {
+          "topic": "আল-হুমাযাহ",
+          "source_file": "qurtubi_tafsir_7393.json",
+          "printed_page": 183
+        },
+        {
+          "topic": "ক্বাফ",
+          "source_file": "qurtubi_tafsir_7393.json",
+          "printed_page": 183
+        },
+        {
+          "topic": "আল-মাআরিজ",
+          "source_file": "qurtubi_tafsir_7393.json",
+          "printed_page": 183
+        },
+        {
+          "topic": "আল-ফিলের তাফসীর",
+          "source_file": "qurtubi_tafsir_7397.json",
+          "printed_page": 187
+        },
+        {
+          "topic": "আল-ফিল",
+          "source_file": "qurtubi_tafsir_7397.json",
+          "printed_page": 187
+        },
+        {
+          "topic": "আশ-শুরা",
+          "source_file": "qurtubi_tafsir_7409.json",
+          "printed_page": 199
+        },
+        {
+          "topic": "কুরাইশ",
+          "source_file": "qurtubi_tafsir_7410.json",
+          "printed_page": 200
+        },
+        {
+          "topic": "আল-মাউনের তাফসীর",
+          "source_file": "qurtubi_tafsir_7420.json",
+          "printed_page": 210
+        },
+        {
+          "topic": "আল-মাউন",
+          "source_file": "qurtubi_tafsir_7420.json",
+          "printed_page": 210
+        },
+        {
+          "topic": "আল-কাওসারের তাফসীর",
+          "source_file": "qurtubi_tafsir_7426.json",
+          "printed_page": 216
+        },
+        {
+          "topic": "আল-কাওসার",
+          "source_file": "qurtubi_tafsir_7426.json",
+          "printed_page": 216
+        },
+        {
+          "topic": "আল-কাফিরুনের তাফসীর",
+          "source_file": "qurtubi_tafsir_7434.json",
+          "printed_page": 224
+        },
+        {
+          "topic": "আল-কাফিরুন",
+          "source_file": "qurtubi_tafsir_7435.json",
+          "printed_page": 225
+        },
+        {
+          "topic": "আর-রহমান",
+          "source_file": "qurtubi_tafsir_7436.json",
+          "printed_page": 226
+        },
+        {
+          "topic": "মুরসালাত/মুতাফফিফিন",
+          "source_file": "qurtubi_tafsir_7436.json",
+          "printed_page": 226
+        },
+        {
+          "topic": "আন-নাবা",
+          "source_file": "qurtubi_tafsir_7436.json",
+          "printed_page": 226
+        },
+        {
+          "topic": "আন-নাসরের তাফসীর",
+          "source_file": "qurtubi_tafsir_7439.json",
+          "printed_page": 229
+        },
+        {
+          "topic": "আন-নাসর",
+          "source_file": "qurtubi_tafsir_7439.json",
+          "printed_page": 229
+        },
+        {
+          "topic": "তাব্বাত",
+          "source_file": "qurtubi_tafsir_7444.json",
+          "printed_page": 234
+        },
+        {
+          "topic": "আল-মাসাদ",
+          "source_file": "qurtubi_tafsir_7444.json",
+          "printed_page": 234
+        },
+        {
+          "topic": "আল-ইখলাসের তাফসীর",
+          "source_file": "qurtubi_tafsir_7454.json",
+          "printed_page": 244
+        },
+        {
+          "topic": "আল-ইখলাস",
+          "source_file": "qurtubi_tafsir_7454.json",
+          "printed_page": 244
+        },
+        {
+          "topic": "আল-ফালকের তাফসীর",
+          "source_file": "qurtubi_tafsir_7461.json",
+          "printed_page": 251
+        },
+        {
+          "topic": "আল-ফালাক",
+          "source_file": "qurtubi_tafsir_7462.json",
+          "printed_page": 252
+        },
+        {
+          "topic": "আন-নাসের তাফসির",
+          "source_file": "qurtubi_tafsir_7470.json",
+          "printed_page": 260
+        },
+        {
+          "topic": "আন-নাস",
+          "source_file": "qurtubi_tafsir_7470.json",
+          "printed_page": 260
+        }
+      ],
+      "opening_topic": "খন্ডঃ 20 | পৃষ্ঠাঃ 1"
+    }
+  ]
+}

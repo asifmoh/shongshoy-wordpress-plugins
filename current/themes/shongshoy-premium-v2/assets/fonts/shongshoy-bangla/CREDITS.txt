@@ -1,0 +1,28 @@
+Shongshoy Bangla 1.1.0
+
+Type design and provenance
+The Bengali design is based on Kalpurush v0.258 by Md. Tanbin Islam Siyam,
+Avro Font Development Project, OmicronLab. The Latin design derives from
+Gentium (SIL). Gentium is a trademark of SIL International.
+
+Source of these changes
+The local input was the flattened Regular TTF in the supplied Kalpurush Plus
+1.0 archive. Its credit field states the following.
+
+Copyright 2012-2014 Md. Tanbin Islam Siyam, Avro Font Project. Kalpurush Plus derivative 2026, modified under the SIL Open Font License 1.0. Latin typefaces from Gentium (SIL).
+
+The upstream names above are used solely to identify the sources.
+Shongshoy Bangla is an independent modification. No endorsement is implied.
+This release retains the SIL Open Font License 1.0 supplied with that input.
+See OFL.txt for the license text. Keep the credits and license together.
+
+Original project and supplied source references
+https://github.com/potasiyam/Kalpurush
+https://fonts.maateen.me/kalpurush/
+https://www.omicronlab.com/
+
+Changes in this release
+New family, menu and PostScript names, revised weights and spacing,
+single-pass obliques, adjusted mark anchors, additional accented Latin,
+superscript digits, editorial symbols and Unicode mappings. The expanded
+Regular TTF is the master for the included build script.

@@ -1,0 +1,22 @@
+.sshp-admin-wrap{max-width:1450px}.sshp-lead{font-size:15px;max-width:900px}.sshp-status-box{background:#fff;border-left:4px solid #2271b1;padding:14px 16px;margin:18px 0;box-shadow:0 1px 1px rgba(0,0,0,.04)}.sshp-status-box .button{margin-top:8px}.sshp-ok{color:#008a20;font-weight:700}.sshp-warn{color:#b32d2e;font-weight:700}.sshp-panel{background:#fff;border:1px solid #dcdcde;padding:20px;margin:18px 0}.sshp-panel h2{margin-top:0}.sshp-panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.sshp-panel-heading p{margin-top:-5px;color:#646970}.sshp-builder-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.sshp-grid{display:grid;gap:16px}.sshp-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sshp-grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sshp-field{display:flex;flex-direction:column;gap:6px}.sshp-field>span{font-weight:600}.sshp-field input[type=text],.sshp-field input[type=url],.sshp-field input[type=number],.sshp-field select,.sshp-field textarea{width:100%}.sshp-field small{color:#646970;line-height:1.35}.sshp-check{flex-direction:row;align-items:flex-start;padding-top:4px}.sshp-check input{margin-top:3px}.sshp-check span{display:flex;flex-direction:column;gap:3px}.sshp-section-card{border:1px solid #c3c4c7;background:#f6f7f7;margin:0 0 14px}.sshp-section-head{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#fff;border-bottom:1px solid #dcdcde}.sshp-drag{font-size:20px;color:#646970;cursor:grab;user-select:none;line-height:1;padding:4px}.sshp-drag:active{cursor:grabbing}.sshp-section-title-preview{flex:1}.sshp-section-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.sshp-section-body{padding:16px}.sshp-special{margin-top:16px;padding-top:16px;border-top:1px dashed #c3c4c7}.sshp-section-card.is-collapsed .sshp-section-head{border-bottom:0}.sshp-sort-placeholder{height:72px;border:2px dashed #2271b1;background:#f0f6fc;margin-bottom:14px}.ui-sortable-helper{box-shadow:0 8px 24px rgba(0,0,0,.16)}@media(max-width:1100px){.sshp-grid-4,.sshp-grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:782px){.sshp-grid-4,.sshp-grid-3{grid-template-columns:1fr}.sshp-panel-heading,.sshp-section-head{display:block}.sshp-section-actions,.sshp-builder-tools{margin-top:10px;justify-content:flex-start}}
+
+.sshp-admin-wrap { --builder-ink:#12364b; --builder-accent:#146a85; color:var(--builder-ink); margin-block:20px 36px }
+.sshp-admin-wrap h1 { font-weight:600; color:var(--builder-ink) }
+.sshp-panel,.sshp-language-bar { border:1px solid #d5dfe6; border-radius:11px; background:white; box-shadow:0 2px 6px #122e4005 }
+.sshp-panel h2 { color:var(--builder-ink); border-inline-start:4px solid var(--builder-accent); padding-inline-start:10px; line-height:1.35 }
+.sshp-language-bar { display:flex; flex-wrap:wrap; gap:9px; align-items:center; padding:14px 20px }
+.sshp-language-bar .description { flex:1 1 420px }
+.sshp-slot { padding-block-start:18px }
+.sshp-slot + .sshp-slot { border-top:1px solid #e6eaef; margin-block-start:16px }
+.sshp-slot .sshp-field,.sshp-section-body .sshp-field { min-width:0 }
+.sshp-admin-wrap .sshp-field :is(input:not([type=checkbox],[type=radio]),select,textarea) { border-color:#97abba; border-radius:5px; max-width:100%; min-height:38px; margin:0 }
+.sshp-admin-wrap .sshp-field :is(input,textarea,select):focus { border-color:#067497; box-shadow:0 0 0 2px #06749726 }
+.sshp-admin-wrap .sshp-field small { font-size:12px; line-height:1.5 }
+.sshp-section-card { border-radius:8px; overflow:hidden; border-color:#d5dfe6 }
+.sshp-section-head { padding:13px }
+.sshp-drag { color:var(--builder-accent) }
+.sshp-admin-wrap .button-primary { background:var(--builder-accent); border-color:var(--builder-accent) }
+.sshp-admin-wrap .button-primary:hover { background:#104860 }
+#sshp-builder-form > .submit { position:sticky; bottom:0; z-index:2; margin:0; padding:12px 18px; border:1px solid #d1dce4; border-radius:9px; background:#fff; box-shadow:0 -4px 16px #163a5610 }
+#sshp-builder-form > .submit .button-primary { font-weight:600; padding:3px 18px }
+@media(max-width:782px){.sshp-panel{padding:14px}.sshp-section-head,.sshp-section-body{padding:10px}.sshp-admin-wrap .sshp-field{min-width:0}}

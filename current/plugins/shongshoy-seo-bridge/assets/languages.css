@@ -1,0 +1,155 @@
+/* All editor styles are restricted to this admin form. */
+#ssb-languages {
+    --sl-ink: var(--ink,#172e35);
+    --sl-dim: var(--muted,#52666c);
+    --sl-line: var(--line,#d5e0df);
+    --sl-accent: var(--accent,#106b59);
+    --sl-paper: #f5faf8;
+    color:var(--sl-ink);
+    max-width:1100px;
+    padding-bottom:12px;
+}
+#ssb-languages [hidden] {display:none!important}
+#ssb-languages .ssbl-tabs,
+#ssb-languages .ssbl-enable {box-sizing:border-box}
+#ssb-languages .ssbl-intro,
+#ssb-languages .ssbl-row,
+#ssb-languages .ssbl-save {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px 24px;
+}
+#ssb-languages .ssbl-intro {margin:0 0 20px}
+#ssb-languages .ssbl-intro>div {flex:1 1 400px}
+#ssb-languages h2,
+#ssb-languages h3 {max-width:none;line-height:1.55;margin:0}
+#ssb-languages h2 {font-size:21px}
+#ssb-languages h3 {font-size:18px}
+#ssb-languages .ssbl-intro p,
+#ssb-languages .ssbl-note {max-width:76ch;color:var(--sl-dim);margin:7px 0 0}
+#ssb-languages .ssbl-enable,
+#ssb-languages .ssbl-paging {display:flex;align-items:center;gap:8px;min-height:40px}
+#ssb-languages .ssbl-enable {background:#fff;border:1px solid var(--sl-line);border-radius:8px;padding:8px 14px;font-weight:600}
+#ssb-languages input[type=checkbox] {margin:0;flex-shrink:0}
+#ssb-languages .ssbl-tabs {
+    display:flex;
+    align-items:stretch;
+    gap:5px;
+    padding:4px;
+    margin:0 0 15px;
+    border-radius:11px;
+    border:1px solid var(--sl-line);
+    background:#e9efee;
+    width:fit-content;
+    max-width:100%;
+}
+#ssb-languages button {font:inherit;line-height:1.5;cursor:pointer}
+#ssb-languages button[role=tab] {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex:1 1 0;
+    gap:9px;
+    min-width:116px;
+    min-height:42px;
+    padding:6px 16px;
+    border:0;
+    border-radius:7px;
+    background:transparent;
+    color:#294e49;
+    font-weight:600;
+}
+#ssb-languages button[role=tab] span {font-size:11px;font-weight:700;letter-spacing:.04em}
+#ssb-languages button[role=tab]:hover {background:#fff}
+#ssb-languages button[role=tab][aria-selected=true] {background:var(--sl-accent);color:#fff;box-shadow:0 1px 3px #162b2526}
+#ssb-languages .ssbl-reset {border:0;background:transparent;color:var(--sl-accent);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+#ssb-languages .ssbl-grid {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:18px}
+#ssb-languages .ssbl-grid:has(.ssbl-sample[hidden]) {grid-template-columns:minmax(0,1fr)}
+#ssb-languages .ssbl-field+.ssbl-field {margin-top:14px}
+#ssb-languages .ssbl-field label,
+#ssb-languages .ssbl-template label {font-size:15px;font-weight:600}
+#ssb-languages .ssbl-field small {margin-inline-start:5px}
+#ssb-languages :is(input[type=text],input[type=url],textarea) {
+    display:block;
+    box-sizing:border-box;
+    background:#fff;
+    width:100%;
+    margin:5px 0 0;
+    min-height:42px;
+    border:1px solid #8da7a3;
+    border-radius:6px;
+    padding:8px 11px;
+    font-size:15px;
+    line-height:1.6;
+    color:var(--sl-ink);
+    scroll-margin:85px 0 140px;
+}
+#ssb-languages textarea {resize:vertical;min-height:88px}
+#ssb-languages :is(input,textarea):focus {border-color:var(--sl-accent);box-shadow:0 0 0 1px var(--sl-accent)}
+#ssb-languages :is(input,textarea)[aria-invalid=true] {border-color:#b32d2e}
+#ssb-languages button:focus-visible {outline:3px solid #2271b1;outline-offset:3px}
+#ssb-languages .ssbl-sample {background:var(--sl-paper);padding:19px;border:1px solid var(--sl-line);border-radius:9px;overflow-wrap:anywhere}
+#ssb-languages .ssbl-card {margin:12px 0;padding:16px;background:#fff;border:1px solid var(--sl-line);border-radius:8px;box-shadow:0 2px 6px #163c3210}
+#ssb-languages .ssbl-card-head {display:flex;gap:8px;align-items:center;color:var(--sl-dim);font-size:13px}
+#ssb-languages .ssbl-card-head .dashicons {color:var(--sl-accent)}
+#ssb-languages .ssbl-social-title {margin:9px 0 0;font-size:19px;font-weight:600;line-height:1.5}
+#ssb-languages .ssbl-card p {margin:6px 0 0}
+#ssb-languages .ssbl-card p:empty {display:none}
+#ssb-languages .ssbl-sample .ssbl-note {font-size:13px}
+#ssb-languages .ssbl-template {
+    border-top:1px solid var(--sl-line);
+    margin-top:20px;
+    padding-top:18px;
+}
+#ssb-languages .ssbl-count {font-size:13px;font-variant-numeric:tabular-nums;color:var(--sl-dim)}
+#ssb-languages .ssbl-tokens {display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
+#ssb-languages .ssbl-tokens button {
+    background:var(--sl-paper);
+    color:#115748;
+    border:1px solid #a9c8bd;
+    border-radius:5px;
+    font-size:13px;
+    font-weight:500;
+    padding:4px 10px;
+    min-height:32px;
+}
+#ssb-languages .ssbl-tokens button:hover {background:#e2f5eb;border-color:var(--sl-accent)}
+#ssb-languages .ssbl-result {color:#265292;font-size:15px;overflow-wrap:anywhere}
+#ssb-languages [data-warning] {color:#9e2425;font-weight:600}
+#ssb-languages .ssbl-save {
+    position:sticky;
+    bottom:0;
+    z-index:2;
+    padding:14px 18px;
+    background:#fff;
+    color:var(--sl-dim);
+    border:1px solid var(--sl-line);
+    box-shadow:0 -4px 18px #172e3510;
+    border-radius:9px;
+}
+#ssb-languages .ssbl-save .button {min-height:42px;padding:7px 18px;font-weight:600;white-space:normal;margin:0}
+#ssb-languages .ssbl-save [role=status] {flex:1 1 220px}
+@media (max-width:1000px) {
+    #ssb-languages .ssbl-grid {grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:782px) {
+    #ssb-languages :is(input[type=text],input[type=url],textarea) {font-size:16px}
+    #ssb-languages .ssbl-tokens button {min-height:40px;font-size:14px}
+    #ssb-languages .ssbl-tabs {width:100%}
+    #ssb-languages button[role=tab] {min-width:0;padding:8px 4px;gap:6px}
+}
+@media (max-width:560px) {
+    #ssb-languages .ssbl-tabs button span {display:none}
+    #ssb-languages .ssbl-enable,
+    #ssb-languages .ssbl-save .button {width:100%;justify-content:center}
+    #ssb-languages .ssbl-sample,
+    #ssb-languages .ssbl-card,
+    #ssb-languages .ssbl-save {padding:12px}
+    #ssb-languages .ssbl-save [role=status] {font-size:13px}
+    #ssb-languages .ssbl-row {gap:6px}
+}
+@media (max-height:520px) {
+    #ssb-languages .ssbl-save {position:static}
+}

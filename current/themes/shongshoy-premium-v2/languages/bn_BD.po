@@ -1,0 +1,179 @@
+msgid ""
+msgstr "Project-Id-Version: shongshoy-premium\nLanguage: bn_BD\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Main navigation"
+msgstr "মূল মেনু"
+
+msgid "Utility links"
+msgstr "অন্যান্য লিঙ্ক"
+
+msgid "Footer links"
+msgstr "ফুটারের লিঙ্ক"
+
+msgid "Skip to content"
+msgstr "মূল লেখায় যান"
+
+msgid "Dark mode"
+msgstr "ডার্ক মোড"
+
+msgid "Search"
+msgstr "খুঁজুন"
+
+msgid "Menu"
+msgstr "মেনু"
+
+msgid "Back to top"
+msgstr "উপরে ফিরুন"
+
+msgid "Search results"
+msgstr "অনুসন্ধানের ফলাফল"
+
+msgid "Latest articles"
+msgstr "সাম্প্রতিক লেখা"
+
+msgid "No articles found"
+msgstr "কোনো লেখা পাওয়া যায়নি"
+
+msgid "Page not found"
+msgstr "পাতাটি পাওয়া যায়নি"
+
+msgid "Return home"
+msgstr "মূলপাতায় ফিরুন"
+
+msgid "Comments are closed."
+msgstr "মন্তব্য গ্রহণ বন্ধ আছে।"
+
+msgid "Reading and layout"
+msgstr "পাঠ ও বিন্যাস"
+
+msgid "Link color"
+msgstr "লিঙ্কের রং"
+
+msgid "Show featured images on articles"
+msgstr "প্রবন্ধে ফিচার্ড ছবি দেখান"
+
+msgid "Show the reading sidebar"
+msgstr "পাশের কলাম দেখান"
+
+msgid "Highlight the first five posts"
+msgstr "প্রথম পাঁচটি লেখা বড় করে দেখান"
+
+msgid "Install app"
+msgstr "অ্যাপ ইনস্টল করুন"
+
+msgid "Close"
+msgstr "বন্ধ করুন"
+
+msgid "You are offline"
+msgstr "আপনি এখন অফলাইনে আছেন"
+
+msgid "Available offline"
+msgstr "অফলাইনে পড়ুন"
+
+msgid "Shongshoy PWA"
+msgstr "সংশয় অ্যাপ"
+
+msgid "Show the install button in the header"
+msgstr "হেডারে ইনস্টল বোতাম দেখান"
+
+msgid "Enable the theme PWA"
+msgstr "অ্যাপ চালু রাখুন"
+
+msgid "Show the editor’s pick on the app home"
+msgstr "অ্যাপের মূলপাতায় সম্পাদকের নির্বাচন দেখান"
+
+msgid "App name"
+msgstr "অ্যাপের নাম"
+
+msgid "App accent color"
+msgstr "অ্যাপের প্রধান রং"
+
+msgid "App background color"
+msgstr "অ্যাপের পটভূমির রং"
+
+msgid "Use the WordPress Site Icon"
+msgstr "ওয়ার্ডপ্রেসের সাইট আইকন ব্যবহার করুন"
+
+msgid "External logo URL"
+msgstr "বাইরের লোগোর লিঙ্ক"
+
+msgid "Shongshoy settings"
+msgstr "সংশয় সেটিংস"
+
+msgid "Main content width (px)"
+msgstr "মূল পোস্টের প্রস্থ (পিক্সেল)"
+
+msgid "Maximum width of the post including its padding. The post shrinks to fit smaller screens."
+msgstr "ভেতরের ফাঁকসহ পোস্টের সর্বোচ্চ প্রস্থ। ছোট পর্দায় জায়গা অনুযায়ী কমবে।"
+
+msgid "Sidebar width (px)"
+msgstr "সাইডবারের প্রস্থ (পিক্সেল)"
+
+msgid "The right column can use up to 35% on narrower desktops."
+msgstr "ছোট ডেস্কটপে সাইডবার সর্বোচ্চ ৩৫% জায়গা নেবে।"
+
+msgid "Column gap (px)"
+msgstr "পোস্ট ও সাইডবারের ফাঁক (পিক্সেল)"
+
+msgid "Space between the article and the sidebar."
+msgstr "মূল পোস্ট ও সাইডবারের মধ্যবর্তী দূরত্ব।"
+
+msgid "Article inner padding (px)"
+msgstr "পোস্টের ভেতরের ফাঁক (পিক্সেল)"
+
+msgid "Space to the left and right of the article text."
+msgstr "মূল লেখার ডানে ও বামে খালি জায়গা।"
+
+msgid "Tablet logo width (px)"
+msgstr "ট্যাবলেটে লোগোর প্রস্থ (পিক্সেল)"
+
+msgid "Desktop slider heading (px)"
+msgstr "ডেস্কটপে স্লাইডারের শিরোনামের মাপ (পিক্সেল)"
+
+msgid "Mobile slider heading (px)"
+msgstr "মোবাইলে স্লাইডারের শিরোনামের মাপ (পিক্সেল)"
+
+msgid "Maximum site width (px)"
+msgstr "সাইটের সর্বোচ্চ প্রস্থ (পিক্সেল)"
+
+msgid "Desktop logo width (px)"
+msgstr "ডেস্কটপে লোগোর প্রস্থ (পিক্সেল)"
+
+msgid "Mobile logo width (px)"
+msgstr "মোবাইলে লোগোর প্রস্থ (পিক্সেল)"
+
+msgid "Menu font size (px)"
+msgstr "মেনুর অক্ষরের মাপ (পিক্সেল)"
+
+msgid "Body font family"
+msgstr "মূল লেখার ফন্ট"
+
+msgid "Body font size (px)"
+msgstr "মূল লেখার অক্ষরের মাপ (পিক্সেল)"
+
+msgid "Heading font family"
+msgstr "শিরোনামের ফন্ট"
+
+msgid "Heading font size (px)"
+msgstr "উপশিরোনামের মাপ (পিক্সেল)"
+
+msgid "Optional heading text size from 12 to 36 pixels. Leave empty to keep the theme default."
+msgstr "H2-এর মাপ ১২ থেকে ৩৬ পিক্সেলের মধ্যে রাখা যায়। নিচের স্তরগুলো ক্রমান্বয়ে ছোট হবে। আগের মাপ রাখতে খালি রাখুন।"
+
+msgid "Theme default"
+msgstr "থিমের নিজস্ব সেটিং"
+
+msgid "Language Homepages"
+msgstr "ভাষাভিত্তিক হোমপেজ"
+
+msgid "These settings apply to the %s version of the site."
+msgstr "এই সেটিংস সাইটের %s সংস্করণে প্রযোজ্য।"
+
+msgid "Choose a body font or leave the theme default. Bengali uses Shongshoy Bangla."
+msgstr "মূল লেখার ফন্ট বেছে নিন। থিমের নিজস্ব সেটিং রাখলে বাংলায় Shongshoy Bangla ব্যবহৃত হবে।"
+
+msgid "Choose a heading font or leave the theme default. Bengali uses Shongshoy Bangla."
+msgstr "শিরোনামের ফন্ট বেছে নিন। থিমের নিজস্ব সেটিং রাখলে বাংলায় Shongshoy Bangla ব্যবহৃত হবে।"
+
+msgid "Optional body text size from 12 to 36 pixels. Leave empty to keep the theme default."
+msgstr "মূল লেখার মাপ ১২ থেকে ৩৬ পিক্সেল। থিমের নিজস্ব মাপ রাখতে ঘরটি ফাঁকা রাখুন।"
