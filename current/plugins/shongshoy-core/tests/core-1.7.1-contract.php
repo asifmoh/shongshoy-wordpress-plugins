@@ -8,13 +8,15 @@ $compat = file_get_contents( $root . '/includes/class-seo-compatibility.php' );
 $script = file_get_contents( $root . '/assets/js/core-toc.js' );
 
 if ( false === $source || false === $script || false === $compat ) {
-	fwrite( STDERR, "Unable to read Core 1.7.0 sources.\n" );
+	fwrite( STDERR, "Unable to read Core 1.7.1 sources.\n" );
 	exit( 1 );
 }
 
 $checks = array(
-	'plugin version is 1.7.0' => strpos( $source, 'Version: 1.7.0' ) !== false,
-	'constant version is 1.7.0' => strpos( $source, "SHONGSHOY_CORE_VERSION', '1.7.0'" ) !== false,
+    'German contents label' => strpos( $source, "'toc_title' => 'Inhaltsverzeichnis'" ) !== false,
+    'German contents toggle' => strpos( $source, "'toc_show' => 'Einblenden', 'toc_hide' => 'Ausblenden'" ) !== false,
+	'plugin version is 1.7.1' => strpos( $source, 'Version: 1.7.1' ) !== false,
+	'constant version is 1.7.1' => strpos( $source, "SHONGSHOY_CORE_VERSION', '1.7.1'" ) !== false,
 	'legacy external-image keys remain supported' => strpos( $source, "'ss_external_featured_image'" ) !== false,
 	'Rank Math Open Graph image compatibility stays available' => strpos( $compat, "rank_math/opengraph/facebook/image" ) !== false,
 	'Rank Math Twitter image compatibility stays available' => strpos( $compat, "rank_math/opengraph/twitter/image" ) !== false,
@@ -44,4 +46,4 @@ if ( $failed ) {
 	exit( 1 );
 }
 
-echo 'PASS: ' . count( $checks ) . " Core 1.7.0 contract checks\n";
+echo 'PASS: ' . count( $checks ) . " Core 1.7.1 contract checks\n";

@@ -12,8 +12,8 @@ function picker_label( $row, $label ) {
 function route( $path ) {
     $base = trailingslashit( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ) );
     $old = trailingslashit( (string) wp_parse_url( SHONGSHOY_CORE_URL, PHP_URL_PATH ) ) . 'includes/policy/';
-    $legacy = preg_match( '~^' . preg_quote( $old, '~' ) . '(bn|en|hi|ar)\.html$~D', $path, $match );
-    if ( ! $legacy && ! preg_match( '~^' . preg_quote( $base, '~' ) . '(?:(bn|en|hi|ar)/)?editorial-policy/?$~D', $path, $match ) ) return;
+    $legacy = preg_match( '~^' . preg_quote( $old, '~' ) . '(bn|en|hi|ar|de)\.html$~D', $path, $match );
+    if ( ! $legacy && ! preg_match( '~^' . preg_quote( $base, '~' ) . '(?:(bn|en|hi|ar|de)/)?editorial-policy/?$~D', $path, $match ) ) return;
     $code = ! empty( $match[1] ) ? $match[1] : 'bn';
     $canonical = ss_ed_policy_link( $code );
     if ( $legacy || $path !== wp_parse_url( $canonical, PHP_URL_PATH ) ) {

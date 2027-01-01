@@ -5,7 +5,7 @@ defined( 'ABSPATH' ) || exit;
 function ss_ed_lang() {
     $lang = function_exists( 'pll_current_language' ) ? pll_current_language( 'slug' ) : '';
     $lang = strtolower( substr( $lang ?: get_locale(), 0, 2 ) );
-    return in_array( $lang, array( 'bn', 'hi', 'ar', 'en' ), true ) ? $lang : 'en';
+    return in_array( $lang, array( 'bn', 'hi', 'ar', 'en', 'de' ), true ) ? $lang : 'en';
 }
 
 function ss_ed_text( $key ) {
@@ -13,6 +13,7 @@ function ss_ed_text( $key ) {
         'bn' => array( 'প্রকাশিত', 'সংশোধিত', 'প্রবন্ধ', 'মতামত', 'জ্ঞানকোষ', 'সম্পাদকীয় নীতি', 'গবেষণাপদ্ধতি', 'ভুল জানান', 'সংশোধনের ইতিহাস', 'তথ্যসূত্র', 'লেখক', 'টীকা' ),
         'en' => array( 'Published', 'Updated', 'Article', 'Opinion', 'Knowledge base', 'Editorial policy', 'Research methods', 'Report an error', 'Revision history', 'References', 'Author', 'Notes' ),
         'hi' => array( 'प्रकाशित', 'संशोधित', 'लेख', 'विचार', 'ज्ञानकोश', 'संपादकीय नीति', 'शोध पद्धति', 'त्रुटि बताएँ', 'संशोधन का इतिहास', 'संदर्भ', 'लेखक', 'टिप्पणियाँ' ),
+        'de' => array( 'Veröffentlicht am', 'Aktualisiert am', 'Artikel', 'Meinung', 'Wissensdatenbank', 'Redaktionelle Leitlinien', 'Recherchemethoden', 'Fehler melden', 'Änderungsverlauf', 'Quellen', 'Autor', 'Anmerkungen' ),
         'ar' => array( 'تاريخ النشر', 'آخر تعديل', 'مقال', 'رأي', 'الموسوعة', 'السياسة التحريرية', 'منهج البحث', 'الإبلاغ عن خطأ', 'سجل التعديلات', 'المراجع', 'الكاتب', 'الهوامش' ),
     );
     $keys = array( 'posted', 'updated', 'post', 'opinion', 'knowledgebase', 'policy', 'method', 'correction', 'history', 'refs', 'author', 'notes' );
@@ -51,12 +52,14 @@ add_action( 'post_updated', static function( $id, $new, $old ) {
 function ss_ed_time( $post ) {
     $dates = ss_ed_dates( $post );
     $out = array();
+    $formats = array( 'de' => 'd.m.Y', 'ar' => 'j/n/Y' );
+    $format = $formats[ ss_ed_lang() ] ?? get_option( 'date_format' );
     foreach ( $dates as $kind => $stamp ) {
         // The byline has minute precision. Suppress duplicate publication-minute labels.
         if ( 'updated' === $kind && intdiv( $stamp, 60 ) === intdiv( $dates['posted'], 60 ) ) continue;
         $same_day = intdiv( $dates['posted'], 60 ) !== intdiv( $dates['updated'], 60 ) && wp_date( 'Ymd', $dates['posted'] ) === wp_date( 'Ymd', $dates['updated'] );
         $out[] = '<span class="ss-ed-date">' . esc_html( ss_ed_text( $kind ) ) . ' <time dir="auto" datetime="' .
-            esc_attr( wp_date( DATE_ATOM, $stamp ) ) . '">' . esc_html( wp_date( get_option( 'date_format' ) . ( $same_day ? ' H:i' : '' ), $stamp ) ) . '</time></span>';
+            esc_attr( wp_date( DATE_ATOM, $stamp ) ) . '">' . esc_html( wp_date( $format . ( $same_day ? ' H:i' : '' ), $stamp ) ) . '</time></span>';
     }
     return implode( ' ', $out );
 }
@@ -99,7 +102,7 @@ add_action( 'save_post', static function( $id ) {
 
 /** The Bengali edition uses the site's base path. */
 function ss_ed_policy_link( $code ) {
-    $prefix = in_array( $code, array( 'en', 'hi', 'ar' ), true ) ? $code . '/' : '';
+    $prefix = in_array( $code, array( 'en', 'hi', 'ar', 'de' ), true ) ? $code . '/' : '';
     return home_url( '/' . $prefix . 'editorial-policy/' );
 }
 

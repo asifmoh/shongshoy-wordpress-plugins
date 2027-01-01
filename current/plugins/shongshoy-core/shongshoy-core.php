@@ -3,7 +3,7 @@
  * Plugin Name: Shongshoy Core
  * Plugin URI: https://www.shongshoy.com/
  * Description: Persistent Shongshoy site functionality: external featured images, footnotes, native TOC, editorial dates and corrections, SEO integrations, auth helpers, and site policy controls.
- * Version: 1.7.0
+ * Version: 1.7.1
  * Author: Shongshoy
  * Text Domain: shongshoy-core
  * Domain Path: /languages
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SHONGSHOY_CORE_VERSION', '1.7.0' );
+define( 'SHONGSHOY_CORE_VERSION', '1.7.1' );
 define( 'SHONGSHOY_CORE_FILE', __FILE__ );
 define( 'SHONGSHOY_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SHONGSHOY_CORE_URL', plugin_dir_url( __FILE__ ) );
@@ -217,6 +217,7 @@ final class Shongshoy_Core {
 		if ( 0 === strpos( strtolower( $locale ), 'en_' ) || 'en' === strtolower( $locale ) ) {
 			return 'en';
 		}
+		if ( 'de' === strtolower( substr( $locale, 0, 2 ) ) ) return 'de';
 		if ( 'ar' === strtolower( substr( $locale, 0, 2 ) ) ) return 'ar';
 		if ( 0 === strpos( strtolower( $locale ), 'hi_' ) || 'hi' === strtolower( $locale ) ) {
 			return 'hi';
@@ -232,6 +233,7 @@ final class Shongshoy_Core {
 		}
 		$translations = array(
             'hi' => array( 'toc_title' => 'विषय-सूची', 'toc_show' => 'दिखाएँ', 'toc_hide' => 'छिपाएँ' ),
+            'de' => array( 'toc_title' => 'Inhaltsverzeichnis', 'toc_show' => 'Einblenden', 'toc_hide' => 'Ausblenden' ),
             'ar' => array( 'toc_title' => 'المحتويات', 'toc_show' => 'عرض', 'toc_hide' => 'إخفاء' ),
         );
         return $translations[ $language ][ $key ] ?? (string) $this->setting( $key, $fallback );

@@ -2,6 +2,11 @@
 
 Theme-independent core functionality for Shongshoy.com.
 
+## 1.7.1
+
+- Localize the German contents panel, source heading and editorial links. Include the German translation of the virtual policy and its correction form.
+- Use numeric local dates on Arabic and German bylines when the site uses English month names. Preserve all stored dates and machine-readable timestamps.
+
 ## 1.7.0
 
 - Serve four virtual editorial policy pages in the active theme. Bengali uses /editorial-policy/ and English, Hindi and Arabic use the en, hi and ar prefixes. The Arabic policy works independently of full site activation.
