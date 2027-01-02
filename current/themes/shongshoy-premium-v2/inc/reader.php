@@ -68,7 +68,7 @@ function shongshoy_saved_button() {
 	if ( ! get_theme_mod( 'sj_bookmarks', true ) ) return;
 	?>
 	<button type="button" class="sj-button sj-saved-button" hidden data-sj-saved aria-haspopup="dialog" aria-controls="sj-library">
-		<?php shongshoy_icon( 'bookmark' ); ?><span><?php echo esc_html( shongshoy_pwa_label( 'পড়ার তালিকা', 'Reading list' ) ); ?></span>
+		<?php shongshoy_icon( 'bookmark' ); ?><span><?php echo esc_html( shongshoy_mast_labels()['saved'] ); ?></span>
 	</button>
 	<?php
 }
@@ -77,7 +77,7 @@ function shongshoy_library() {
 	if ( ! get_theme_mod( 'sj_bookmarks', true ) ) return;
 	?>
 	<dialog id="sj-library" aria-labelledby="sj-library-title" data-remove="<?php echo esc_attr( shongshoy_pwa_label( 'তালিকা থেকে সরান', 'Remove from list' ) ); ?>">
-		<div><h2 id="sj-library-title"><?php echo esc_html( shongshoy_pwa_label( 'পড়ার তালিকা', 'Reading list' ) ); ?></h2>
+		<div><h2 id="sj-library-title"><?php echo esc_html( shongshoy_mast_labels()['saved'] ); ?></h2>
 		<form method="dialog"><button class="sj-button" aria-label="<?php echo esc_attr( shongshoy_pwa_label( 'বন্ধ করুন', 'Close' ) ); ?>"><?php shongshoy_icon( 'close' ); ?></button></form></div>
 		<p class="sj-empty"><?php echo esc_html( shongshoy_pwa_label( 'কোনো লেখায় বুকমার্ক চাপলে এখানে তার লিংক পাবেন।', 'Bookmark an article to find it here.' ) ); ?></p>
 		<ol></ol>
@@ -114,9 +114,17 @@ add_action( 'wp_footer', static function () {
     echo '</template>';
 }, 5 );
 
-function shongshoy_language_tool() {
+function shongshoy_language_tool( $wide = false ) {
 	if ( shortcode_exists( 'shongshoy_language_switcher' ) ) {
-		$out = do_shortcode( '[shongshoy_language_switcher layout="dropdown" format="flag_code" align="right"]' );
+		$format = $wide ? 'name' : 'flag_code';
+		$out = do_shortcode( '[shongshoy_language_switcher layout="dropdown" format="' . $format . '" align="right"]' );
+		if ( $wide && $out ) {
+			$tag = new WP_HTML_Tag_Processor( $out );
+			if ( $tag->next_tag( 'summary' ) ) {
+				$tag->set_attribute( 'aria-label', shongshoy_mast_labels()['language'] . ' · ' . wp_strip_all_tags( explode( '</summary>', $out )[0] ) );
+				$out = $tag->get_updated_html();
+			}
+		}
 		if ( trim( $out ) ) {
 			remove_action( 'wp_footer', array( 'Shongshoy_Polylang_Language_Switcher', 'render_floating' ), 30 );
 			echo '<div class="sj-language">' . $out . '</div>';

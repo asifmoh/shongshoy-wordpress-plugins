@@ -164,8 +164,21 @@
 			});
 			return btn;
 		};
-		find.after(makeButton());
-		tools.querySelector('.sj-night')?.before(makeButton());
+		const slot = document.querySelector('.sj-ai-slot');
+		const pocket = document.querySelector('.sj-ai-pocket');
+		if (slot && pocket) {
+			for (const target of [slot, pocket]) {
+				const btn = makeButton();
+				btn.title = slot.dataset.title;
+				btn.setAttribute('aria-label', btn.title);
+				btn.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m10 4 2.4 6.6L19 13l-6.6 2.4L10 22l-2.4-6.6L1 13l6.6-2.4zM19 1v7m-3.5-3.5h7"/></svg>';
+				target.append(btn);
+			}
+			root.classList.add('sj-banner-chat');
+		} else {
+			find.after(makeButton());
+			tools.querySelector('.sj-night')?.before(makeButton());
+		}
 		document.querySelector('.sj-read-tools')?.append(makeButton());
 		const triggers = document.querySelectorAll('.sj-ai');
 		new MutationObserver(()=>{

@@ -2,7 +2,7 @@
 /** Shongshoy publishing theme. */
 defined( 'ABSPATH' ) || exit;
 
-define( 'SHONGSHOY_EDITION_VERSION', '2.3.9' );
+define( 'SHONGSHOY_EDITION_VERSION', '2.4.2' );
 require __DIR__ . '/inc/continuity.php';
 require __DIR__ . '/inc/reader.php';
 require __DIR__ . '/inc/site.php';

@@ -1,5 +1,11 @@
 # Shongshoy WordPress Plugins and Theme
 
+## Full-width header · 2 January 2027
+
+[Shongshoy Premium 2.4.2](backups/2027-01-02-full-width-header/shongshoy-premium-v2-2.4.2.zip) · [SHA-256 checksum](backups/2027-01-02-full-width-header/SHA256SUMS)
+
+A compact full-width masthead at the previous logo row height serves all five editions, including the Arabic and German introductory pages. Search and language controls overlay the artwork. The standalone app keeps its compact sticky toolbar and all original icons. The classic logo row is available under Appearance → Customize → Header banner.
+
 ## Header logo correction · 2 January 2027
 
 [Shongshoy Premium 2.3.9](backups/2027-01-02-header-logo/shongshoy-premium-v2-2.3.9.zip) · [SHA-256 checksum](backups/2027-01-02-header-logo/SHA256SUMS)

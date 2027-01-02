@@ -2,7 +2,7 @@
 Theme Name: Shongshoy Premium
 Author: Asif Mohiuddin
 Description: Multilingual publishing for Shongshoy with a category and tag homepage builder, consistent article typography, dark mode and offline reading.
-Version: 2.3.9
+Version: 2.4.2
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
@@ -570,12 +570,128 @@ td,th { text-align:start; border:1px solid var(--sj-border); padding:.45em }
 @media print { .ss-ed-links { display:none } }
 .ss-kb-meta .ss-kb-meta-item { flex-wrap:wrap; max-width:100% }
 
-/* Keep the existing logo column, size limits and mobile navigation intact. */
-.sj-identity .sj-wordmark { display:block; max-width:100%; line-height:0 }
-.sj-identity .sj-wordmark .custom-logo { height:auto; border-radius:8px; aspect-ratio:4/1 }
-@media (max-width:1020px) {
-	.sj-identity .sj-wordmark .custom-logo { aspect-ratio:3/1 }
+/* One full-bleed picture, outside the constrained content and the sticky app bar. */
+.sj-panorama {
+	position:relative; z-index:95; background:#0b2335; color:#fff;
+	border-bottom:1px solid #d6aa59; padding-top:env(safe-area-inset-top,0px);
+	--sj-edge:clamp(12px,3vw,60px)
+}
+/* Keep the former logo row's height even on ultrawide displays. Separate
+   the side illustrations from the centre with soft masks over a sky detail. */
+.sj-panorama-home {
+	--sj-h:calc(30px + min(12vw, var(--sj-logo,600px) / 4));
+	--sj-art:var(--sj-sky-desktop);
+	--sj-art-width:calc(var(--sj-h) * 4);
+	display:block; position:relative; isolation:isolate; overflow:hidden;
+	height:var(--sj-h); width:100%; line-height:0; color:white;
+	background:linear-gradient(#061c3033,#071d3073),var(--sj-art,none) 69% 45% / 825% auto no-repeat
+}
+.sj-panorama .sj-mast-picture {
+	display:block; height:100%; width:min(100%,var(--sj-art-width)); margin:auto;
+	mask-image:linear-gradient(to right,transparent 30%,black 36% 64%,transparent 72%)
+}
+.sj-panorama-home:before,.sj-panorama-home:after {
+	content:""; position:absolute; inset-block:0; width:calc(var(--sj-art-width) * .36);
+	background:var(--sj-art,none) left center / auto 100% no-repeat;
+	mask-image:linear-gradient(to right,black 78%,transparent)
+}
+.sj-panorama-home:before { left:0 }
+.sj-panorama-home:after { right:0; background-position:right center; mask-image:linear-gradient(to left,black 78%,transparent) }
+.sj-panorama img { display:block; width:100%; max-width:none; height:100%; object-fit:contain; border:0; border-radius:0 }
+@media (min-width:1021px) {
+	.sj-panorama:not([style*="--sj-sky-desktop:"]) .sj-mast-picture { mask-image:none }
+}
+@media (min-width:701px) and (max-width:1020px) {
+	.sj-panorama:not([style*="--sj-sky-tablet:"]) .sj-mast-picture { mask-image:none }
 }
 @media (max-width:700px) {
-	.sj-identity .sj-wordmark .custom-logo { aspect-ratio:1200/376; border-radius:5px }
+	.sj-panorama:not([style*="--sj-sky-mobile:"]) .sj-mast-picture { mask-image:none }
 }
+.sj-panorama-controls {
+	position:absolute; left:max(var(--sj-edge),env(safe-area-inset-left,0px));
+	right:max(var(--sj-edge),env(safe-area-inset-right,0px)); bottom:12px;
+	display:flex; align-items:center; gap:10px; pointer-events:none
+}
+.sj-panorama-controls>* { pointer-events:auto }
+.sj-panorama .sj-find { width:min(290px,32%); margin-inline-end:auto }
+.sj-panorama .sj-find-box { inset-inline:0 auto; top:calc(100% + 8px); color:var(--sj-ink) }
+.sj-panorama .sj-language { line-height:1; display:flex; align-items:center }
+.sj-panorama .sj-find summary.sj-button,.sj-panorama .sj-language details summary,
+.sj-panorama .sj-ai-slot .sj-button {
+	display:flex; align-items:center; gap:10px; box-sizing:border-box; cursor:pointer;
+	min-height:46px; min-width:46px; border-radius:28px; color:#fff;
+	border:1px solid #ffffff80; background:rgba(5,24,40,.87); font:600 1rem/1.35 var(--sj-body-face);
+	box-shadow:0 2px 9px #0004; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px)
+}
+.sj-panorama .sj-find summary.sj-button { padding-inline:16px 10px }
+.sj-panorama .sj-language details summary { padding-inline:16px }
+.sj-panorama .sj-language details summary:before {
+	content:""; width:21px; height:21px; background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffe0a2' stroke-width='1.6'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cellipse cx='12' cy='12' rx='4.4' ry='10'/%3E%3Cpath d='M2 12h20'/%3E%3C/svg%3E")
+}
+.sj-panorama .sj-find kbd { flex:none; background:#ffffff0d; color:inherit; border-color:#fff6 }
+.sj-panorama :is(summary,.sj-ai):is(:hover,:focus-visible),.sj-panorama details[open] summary {
+	background:#133e58!important; border-color:#ffd580!important
+}
+.sj-panorama :focus-visible { outline:3px solid #f9bf5a; outline-offset:2px }
+.sj-panorama .sj-ai-slot .sj-button,.sj-pocket .sj-ai { color:#ffd58b }
+.sj-ai-slot:empty,.sj-ai-pocket:empty,.sj-pocket,.sj-ai-slot,
+.sj-banner-chat:not(.ss-pwa-mode) #shongshoy-ai-root .shai-launcher { display:none }
+#sj-masthead.sj-wide:before { display:none }
+.sj-mast-brand { flex:none; text-decoration:none; font:bold 1.65rem/1.3 var(--sj-body-face); color:#ffcd79 }
+.sj-mast-brand:hover,.sj-mast-brand:focus-visible { color:#ffe3ae }
+.sj-intro-bar,.sj-pocket { background:#102f45; color:#fff }
+.sj-intro-bar .sj-wrap,.sj-intro-links { display:flex; align-items:center; flex-wrap:wrap; gap:clamp(8px,2vw,28px) }
+.sj-intro-links { padding:0; margin:0; list-style:none }
+.sj-intro-links a { display:flex; align-items:center; color:inherit; min-height:48px; text-decoration:none }
+.sj-intro-links a:hover { text-decoration:underline }
+.sj-intro-bar .sj-wrap { min-height:58px }
+.sj-intro-bar ~ #slc-launch > header.slc-bar { display:none }
+.sj-intro-bar ~ #slc-launch { padding-block-start:18px }
+@media (min-width:1021px) {
+	.sj-wide .sj-nav-main { flex:1 }
+	.sj-wide .sj-nav-row>.sj-mast-brand { padding-inline-end:clamp(10px,1.8vw,30px); border-inline-end:1px solid #fff4 }
+	.sj-wide .sj-menu>li>a { padding-inline:clamp(8px,.86vw,17px) }
+	.sj-panorama .sj-ai-slot:not(:empty) { display:block }
+}
+@media (max-width:1020px) {
+	.sj-panorama-home {
+		--sj-h:calc(26px + min(141px,var(--sj-tablet-logo,450px) / 3));
+		--sj-art:var(--sj-sky-tablet); --sj-art-width:calc(var(--sj-h) * 3)
+	}
+	.sj-wide .sj-nav-row>.sj-mast-brand,.sj-wide .sj-tools .sj-saved-button { display:none }
+	.sj-wide .sj-pocket {
+		display:flex; align-items:center; gap:4px; min-height:50px;
+		padding-left:max(10px,env(safe-area-inset-left,0px)); padding-right:max(10px,env(safe-area-inset-right,0px))
+	}
+	.sj-pocket .sj-mast-brand { margin-inline-end:auto; font-size:1.4rem }
+	.sj-pocket .sj-button { color:white; background:transparent }
+	.sj-pocket .sj-saved-button span { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+	#sj-masthead .sj-pocket .sj-ai { display:flex; color:#ffcf80 }
+	.sj-panorama .sj-find { width:46px }
+	.sj-panorama .sj-find summary.sj-button { padding:0; justify-content:center }
+	.sj-panorama .sj-find-box { top:calc(100% + 6px) }
+}
+@media (max-width:700px) {
+	.sj-panorama-home {
+		--sj-h:clamp(72px,calc(22px + (100vw - 244px) * .31333),122px);
+		--sj-art:var(--sj-sky-mobile); --sj-art-width:calc(var(--sj-h) * 1200 / 376)
+	}
+	.sj-panorama-controls { bottom:7px }
+	/* Leave space for the two circular controls without stretching the figures. */
+	.sj-panorama-home:before,.sj-panorama-home:after {
+		mask-image:linear-gradient(to right,transparent,black 15% 78%,transparent)
+	}
+	.sj-panorama-home:before { left:clamp(35px,calc(50vw - 120px),58px) }
+	.sj-panorama-home:after { right:clamp(35px,calc(50vw - 120px),58px) }
+	.sj-panorama .sj-language details summary { padding:0; justify-content:center }
+	.sj-panorama .sj-language summary :is(bdi,span,img),.sj-panorama .sj-language summary:after { display:none }
+	.sj-intro-bar .sj-wrap { min-height:50px; justify-content:space-between }
+	.sj-intro-bar .sj-mast-brand { font-size:1.22rem }
+	.sj-intro-links { font-size:.9rem }
+	.sj-intro-links li:first-child:not(:only-child) { display:none }
+}
+.ss-pwa-mode .sj-panorama ~ .ss-pwa-header { --ss-pwa-accent:#fff; background:#102f45; color:white; border:0 }
+.ss-pwa-mode .sj-panorama ~ .ss-pwa-header .ss-pwa-brand { color:#ffcd79!important }
+.ss-pwa-mode .sj-panorama ~ .ss-pwa-header :is(.sj-saved-button,.ss-pwa-button) { color:white; background:transparent }
+.ss-pwa-mode .sj-panorama ~ .ss-pwa-header .ss-pwa-header-inner { min-height:60px }
+@media print { .sj-panorama,.sj-intro-bar { display:none!important } }

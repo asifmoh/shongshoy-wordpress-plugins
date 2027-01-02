@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $home    = shongshoy_pwa_home_url();
 $kb      = shongshoy_pwa_kb_url();
 $profile = shongshoy_pwa_url( 'profile' );
-$brand   = shongshoy_pwa_name();
+$brand   = shongshoy_mast_enabled() ? shongshoy_mast_labels()['brand'] : shongshoy_pwa_name();
 $account_icon = is_user_logged_in() ? 'profile' : 'login';
 $labels  = array(
 	'home'    => shongshoy_pwa_label( 'মূল', 'Home' ),
@@ -31,7 +31,7 @@ if ( is_singular( 'knowledgebase' ) || is_post_type_archive( 'knowledgebase' ) |
 		</a>
 		<?php shongshoy_saved_button(); ?>
 		<span class="ss-network" role="status" hidden><?php echo esc_html( shongshoy_pwa_label( 'অফলাইন', 'Offline' ) ); ?></span>
-		<button class="ss-pwa-button" type="button" data-ss-pwa-open aria-controls="ss-pwa-drawer" aria-expanded="false" aria-label="<?php echo esc_attr( shongshoy_pwa_label( 'মেনু খুলুন', 'Open menu' ) ); ?>">
+		<button class="ss-pwa-button" type="button" data-ss-pwa-open aria-controls="ss-pwa-drawer" aria-expanded="false" aria-label="<?php echo esc_attr( shongshoy_mast_labels()['menu'] ); ?>">
 			<?php shongshoy_pwa_icon( 'menu' ); ?>
 		</button>
 	</div>
@@ -61,7 +61,7 @@ if ( is_singular( 'knowledgebase' ) || is_post_type_archive( 'knowledgebase' ) |
 		</button>
 	</div>
 	<form class="ss-pwa-search" role="search" method="get" action="<?php echo esc_url( $home ); ?>">
-		<input type="search" name="s" aria-label="<?php echo esc_attr( shongshoy_pwa_label( 'সংশয়ে খুঁজুন', 'Search Shongshoy' ) ); ?>" placeholder="<?php echo esc_attr( shongshoy_pwa_label( 'সংশয়ে খুঁজুন', 'Search Shongshoy' ) ); ?>">
+		<input type="search" name="s" aria-label="<?php echo esc_attr( shongshoy_mast_labels()['search'] ); ?>" placeholder="<?php echo esc_attr( shongshoy_mast_labels()['search'] ); ?>">
 		<button class="ss-pwa-button" type="submit" aria-label="<?php echo esc_attr( shongshoy_pwa_label( 'খুঁজুন', 'Search' ) ); ?>"><?php shongshoy_pwa_icon( 'search' ); ?></button>
 	</form>
 	<?php if ( shortcode_exists( 'shongshoy_language_switcher' ) ) : ?>
