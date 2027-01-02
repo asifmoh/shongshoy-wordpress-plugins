@@ -2,7 +2,7 @@
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 2.3.7
+Stable tag: 2.3.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,6 +44,10 @@ Copyright 2026 Asif Mohiuddin / Shongshoy. PHP, JavaScript, CSS, translations an
 The Reading list keeps at most 50 article titles and links in local browser storage, only on explicit bookmark clicks. These links can be removed in the reading list dialog. Saved links do not guarantee offline storage. Text size is a preference in this browser. The progress bar does not log the reading history. Preview uses the same browser storage as the site. No worker registration or installation is attempted in the Customizer. Do not select Publish while testing. The desktop Install app action appears in the header navigation. On a phone expand the header menu first.
 
 == Changelog ==
+
+= 2.3.8 =
+* Add responsive header artwork with separate desktop, tablet and phone URLs in Appearance → Customize → Header banner.
+* Share the artwork across the multilingual homepages, normal theme pages and standalone mode. Retain the existing brand and application icons.
 
 = 2.3.7 =
 * Display article type, publication and revision dates, research methods, correction links and optional public updates. Use logical spacing for RTL.

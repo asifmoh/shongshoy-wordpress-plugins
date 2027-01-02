@@ -2,10 +2,11 @@
 /** Shongshoy publishing theme. */
 defined( 'ABSPATH' ) || exit;
 
-define( 'SHONGSHOY_EDITION_VERSION', '2.3.7' );
+define( 'SHONGSHOY_EDITION_VERSION', '2.3.8' );
 require __DIR__ . '/inc/continuity.php';
 require __DIR__ . '/inc/reader.php';
 require __DIR__ . '/inc/site.php';
+require __DIR__ . '/inc/header-banner.php';
 require __DIR__ . '/inc/reading-cards.php';
 
 function shongshoy_setup() {

@@ -1,5 +1,11 @@
 # Shongshoy WordPress Plugins and Theme
 
+## Responsive header banner · 2 January 2027
+
+[Shongshoy Premium 2.3.8](backups/2027-01-02-header/shongshoy-premium-v2-2.3.8.zip) · [SHA-256 checksum](backups/2027-01-02-header/SHA256SUMS)
+
+Appearance → Customize → Header banner controls visibility and three responsive image URLs. The logo, favicon and PWA icon files are unchanged. The package references Cloudflare R2 artwork from assets.shongshoy.com.
+
 ## Arabic and German knowledge bases · 2 January 2027
 
 [Release packages and restore instructions](backups/2027-01-02-knowledge-base/) · [SHA-256 checksums](backups/2027-01-02-knowledge-base/SHA256SUMS)
