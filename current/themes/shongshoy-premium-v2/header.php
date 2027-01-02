@@ -20,7 +20,7 @@ try {
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<a class="screen-reader-text sj-skip" href="#sj-content"><?php esc_html_e( 'Skip to content', 'shongshoy-premium' ); ?></a>
+<a class="screen-reader-text sj-skip" href="#sj-content"><?php echo esc_html( shongshoy_edition_ui( 'Skip to content', __( 'Skip to content', 'shongshoy-premium' ) ) ); ?></a>
 <?php
 $shongshoy_wide = shongshoy_mast_enabled();
 $shongshoy_ui   = shongshoy_mast_labels();

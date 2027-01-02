@@ -1,5 +1,11 @@
 # Shongshoy WordPress Plugins and Theme
 
+## German and Arabic homepages · 2 January 2027
+
+[Shongshoy Premium 2.4.4](backups/2027-01-02-edition-homepages/shongshoy-premium-v2-2.4.4.zip) · [Shongshoy Language Core 4.2.5](backups/2027-01-02-edition-homepages/shongshoy-language-core-4.2.5.zip) · [SHA-256 checksums](backups/2027-01-02-edition-homepages/SHA256SUMS)
+
+German and Arabic now use the same Homepage Builder as the other editions. Language Core keeps the localized sharing cards and app knowledge base links. The theme localizes dates, counts and reading controls. Homepage layouts, menus and widgets remain in WordPress. The introductory layout can be restored in Languages for each edition.
+
 ## Primary navigation · 2 January 2027
 
 [Shongshoy Premium 2.4.3](backups/2027-01-02-primary-navigation/shongshoy-premium-v2-2.4.3.zip) · [SHA-256 checksum](backups/2027-01-02-primary-navigation/SHA256SUMS)

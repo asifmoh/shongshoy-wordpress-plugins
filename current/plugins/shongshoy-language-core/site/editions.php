@@ -23,6 +23,15 @@ if (is_admin()) {
 
 if (!Routes::frontend()) return;
 
+// Use the KB plugin's published route, including the edition prefix, in the app.
+add_filter('shongshoy_pwa_knowledge_url',static function($url){
+    $code=Routes::current();
+    if (!in_array($code,['de','ar'],true) || !class_exists('Shongshoy_KB')) return $url;
+    $kb=\Shongshoy_KB::instance();
+    if (empty($kb->settings()['language_routes']) || !in_array($code,$kb->languages(),true)) return $url;
+    return $kb->base_url($code);
+});
+
 // The theme otherwise inherits the global Bengali navigation on new languages.
 // Use the edition's own primary menu as soon as one is assigned or discovered.
 add_filter('pre_wp_nav_menu',static function($html,$args) {
@@ -58,14 +67,11 @@ add_filter('slc_destination',static function($url,$code){
 add_filter('template_include',static function($template){
     $code=Routes::current();
     $lang=Store::languages()[$code]??[];
-    if (empty($lang['intro_home']) || !in_array($code,['de','ar'],true)
-        || !is_front_page() || is_feed() || is_search() || is_paged() || is_404() || is_preview()
+    if (!$lang || !in_array($code,['de','ar'],true)
+        || isset($_GET['shongshoy_pwa']) || !is_front_page() || is_feed() || is_search() || is_paged() || is_404() || is_preview()
         || trim((string)Routes::relative(explode('?',$_SERVER['REQUEST_URI']??'/')[0]),'/')!==$code) return $template;
-    // The existing chat launcher and reading-list dialog have no AR/DE interface.
-    // These hooks run only on introductory roots, never inside the regular theme.
-    remove_action('wp_enqueue_scripts',['Shongshoy_AI','enqueue_frontend']);
-    remove_action('wp_footer',['Shongshoy_AI','render_widget']);
-    remove_action('wp_footer','shongshoy_library',8);
+    // The edition owns the same metadata on either layout. Keep the existing
+    // Jetpack output pipeline and never emit a second set of meta tags.
     $title=implode(' – ',array_filter([$lang['title'],$lang['tagline']])) ?: get_bloginfo('name');
     $desc=$lang['description'];
     $url=Routes::home($code);
@@ -96,5 +102,11 @@ add_filter('template_include',static function($template){
         if(is_array($tags)) $tags['description']=$desc;
         return $tags;
     },PHP_INT_MAX);
+    if (empty($lang['intro_home'])) return $template;
+    // The existing chat launcher and reading-list dialog have no AR/DE interface.
+    // These hooks run only on introductory roots, never inside the regular theme.
+    remove_action('wp_enqueue_scripts',['Shongshoy_AI','enqueue_frontend']);
+    remove_action('wp_footer',['Shongshoy_AI','render_widget']);
+    remove_action('wp_footer','shongshoy_library',8);
     return __DIR__.'/home.php';
 },PHP_INT_MAX);

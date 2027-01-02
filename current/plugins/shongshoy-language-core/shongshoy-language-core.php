@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Shongshoy Language Core (Site Edition)
  * Description: Language editions for Shongshoy with automatic menus, translation progress, link checks and theme integration. See site/INSTALL-BN.md.
- * Version: 4.2.4
+ * Version: 4.2.5
  * Requires PHP: 8.1
  * Requires at least: 6.8
  * Author: Shongshoy
@@ -13,7 +13,7 @@
 namespace Shongshoy\Languages;
 defined('ABSPATH') || exit;
 const FILE = __FILE__;
-const VERSION = '4.2.4';
+const VERSION = '4.2.5';
 require_once __DIR__.'/src/Store.php';
 require_once __DIR__.'/src/Routes.php';
 require_once __DIR__.'/src/Menus.php';

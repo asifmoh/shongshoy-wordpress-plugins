@@ -55,7 +55,7 @@ $cover = static function ( $item, $hero = false ) {
 				<li data-post-id="<?php echo (int) $post_item->ID; ?>"><a href="<?php echo esc_url( get_permalink( $post_item ) ); ?>">
 					<?php $cover( $post_item ); ?>
 					<span>
-						<time class="ss-pwa-meta" datetime="<?php echo esc_attr( get_the_date( DATE_W3C, $post_item ) ); ?>"><?php echo esc_html( shongshoy_local_number( get_the_date( '', $post_item ) ) ); ?></time>
+						<time class="ss-pwa-meta" datetime="<?php echo esc_attr( get_the_date( DATE_W3C, $post_item ) ); ?>"><?php echo esc_html( shongshoy_home_date( $post_item ) ); ?></time>
 						<strong><?php echo esc_html( get_the_title( $post_item ) ); ?></strong>
 					</span>
 					<?php shongshoy_pwa_icon( 'chevron' ); ?>

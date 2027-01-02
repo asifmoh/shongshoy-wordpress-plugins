@@ -22,7 +22,8 @@
 		const button = pager.querySelector('button');
 		const status = pager.querySelector('.ss-app-status');
 		const more = button.textContent;
-		const bn = document.documentElement.lang.startsWith('bn');
+		const language = document.documentElement.lang.split('-')[0];
+		const label = (bn, en, de, ar) => ({bn, en, de, ar}[language] || en);
 		const arrow = list.querySelector('.ss-pwa-icon');
 		const seen = new Set([...list.children].map(li => Number(li.dataset.postId)));
 		seen.add(Number(pager.dataset.pick));
@@ -66,7 +67,7 @@
 			list.setAttribute('aria-busy','true');
 			pager.removeAttribute('data-success');
 			status.textContent = '';
-			button.textContent = bn ? 'লোড হচ্ছে…' : 'Loading…';
+			button.textContent = label('লোড হচ্ছে…', 'Loading…', 'Wird geladen…', 'جارٍ التحميل…');
 			const job = new AbortController();
 			const timeout = setTimeout(() => job.abort(), 15000);
 			try {
@@ -100,12 +101,12 @@
 				if (cursor) pager.setAttribute('data-success', '');
 				button.hidden = !cursor;
 				button.textContent = more;
-				status.textContent = cursor ? (bn ? 'আরও লেখা যোগ হয়েছে' : 'More articles loaded') : (bn ? 'সব লেখা দেখানো হয়েছে' : 'All articles shown');
+				status.textContent = cursor ? label('আরও লেখা যোগ হয়েছে', 'More articles loaded', 'Weitere Artikel geladen', 'حُمّلت مقالات إضافية') : label('সব লেখা দেখানো হয়েছে', 'All articles shown', 'Alle Artikel angezeigt', 'عُرضت جميع المقالات');
 				if (focus && rows.size) rows.values().next().value.querySelector('a').focus({preventScroll:true});
 			} catch {
 				failed = true;
-				button.textContent = bn ? 'আবার চেষ্টা করুন' : 'Try again';
-				status.textContent = bn ? 'আরও লেখা আনা যায়নি। সংযোগ পরীক্ষা করুন।' : 'Could not load articles. Check your connection.';
+				button.textContent = label('আবার চেষ্টা করুন', 'Try again', 'Erneut versuchen', 'حاول مجددًا');
+				status.textContent = label('আরও লেখা আনা যায়নি। সংযোগ পরীক্ষা করুন।', 'Could not load articles. Check your connection.', 'Artikel konnten nicht geladen werden. Prüfen Sie Ihre Verbindung.', 'تعذّر تحميل المقالات. تحقّق من الاتصال بالإنترنت.');
 			} finally {
 				clearTimeout(timeout);
 				list.removeAttribute('aria-busy');

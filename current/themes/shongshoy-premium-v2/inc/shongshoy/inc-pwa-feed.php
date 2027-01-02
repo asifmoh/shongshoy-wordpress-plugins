@@ -80,7 +80,7 @@ function shongshoy_app_page() {
 			'id'    => (int) $item->ID,
 			'url'   => esc_url_raw( get_permalink( $item ) ),
 			'title' => html_entity_decode( wp_strip_all_tags( get_the_title( $item ) ?: get_the_date( '', $item ) ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ),
-			'date'  => shongshoy_local_number( get_the_date( '', $item ) ),
+			'date'  => shongshoy_home_date( $item ),
 			'iso'   => get_the_date( DATE_W3C, $item ),
 			'image' => $image,
 		);

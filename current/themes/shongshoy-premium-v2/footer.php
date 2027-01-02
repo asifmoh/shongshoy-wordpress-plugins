@@ -17,8 +17,15 @@
 		<div class="sj-colophon">
 			<div><?php echo wp_kses_post( get_theme_mod( 'shongshoy_footer_copyright', shongshoy_pwa_label( 'কপিরাইট', 'Copyright' ) . ' © ' . shongshoy_local_number( wp_date( 'Y' ) ) . ' ' . get_bloginfo( 'name' ) . '. ' . shongshoy_premium_polylang_ui_text( 'copyright_suffix', 'All rights reserved.' ) ) ); ?></div>
 			<?php wp_nav_menu( array( 'theme_location' => 'footer', 'container' => false, 'menu_class' => 'sj-links', 'depth' => 1, 'fallback_cb' => false ) ); ?>
-			<?php the_privacy_policy_link(); ?>
-			<a href="#sj-masthead" class="sj-button" aria-label="<?php esc_attr_e( 'Back to top', 'shongshoy-premium' ); ?>"><?php shongshoy_icon( 'up' ); ?></a>
+			<?php
+			$shongshoy_privacy = get_privacy_policy_url();
+			if ( $shongshoy_privacy && in_array( shongshoy_premium_polylang_language(), array( 'de', 'ar' ), true ) ) {
+				printf( '<a class="privacy-policy-link" rel="privacy-policy" href="%s">%s</a>', esc_url( $shongshoy_privacy ), esc_html( shongshoy_pwa_label( 'গোপনীয়তা নীতি', 'Privacy policy' ) ) );
+			} else {
+				the_privacy_policy_link();
+			}
+			?>
+			<a href="#sj-masthead" class="sj-button" aria-label="<?php echo esc_attr( shongshoy_edition_ui( 'Back to top', __( 'Back to top', 'shongshoy-premium' ) ) ); ?>"><?php shongshoy_icon( 'up' ); ?></a>
 		</div>
 	</div>
 </footer>

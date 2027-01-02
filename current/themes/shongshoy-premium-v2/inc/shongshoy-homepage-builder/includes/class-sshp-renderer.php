@@ -192,6 +192,11 @@ final class SSHP_Renderer {
         echo '<div class="sshp-beside">';
         if ( $beside ) {
             echo '<section class="sshp-highlight-grid">';
+            // A single highlight spans both grid tracks on tablet and desktop.
+            $wide_highlight = 1 === count( $beside ) && $slider;
+            $highlight_sizes = $wide_highlight
+                ? '(max-width: 620px) clamp(86px,26vw,128px), (max-width: 980px) 96vw, 43vw'
+                : '(max-width: 620px) clamp(86px,26vw,128px), (max-width: 980px) 47vw, (min-width: 1460px) 320px, 22vw';
             foreach ( $beside as $i => $post ) {
                 $priority_highlight = ! $slider && 0 === $i && get_theme_mod( 'shongshoy_premium_home_mobile_lcp_highlight', true );
                 echo '<article class="sshp-highlight' . ( $priority_highlight ? ' sshp-highlight-priority' : '' ) . '">';
@@ -202,9 +207,9 @@ final class SSHP_Renderer {
                     '392/272',
                     $priority_highlight ? 'eager' : 'lazy',
                     $priority_highlight ? 'high' : 'auto',
-                    $priority_highlight ? '(max-width: 768px) 100vw, 33vw' : '(max-width: 620px) clamp(86px,26vw,128px), (max-width: 980px) 47vw, (min-width: 1460px) 320px, 22vw',
+                    $priority_highlight ? '(max-width: 768px) 100vw, 33vw' : $highlight_sizes,
                     $priority_highlight ? 'highlight-priority' : 'highlight',
-                    $priority_highlight ? 640 : 480
+                    $priority_highlight ? 640 : ( $wide_highlight ? 800 : 480 )
                 );
                 echo '<div class="sshp-highlight-overlay">';
                 self::render_primary_category( $post->ID );
@@ -472,7 +477,11 @@ final class SSHP_Renderer {
                 continue;
             }
 			$count_label = function_exists( 'shongshoy_premium_polylang_ui_text' ) ? shongshoy_premium_polylang_ui_text( 'directory_count', 'লেখা' ) : 'লেখা';
-			echo '<a class="sshp-directory-item" data-tone="' . esc_attr( shongshoy_tone( $term->slug ) ) . '" href="' . esc_url( $link ) . '"><span class="sshp-directory-name">' . esc_html( $term->name ) . '</span><span class="sshp-directory-count">' . esc_html( shongshoy_local_number( number_format_i18n( $term->count ) ) . ' ' . $count_label ) . '</span>';
+			$count_text = shongshoy_local_number( number_format_i18n( $term->count ) ) . ' ' . $count_label;
+			if ( 'ar' === shongshoy_premium_polylang_language() && 'مقال' === $count_label ) {
+				$count_text = 'عدد المقالات ' . number_format_i18n( $term->count );
+			}
+			echo '<a class="sshp-directory-item" data-tone="' . esc_attr( shongshoy_tone( $term->slug ) ) . '" href="' . esc_url( $link ) . '"><span class="sshp-directory-name">' . esc_html( $term->name ) . '</span><span class="sshp-directory-count">' . esc_html( $count_text ) . '</span>';
             if ( ! empty( $term->description ) ) {
                 echo '<span class="sshp-directory-desc">' . esc_html( wp_trim_words( wp_strip_all_tags( $term->description ), absint( $section['excerpt_words'] ?? 16 ) ) ) . '</span>';
             }
@@ -663,12 +672,12 @@ final class SSHP_Renderer {
     }
 
     private static function render_date( $post_id ) {
-        printf( '<time class="sj-card-date" datetime="%s">%s</time>', esc_attr( get_the_date( DATE_W3C, $post_id ) ), esc_html( shongshoy_local_number( get_the_date( '', $post_id ) ) ) );
+        printf( '<time class="sj-card-date" datetime="%s">%s</time>', esc_attr( get_the_date( DATE_W3C, $post_id ) ), esc_html( shongshoy_home_date( $post_id ) ) );
     }
 
     private static function render_meta( $post_id ) {
         $author_id = absint( get_post_field( 'post_author', $post_id ) );
-        echo '<div class="sshp-meta"><time datetime="' . esc_attr( get_the_date( DATE_W3C, $post_id ) ) . '">' . esc_html( shongshoy_local_number( get_the_date( '', $post_id ) ) ) . '</time>';
+        echo '<div class="sshp-meta"><time datetime="' . esc_attr( get_the_date( DATE_W3C, $post_id ) ) . '">' . esc_html( shongshoy_home_date( $post_id ) ) . '</time>';
         if ( $author_id ) {
             echo '<span> · </span><a href="' . esc_url( get_author_posts_url( $author_id ) ) . '">' . esc_html( ss_theme_author_name( $author_id ) ) . '</a>';
         }

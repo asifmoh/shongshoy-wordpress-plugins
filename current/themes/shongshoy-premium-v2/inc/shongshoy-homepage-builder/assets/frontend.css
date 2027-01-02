@@ -184,3 +184,10 @@
   }
  }
 }
+
+/* The single companion story uses both columns when an edition has two stories. */
+@media (min-width:621px) {
+  .sshp-highlight:only-child .sshp-highlight-overlay { padding:clamp(20px,2.4vw,36px) }
+  .sshp-highlight:only-child h3 { font-size:clamp(1.3rem,1.7vw,1.8rem); line-height:1.28; text-wrap:pretty }
+}
+:lang(ar):is(.sshp-slide-title,.sshp-highlight h3,.sshp-section-heading h2) { line-height:1.45 }

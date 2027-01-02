@@ -274,7 +274,83 @@ function shongshoy_pwa_label( $bengali, $english ) {
 	$language = function_exists( 'shongshoy_premium_polylang_language' )
 		? shongshoy_premium_polylang_language()
 		: '';
+	if ( 'de' === $language || 'ar' === $language ) {
+		return shongshoy_edition_label( $english, $language );
+	}
 	return str_starts_with( strtolower( $language ?: get_bloginfo( 'language' ) ), 'bn' ) ? $bengali : $english;
+}
+
+/** Labels shared by homepage cards, installed-app controls and reading tools. */
+function shongshoy_edition_label( $english, $language ) {
+	static $labels = array(
+		'Home' => array( 'Startseite', 'الرئيسية' ),
+		'Knowledge' => array( 'Wissen', 'الموسوعة' ),
+		'Shongshoy' => array( 'Shongshoy', 'شونشوي' ),
+		'Shongshoy AI' => array( 'Shongshoy AI', 'شونشوي AI' ),
+		'Profile' => array( 'Profil', 'حسابي' ),
+		'Log in' => array( 'Anmelden', 'الدخول' ),
+		'Copyright' => array( 'Copyright', 'حقوق النشر' ),
+		'Menu' => array( 'Menü', 'القائمة' ),
+		'Language' => array( 'Sprache', 'اللغة' ),
+		'Search' => array( 'Suchen', 'بحث' ),
+		'Dark mode' => array( 'Dunkelmodus', 'الوضع الداكن' ),
+		'Sections' => array( 'Themen', 'الموضوعات' ),
+		'Close' => array( 'Schließen', 'إغلاق' ),
+		'Site navigation' => array( 'Website-Navigation', 'تصفّح الموقع' ),
+		'App navigation' => array( 'App-Navigation', 'تصفّح التطبيق' ),
+		'App footer' => array( 'Fußzeile der App', 'تذييل التطبيق' ),
+		'Site information and policies' => array( 'Informationen und Richtlinien', 'معلومات الموقع وسياساته' ),
+		'Privacy policy' => array( 'Datenschutz', 'سياسة الخصوصية' ),
+		'Terms of use' => array( 'Nutzungsbedingungen', 'شروط الاستخدام' ),
+		'Cookie policy' => array( 'Cookie-Richtlinie', 'سياسة ملفات تعريف الارتباط' ),
+		'Install app' => array( 'App installieren', 'تثبيت التطبيق' ),
+		'Install Shongshoy' => array( 'Shongshoy installieren', 'تثبيت شونشوي' ),
+		'In Safari on Mac, choose File, then Add to Dock.' => array( 'Wählen Sie in Safari auf dem Mac im Menü „Ablage“ den Eintrag „Zum Dock hinzufügen“.', 'في سفاري على ماك، اختر «ملف» ثم «إضافة إلى شريط الأيقونات».' ),
+		'In Safari, choose Share, then Add to Home Screen. Turn on Open as Web App and tap Add.' => array( 'Tippen Sie in Safari auf „Teilen“ und „Zum Home-Bildschirm“. Aktivieren Sie „Als Web-App öffnen“ und tippen Sie auf „Hinzufügen“.', 'في سفاري، اختر «مشاركة» ثم «إضافة إلى الشاشة الرئيسية». فعّل «فتح كتطبيق ويب» ثم اضغط على «إضافة».' ),
+		'Look for Install app or Add to Home Screen in the Chrome or Edge menu.' => array( 'Wählen Sie im Menü von Chrome oder Edge „App installieren“ oder „Zum Startbildschirm hinzufügen“.', 'ابحث في قائمة كروم أو إيدج عن «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».' ),
+		'Connect to the internet to use the chat.' => array( 'Für den Chat benötigen Sie eine Internetverbindung.', 'اتصل بالإنترنت لاستخدام المحادثة.' ),
+		'Shongshoy AI is unavailable on this page.' => array( 'Shongshoy AI ist auf dieser Seite nicht verfügbar.', 'خدمة شونشوي للذكاء الاصطناعي غير متاحة في هذه الصفحة.' ),
+		'Featured articles' => array( 'Ausgewählte Artikel', 'مقالات مختارة' ),
+		'Editor’s pick' => array( 'Auswahl der Redaktion', 'اختيار المحررين' ),
+		'Latest articles' => array( 'Neueste Artikel', 'أحدث المقالات' ),
+		'Load more articles' => array( 'Weitere Artikel laden', 'تحميل المزيد من المقالات' ),
+		'Published articles will appear here.' => array( 'Hier erscheinen die veröffentlichten Artikel.', 'تظهر المقالات المنشورة هنا.' ),
+		'Previous slide' => array( 'Vorheriger Beitrag', 'المقال السابق' ),
+		'Next slide' => array( 'Nächster Beitrag', 'المقال التالي' ),
+		'Pause slideshow' => array( 'Diashow anhalten', 'إيقاف العرض مؤقتًا' ),
+		'Previous' => array( 'Zurück', 'السابق' ),
+		'Next' => array( 'Weiter', 'التالي' ),
+		'Show less' => array( 'Weniger anzeigen', 'عرض أقل' ),
+		'About the author' => array( 'Über den Autor', 'عن الكاتب' ),
+		'All articles by this author' => array( 'Alle Artikel dieses Autors', 'جميع مقالات الكاتب' ),
+		' min read' => array( ' Min. Lesezeit', ' دقائق للقراءة' ),
+		'Reading options' => array( 'Leseoptionen', 'خيارات القراءة' ),
+		'Bookmark' => array( 'Lesezeichen setzen', 'إضافة إلى قائمة القراءة' ),
+		'Contents' => array( 'Inhaltsverzeichnis', 'جدول المحتويات' ),
+		'Larger text' => array( 'Schrift vergrößern', 'تكبير الخط' ),
+		'Smaller text' => array( 'Schrift verkleinern', 'تصغير الخط' ),
+		'Remove from list' => array( 'Aus der Liste entfernen', 'إزالة من القائمة' ),
+		'Bookmark an article to find it here.' => array( 'Setzen Sie ein Lesezeichen für einen Artikel, um ihn hier wiederzufinden.', 'أضف المقال إلى قائمة القراءة لتجده هنا.' ),
+		'The last 50 links are kept in this browser. Check the app menu for offline availability.' => array( 'Dieser Browser speichert die letzten 50 Links. Im App-Menü sehen Sie, welche Artikel offline verfügbar sind.', 'يحتفظ هذا المتصفح بآخر 50 رابطًا. افتح قائمة التطبيق لمعرفة المقالات المتاحة دون اتصال.' ),
+		'Offline' => array( 'Offline', 'دون اتصال' ),
+		'Available offline' => array( 'Offline verfügbar', 'متاح دون اتصال' ),
+		'Read offline' => array( 'Offline lesen', 'القراءة دون اتصال' ),
+		'Clear saved articles and images' => array( 'Gespeicherte Artikel und Bilder löschen', 'حذف المقالات والصور المحفوظة' ),
+		'No articles saved yet.' => array( 'Noch keine Artikel gespeichert.', 'لم تُحفَظ أي مقالات بعد.' ),
+		'Offline storage unavailable.' => array( 'Der Offline-Speicher ist nicht verfügbar.', 'التخزين دون اتصال غير متاح.' ),
+		'Back to home' => array( 'Zur Startseite', 'العودة إلى الرئيسية' ),
+		'Some pages you previously opened may be available on this device.' => array( 'Einige zuvor geöffnete Seiten sind möglicherweise auf diesem Gerät verfügbar.', 'قد تتوفر على هذا الجهاز بعض الصفحات التي سبق لك فتحها.' ),
+		'You are offline' => array( 'Sie sind offline', 'أنت غير متصل بالإنترنت' ),
+		'Skip to content' => array( 'Zum Inhalt', 'انتقل إلى المحتوى' ),
+		'Back to top' => array( 'Nach oben', 'العودة إلى الأعلى' ),
+		'Offline | Shongshoy' => array( 'Offline | Shongshoy', 'دون اتصال | شونشوي' ),
+	);
+	return $labels[ $english ][ 'ar' === $language ? 1 : 0 ] ?? $english;
+}
+
+function shongshoy_edition_ui( $key, $fallback ) {
+	$language = shongshoy_premium_polylang_language();
+	return in_array( $language, array( 'de', 'ar' ), true ) ? shongshoy_edition_label( $key, $language ) : $fallback;
 }
 
 function shongshoy_pwa_account_label() {

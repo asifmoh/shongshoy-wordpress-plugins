@@ -3,7 +3,7 @@ Tags: multilingual, language switcher, editorial workflow, typography, rtl
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 4.2.4
+Stable tag: 4.2.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,6 +70,9 @@ Read the included developer notes for hooks and the namespaced API. The REST col
 Open Languages → Import / Export. Export a selection of public Bengali originals with no English link. Import the completed JSON, inspect the preview, and select the drafts to create. Read TRANSFER.md before importing files. English can be Preparing or Live. This tool never publishes or overwrites translations.
 
 == Changelog ==
+
+= 4.2.5 =
+* Keep the German and Arabic homepage descriptions and sharing cards when moving from the introductory layout to the theme. Link the app's Knowledge tab to the edition's own knowledge base.
 
 = 4.2.4 =
 * Distinguish the German Evolutionstheorie topic from the English Evolution category. Provide local Home and Knowledge Base links when an introductory edition inherits the Bengali menu.

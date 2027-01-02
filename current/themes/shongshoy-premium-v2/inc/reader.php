@@ -9,6 +9,21 @@ function shongshoy_local_number( $value ) {
 	);
 }
 
+/** Localized display date only. Keep the ISO datetime attribute unchanged. */
+function shongshoy_home_date( $post ) {
+    $lang = shongshoy_premium_polylang_language();
+    if ( 'de' === $lang || 'ar' === $lang ) {
+        $date = get_post_datetime( $post );
+        if ( $date ) {
+            $months = 'ar' === $lang
+                ? array( 'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر' )
+                : array( 'Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember' );
+            return $date->format( 'de' === $lang ? 'j. ' : 'j ' ) . $months[ (int) $date->format( 'n' ) - 1 ] . $date->format( ' Y' );
+        }
+    }
+    return shongshoy_local_number( get_the_date( '', $post ) );
+}
+
 function shongshoy_minutes( $post_id ) {
 	$words = wp_strip_all_tags( strip_shortcodes( (string) get_post_field( 'post_content', $post_id, 'raw' ) ) );
 	$count = preg_match_all( '/[\p{L}\p{N}][\p{L}\p{M}\p{N}\x{200C}\x{200D}’\x27-]*/u', $words );
