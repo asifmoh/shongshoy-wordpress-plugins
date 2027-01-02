@@ -65,6 +65,30 @@ function shongshoy_mast_brand() {
 	printf( '<a class="sj-mast-brand" href="%s" rel="home">%s</a>', esc_url( shongshoy_pwa_home_url() ), esc_html( shongshoy_mast_labels()['brand'] ) );
 }
 
+// The masthead already links to the current edition's homepage. Keep menus
+// reusable in other locations, and never drop a parent with a submenu.
+add_filter( 'wp_nav_menu_objects', static function ( $items, $args ) {
+	if ( 'primary' !== $args->theme_location || ! shongshoy_mast_enabled() ) {
+		return $items;
+	}
+	$home = untrailingslashit( shongshoy_pwa_home_url() );
+	return array_filter( $items, static function ( $item ) use ( $home ) {
+		return ! empty( $item->menu_item_parent )
+			|| in_array( 'menu-item-has-children', (array) $item->classes, true )
+			|| untrailingslashit( $item->url ) !== $home;
+	} );
+}, 30, 2 );
+
+// Language Core can return an already-rendered menu before WordPress builds
+// menu objects. Only remove its simple leading home link, leaving the KB intact.
+add_filter( 'pre_wp_nav_menu', static function ( $html, $args ) {
+	if ( ! is_string( $html ) || 'primary' !== $args->theme_location || ! shongshoy_mast_enabled() ) {
+		return $html;
+	}
+	$home = preg_quote( esc_url( shongshoy_pwa_home_url() ), '~' );
+	return preg_replace( '~^(\s*<ul\b[^>]*>\s*)<li class="menu-item"><a href="' . $home . '">[^<]*</a></li>(?=\s*<li\b)~', '$1', $html, 1 ) ?? $html;
+}, 100, 2 );
+
 function shongshoy_mast_search() {
 	$search = shongshoy_mast_labels()['search'];
 	?>

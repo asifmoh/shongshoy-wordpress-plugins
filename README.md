@@ -1,5 +1,11 @@
 # Shongshoy WordPress Plugins and Theme
 
+## Primary navigation · 2 January 2027
+
+[Shongshoy Premium 2.4.3](backups/2027-01-02-primary-navigation/shongshoy-premium-v2-2.4.3.zip) · [SHA-256 checksum](backups/2027-01-02-primary-navigation/SHA256SUMS)
+
+The brand takes readers home in each language. The primary menu omits the duplicate Home entry in both saved and generated menus. Footer links, the standalone Home tab and the saved menu definitions remain unchanged.
+
 ## Full-width header · 2 January 2027
 
 [Shongshoy Premium 2.4.2](backups/2027-01-02-full-width-header/shongshoy-premium-v2-2.4.2.zip) · [SHA-256 checksum](backups/2027-01-02-full-width-header/SHA256SUMS)

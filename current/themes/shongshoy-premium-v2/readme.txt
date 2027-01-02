@@ -2,14 +2,14 @@
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 2.4.2
+Stable tag: 2.4.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Editorial site edition for Shongshoy.
 
 == Updating an existing 2.0.x or 2.1.x installation ==
-Keep a backup and your previous theme ZIP. In Appearance > Themes > Add New Theme > Upload Theme, choose shongshoy-premium-v2-2.4.2.zip, then Replace current with uploaded. The folder stays shongshoy-premium-v2. Existing settings and homepage layouts remain in place. Refresh builder tabs, purge site and CDN page caches and reopen the installed app online.
+Keep a backup and your previous theme ZIP. In Appearance > Themes > Add New Theme > Upload Theme, choose shongshoy-premium-v2-2.4.3.zip, then Replace current with uploaded. The folder stays shongshoy-premium-v2. Existing settings and homepage layouts remain in place. Refresh builder tabs, purge site and CDN page caches and reopen the installed app online.
 
 == Bengali typography ==
 Bengali pages, articles, Knowledge Base and the post editor use Shongshoy Bangla by default. The five local WOFF2 faces are Regular, Italic, SemiBold, Bold and Bold Italic. The theme preloads the regular face for the default Bengali reading style. No separate font installation is needed. The theme keeps the English defaults and uses system fallbacks for Arabic.
@@ -44,6 +44,9 @@ Copyright 2026 Asif Mohiuddin / Shongshoy. PHP, JavaScript, CSS, translations an
 The Reading list keeps at most 50 article titles and links in local browser storage, only on explicit bookmark clicks. These links can be removed in the reading list dialog. Saved links do not guarantee offline storage. Text size is a preference in this browser. The progress bar does not log the reading history. Preview uses the same browser storage as the site. No worker registration or installation is attempted in the Customizer. Do not select Publish while testing. The desktop Install app action appears in the header navigation. On a phone expand the header menu first.
 
 == Changelog ==
+
+= 2.4.3 =
+* Remove the redundant Home link from the primary navigation when the brand links home. Keep the first content link visible on mobile in every edition.
 
 = 2.4.2 =
 The mobile controls leave room for the illustrations and the app menu uses a high-contrast icon. Compact full-width responsive masthead with overlaid search and language controls. Uses the same artwork on introductory language homes and in standalone mode. The toolbar remains compact while scrolling in the app. Existing favicon, app icons and language routes are preserved. Disable the banner under Appearance > Customize > Header banner to restore the classic logo row.
