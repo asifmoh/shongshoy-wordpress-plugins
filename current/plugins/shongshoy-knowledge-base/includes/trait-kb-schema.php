@@ -59,6 +59,22 @@ trait ShongshoyKbSchema {
 				'learning_resource_type' => 'Research and critical analysis',
 				'educational_level'      => 'Intermediate to advanced',
 			),
+			'ar' => array(
+				'name' => 'موسوعة شونشوي',
+				'description' => 'قراءات نقدية موثّقة في الدين والفلسفة والتاريخ والعلوم والمجتمع.',
+				'genre' => 'البحث والنقد والتفكير العلمي',
+				'audience' => 'الباحثون والطلاب والقراء المهتمون بالتفكير النقدي',
+				'learning_resource_type' => 'بحث وتحليل نقدي',
+				'educational_level' => 'متوسط إلى متقدم',
+			),
+			'de' => array(
+				'name' => 'Wissensdatenbank von Shongshoy',
+				'description' => 'Quellen und kritische Analysen zu Religion, Philosophie, Geschichte, Wissenschaft und Gesellschaft.',
+				'genre' => 'Forschung, Quellenkritik und wissenschaftliche Skepsis',
+				'audience' => 'Forschende, Studierende und interessierte Leserinnen und Leser',
+				'learning_resource_type' => 'Recherche und kritische Analyse',
+				'educational_level' => 'Mittelstufe bis Fortgeschrittene',
+			),
 			'hi' => array(
 				'name'                   => 'शोंगशोय ज्ञानकोश - Skeptic Rationalist Encyclopedia',
 				'description'            => 'तर्क और प्रमाण-आधारित शोध के माध्यम से धर्म, दर्शन, इतिहास, विज्ञान और समाज से जुड़े विचारों, दावों और बहसों का आलोचनात्मक विश्लेषण।',
@@ -86,7 +102,7 @@ trait ShongshoyKbSchema {
 	}
 
 	private function schema_language_keys( array $settings = array() ) {
-		$keys = array( 'bn', 'en', 'hi' );
+		$keys = array( 'bn', 'en', 'hi', 'ar', 'de' );
 		if ( ! empty( $settings['languages'] ) ) {
 			$keys = array_merge( $keys, array_map( 'sanitize_key', explode( ',', (string) $settings['languages'] ) ) );
 		}

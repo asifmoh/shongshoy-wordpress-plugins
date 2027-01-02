@@ -3,7 +3,7 @@ Tags: multilingual, language switcher, editorial workflow, typography, rtl
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 4.2.2
+Stable tag: 4.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,6 +70,13 @@ Read the included developer notes for hooks and the namespaced API. The REST col
 Open Languages → Import / Export. Export a selection of public Bengali originals with no English link. Import the completed JSON, inspect the preview, and select the drafts to create. Read TRANSFER.md before importing files. English can be Preparing or Live. This tool never publishes or overwrites translations.
 
 == Changelog ==
+
+= 4.2.4 =
+* Distinguish the German Evolutionstheorie topic from the English Evolution category. Provide local Home and Knowledge Base links when an introductory edition inherits the Bengali menu.
+
+= 4.2.3 =
+* The Edition subjects screen has a separate preview for Arabic and German knowledge base topics. It links approved translations and enables each index after verification.
+* Introductory homepages link to their knowledge bases. The language switcher retains the index or the corresponding translated topic.
 
 = 4.2.2 =
 * Display up to three recent public posts in the language of each introductory home. Link published translations of individual posts from the language menu and hreflang tags.

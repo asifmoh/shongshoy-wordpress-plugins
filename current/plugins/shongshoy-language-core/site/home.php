@@ -102,9 +102,17 @@ unset($head,$parser);
             <?php else: ?>
             <p class="slc-note"><?= esc_html($labels['note']) ?></p>
             <?php endif; ?>
+            <div class="slc-topic-actions">
             <?php if ($topics): ?><a href="#slc-subjects" class="slc-jump"><?= esc_html($labels['explore']) ?>
                 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 2v15m-6-6 6 6 6-6"/></svg>
             </a><?php endif; ?>
+            <?php if (has_kb_edition($code) && class_exists('Shongshoy_KB') && in_array($code,\Shongshoy_KB::instance()->languages(),true) && !empty(\Shongshoy_KB::instance()->settings()['language_routes'])): ?>
+            <a class="slc-jump slc-kb-entry" href="<?= esc_url(\Shongshoy_KB::instance()->base_url($code)) ?>">
+                <?= $ar?'موسوعة شونشوي':'Wissensdatenbank' ?>
+                <span aria-hidden="true"><?= $ar?'←':'→' ?></span>
+            </a>
+            <?php endif; ?>
+            </div>
         </div>
         <?php if ($mark): ?>
         <div class="slc-portrait" aria-hidden="true">

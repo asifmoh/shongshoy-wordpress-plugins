@@ -121,6 +121,8 @@ trait ShongshoyKbRendering {
 
 	private function not_found_copy( $lang = '' ) {
 		$lang = $this->requested_language( $lang, true );
+		if ( 'ar' === $lang ) { return array( 'title' => 'الصفحة غير موجودة', 'message' => 'تعذّر العثور على هذه الصفحة في الموسوعة.' ); }
+		if ( 'de' === $lang ) { return array( 'title' => 'Seite nicht gefunden', 'message' => 'Diese Seite ist in der Wissensdatenbank nicht verfügbar.' ); }
 		if ( 'en' === $lang ) {
 			return array(
 				'title'   => 'Page not found',
@@ -202,6 +204,9 @@ trait ShongshoyKbRendering {
 			}
 			echo '</div>';
 		}
+		if ( ! $posts && ! $children && in_array( $lang, array( 'ar', 'de' ), true ) ) {
+			$this->render_topic_alternatives( $term, $lang );
+		}
 		if ( $pagination['pages'] > 1 ) {
 			$base = $this->term_url( $term, $lang );
 			echo '<nav class="ss-kb-section-pagination" aria-label="' . esc_attr__( 'Knowledge Base pages', 'shongshoy-kb' ) . '">';
@@ -213,6 +218,23 @@ trait ShongshoyKbRendering {
 			echo '</nav>';
 		}
 		echo '</article>';
+	}
+
+	private function render_topic_alternatives( WP_Term $term, $lang ) {
+		$message = 'ar' === $lang ? 'لم تُنشر بعد مقالات بالعربية في هذا القسم.' : 'Zu diesem Thema gibt es noch keine Beiträge auf Deutsch.';
+		echo '<div class="ss-kb-edition-note"><p>' . esc_html( $message ) . '</p>';
+		$links = array();
+		if ( function_exists( 'pll_get_term' ) && function_exists( 'pll_get_term_language' ) ) {
+			foreach ( array( 'bn' => 'বাংলা', 'en' => 'English', 'hi' => 'हिन्दी' ) as $code => $name ) {
+				$other = $this->term_for_language( $term, $code );
+				if ( ! $other instanceof WP_Term || ! $other->count || $code !== pll_get_term_language( $other->term_id, 'slug' ) ) { continue; }
+				$links[] = sprintf( '<a lang="%1$s" hreflang="%1$s" href="%2$s"><bdi>%3$s</bdi></a>', esc_attr( $code ), esc_url( $this->term_url( $other, $code ) ), esc_html( $name ) );
+			}
+		}
+		if ( $links ) {
+			echo '<p>' . esc_html( 'ar' === $lang ? 'اقرأ عن هذا الموضوع بلغات أخرى' : 'Beiträge in anderen Sprachen' ) . '</p><div class="ss-kb-edition-links">' . implode( ' ', $links ) . '</div>';
+		}
+		echo '</div>';
 	}
 
 	private function render_article( WP_Post $post ) {
@@ -465,12 +487,18 @@ trait ShongshoyKbRendering {
 			)
 		);
 		$posts = $this->posts_for_language( $query->posts, $lang );
+		$topics = $this->matching_kb_topics( $term, $lang );
+		if ( $topics ) {
+			echo '<div class="ss-kb-section-grid">';
+			foreach ( $topics as $topic ) { $this->render_term_card( $topic ); }
+			echo '</div>';
+		}
 		echo '<div class="ss-kb-article-list">';
 		if ( $posts ) {
 			foreach ( $posts as $post ) {
 				$this->render_article_teaser( $post );
 			}
-		} else {
+		} elseif ( ! $topics ) {
 			echo '<p>' . esc_html( $this->localized_label( 'no_results_label', $lang ) ) . '</p>';
 		}
 		echo '</div></article>';
@@ -532,7 +560,7 @@ trait ShongshoyKbRendering {
 	private function render_tree_term( WP_Term $term, $current_term_id, $current_post_id, $lang = '' ) {
 		$settings = $this->settings();
 		$children = $this->child_terms( $term->term_id, $lang );
-		$posts = ! empty( $settings['show_sidebar_posts'] ) ? $this->public_term_posts( $term->term_id, (int) $settings['sidebar_post_count'], $lang ) : array();
+		$posts = ! empty( $settings['show_sidebar_posts'] ) && ( $term->count || ! in_array( $lang, array( 'ar', 'de' ), true ) ) ? $this->public_term_posts( $term->term_id, (int) $settings['sidebar_post_count'], $lang ) : array();
 		$is_current = (int) $term->term_id === (int) $current_term_id;
 		$is_ancestor = $this->term_contains_current( $term, $current_term_id );
 		$is_open = empty( $settings['sidebar_collapsible'] ) || empty( $settings['expand_current_branch'] ) || $is_current || $is_ancestor;
@@ -575,15 +603,20 @@ trait ShongshoyKbRendering {
 		$show_icon = ! empty( $this->settings()['show_icons'] );
 		$settings = $this->settings();
 		$lang  = $this->current_lang();
-		$posts = ! empty( $settings['show_card_posts'] ) ? $this->preview_posts_for_term( $term->term_id, (int) $settings['card_post_count'], $lang ) : array();
+		$posts = ! empty( $settings['show_card_posts'] ) && ( $count || ! in_array( $lang, array( 'ar', 'de' ), true ) || $this->child_terms( $term->term_id, $lang ) ) ? $this->preview_posts_for_term( $term->term_id, (int) $settings['card_post_count'], $lang ) : array();
 		echo '<article class="ss-kb-section-card ' . esc_attr( $show_icon ? 'has-icon' : 'no-icon' ) . '">';
 		if ( $show_icon ) {
-			echo '<span class="ss-kb-card-icon" aria-hidden="true">' . esc_html( $this->category_icon( $term ) ) . '</span>';
+			$icon = $this->category_icon( $term );
+			if ( '›' === $icon && in_array( $lang, array( 'ar', 'de' ), true ) ) {
+				$pos = absint( get_term_meta( $term->term_id, 'basepress_position', true ) );
+				if ( $pos ) { $icon = sprintf( '%02d', $pos ); }
+			}
+			echo '<span class="ss-kb-card-icon" aria-hidden="true">' . esc_html( $icon ) . '</span>';
 		}
 		echo '<div class="ss-kb-card-body">';
 		echo '<h2><a href="' . esc_url( $this->term_url( $term, $lang ) ) . '">' . esc_html( $term->name ) . '</a></h2>';
 		if ( $term->description ) {
-			echo '<p class="ss-kb-section-summary">' . esc_html( wp_trim_words( wp_strip_all_tags( $term->description ), 22 ) ) . '</p>';
+			echo '<p class="ss-kb-section-summary">' . esc_html( wp_trim_words( wp_strip_all_tags( $term->description ), in_array( $lang, array( 'ar', 'de' ), true ) ? 38 : 22 ) ) . '</p>';
 		}
 		if ( $posts ) {
 			echo '<ol class="ss-kb-card-posts">';
@@ -592,8 +625,11 @@ trait ShongshoyKbRendering {
 			}
 			echo '</ol>';
 		}
-		if ( ! empty( $this->settings()['show_section_count'] ) ) {
-			echo '<em>' . esc_html( number_format_i18n( $count ) . ' ' . $this->localized_label( 'count_label', $lang ) ) . '</em>';
+		if ( ! empty( $settings['show_section_count'] ) && ( $count || ! in_array( $lang, array( 'ar', 'de' ), true ) ) ) {
+			$label = number_format_i18n( $count ) . ' ' . $this->localized_label( 'count_label', $lang );
+			if ( 'de' === $lang && 1 === $count ) { $label = '1 Beitrag'; }
+			if ( 'ar' === $lang ) { $label = $this->localized_label( 'articles_label', $lang ) . ' (' . number_format_i18n( $count ) . ')'; }
+			echo '<em>' . esc_html( $label ) . '</em>';
 		}
 		echo '</div>';
 		echo '</article>';

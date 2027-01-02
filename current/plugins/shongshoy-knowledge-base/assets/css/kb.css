@@ -876,3 +876,15 @@ body.wp-dark-mode-active .ss-kb-content #toc_container.shongshoy-core-toc .ss-to
     text-align: start;
   }
 }
+
+/* Topic links are available while an edition is being translated. */
+.ss-kb-edition-note { padding: 18px clamp(16px,4vw,32px) 28px; color: var(--ss-kb-text); }
+.ss-kb-edition-note p { margin: 0 0 .7em; }
+.ss-kb-edition-links { display: flex; flex-wrap: wrap; gap: .75rem; }
+.ss-kb-edition-links a { color: inherit; border: 1px solid var(--ss-kb-border); border-radius: 8px; padding: 9px 16px; }
+.ss-kb-edition-links a:is(:hover,:focus-visible) { border-color: currentColor; text-decoration: underline; }
+.ss-kb-wrap:is(:lang(ar),:lang(de)) .ss-kb-section-card h2,
+.ss-kb-wrap:is(:lang(ar),:lang(de)) .ss-kb-tree a { overflow-wrap: anywhere; hyphens: auto; }
+.ss-kb-wrap:lang(ar) .ss-kb-card-icon { direction:ltr; }
+.ss-kb-wrap:lang(ar) .ss-kb-section-summary { line-height:1.9; font-size:16px; }
+.ss-kb-wrap:lang(ar) :is(.ss-kb-search input,.ss-kb-suggestion,.ss-kb-section-card,.ss-kb-tree) { text-align: start; }

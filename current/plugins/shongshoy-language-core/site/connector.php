@@ -133,9 +133,17 @@ add_filter('slc_native_route',static function($keep,$path){
     $options=(array)get_option('ss_kb_settings',[]);
     return $keep||($first===($options['base_slug']??'kb') && ($options['language_routes']??1));
 },10,2);
+// Introductory sites can open the knowledge base independently of their post archives.
+function has_kb_edition(string $code):bool {
+    return in_array($code,['ar','de'],true) && defined('SHONGSHOY_KB_VERSION')
+        && version_compare(SHONGSHOY_KB_VERSION,'2.0.8','>=')
+        && !empty(get_option('slc_kb_editions',[])[$code]);
+}
 add_filter('option_ss_kb_settings',static function($value){
-    if(is_array($value)&&get_option('slc_ready')&&!is_admin())
-        $value['languages']=implode(',',array_diff(array_keys(array_filter(Store::languages(),static fn($l)=>empty($l['intro_home']))),[Store::main()]));
+    if(is_array($value)&&get_option('slc_ready')&&!is_admin()){
+        $languages=array_filter(Store::languages(),static fn($l,$code)=>empty($l['intro_home'])||has_kb_edition($code),ARRAY_FILTER_USE_BOTH);
+        $value['languages']=implode(',',array_diff(array_keys($languages),[Store::main()]));
+    }
     return $value;
 });
 

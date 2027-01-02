@@ -1,5 +1,11 @@
 # Shongshoy WordPress Plugins and Theme
 
+## Arabic and German knowledge bases · 2 January 2027
+
+[Release packages and restore instructions](backups/2027-01-02-knowledge-base/) · [SHA-256 checksums](backups/2027-01-02-knowledge-base/SHA256SUMS)
+
+Knowledge Base 2.0.9 and Language Core 4.2.4 add the Arabic and German knowledge bases, with 41 linked topics in each language, localized search and introductory homepage links.
+
 ## First Arabic and German posts · 1 January 2027
 
 [Language Core 4.2.2](backups/2027-01-01-first-posts/shongshoy-language-core-4.2.2.zip) · [SHA-256 checksum](backups/2027-01-01-first-posts/SHA256SUMS)

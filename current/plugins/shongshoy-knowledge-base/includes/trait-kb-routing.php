@@ -199,7 +199,7 @@ trait ShongshoyKbRouting {
 		}
 		if ( 'search' === sanitize_title( $parts[0] ) ) {
 			$vars['ss_kb_view'] = 'search';
-			$vars['ss_kb_search'] = isset( $parts[1] ) ? rawurldecode( $parts[1] ) : '';
+			$vars['ss_kb_search'] = $parts[1] ?? '';
 			return $vars;
 		}
 		$vars['ss_kb_view'] = 'resolve';
@@ -596,7 +596,10 @@ trait ShongshoyKbRouting {
 		}
 
 		if ( 'search' === $view ) {
-			$term = sanitize_text_field( get_query_var( 'ss_kb_search' ) );
+			// WP keeps path matches percent-encoded. Decode once, before sanitizing,
+			// so UTF-8 letters and spaces survive both rewrite and fallback routing.
+			$raw_term = get_query_var( 'ss_kb_search' );
+			$term = is_string( $raw_term ) ? sanitize_text_field( rawurldecode( $raw_term ) ) : '';
 			$this->route = array(
 				'type'        => 'search',
 				'lang'        => $lang,
@@ -1006,6 +1009,23 @@ trait ShongshoyKbRouting {
 		wp_send_json_success( $this->search_suggestions( is_string( $term ) ? wp_unslash( $term ) : '', is_string( $lang ) ? wp_unslash( $lang ) : '' ) );
 	}
 
+	private function matching_kb_topics( $term, $lang ) {
+		if ( ! in_array( $lang, array( 'ar', 'de' ), true ) || ! is_string( $term ) || strlen( $term ) > 400 ) { return array(); }
+		$fold = static function ( $text ) {
+			$text = preg_replace( '/[\x{0640}\x{064B}-\x{065F}\x{0670}]/u', '', wp_strip_all_tags( $text ) );
+			$text = str_replace( array( 'أ', 'إ', 'آ' ), 'ا', remove_accents( (string) $text ) );
+			return trim( function_exists( 'mb_strtolower' ) ? mb_strtolower( $text ) : strtolower( $text ) );
+		};
+		$needle = $fold( $term );
+		if ( '' === $needle ) { return array(); }
+		$matches = $more = array();
+		foreach ( $this->top_terms( $lang ) as $topic ) {
+			if ( false !== strpos( $fold( $topic->name ), $needle ) ) { $matches[] = $topic; }
+			elseif ( false !== strpos( $fold( $topic->description ), $needle ) ) { $more[] = $topic; }
+		}
+		return array_merge( $matches, $more );
+	}
+
 	private function search_suggestions( $term, $language ) {
 		if ( ! is_string( $term ) || strlen( $term ) > 400 || ! is_string( $language ) || strlen( $language ) > 20 ) {
 			return array();
@@ -1044,6 +1064,13 @@ trait ShongshoyKbRouting {
 				'excerpt'  => $this->excerpt_for_post( $post ),
 				'category' => $last instanceof WP_Term ? $last->name : '',
 			);
+		}
+		if ( count( $items ) < 8 ) {
+			foreach ( $this->matching_kb_topics( $term, $lang ) as $topic ) {
+				$items[] = array( 'title' => $topic->name, 'url' => $this->term_url( $topic, $lang ),
+					'excerpt' => wp_strip_all_tags( $topic->description ), 'category' => $this->localized_label( 'section_kicker', $lang ) );
+				if ( count( $items ) >= 8 ) { break; }
+			}
 		}
 		return $items;
 	}

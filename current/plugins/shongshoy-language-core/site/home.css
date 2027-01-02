@@ -81,3 +81,7 @@ body.slc-intro{background:#faf9f5;color:#122f43;margin:0;padding:0}
 #slc-launch .slc-latest a:lang(ar){line-height:1.7}
 #slc-launch .slc-latest span{color:#ffcd8e;font-size:1.3em}
 #slc-launch .slc-latest a:is(:hover,:focus-visible) bdi{text-decoration:underline;text-underline-offset:.2em}
+
+#slc-launch .slc-topic-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#slc-launch .slc-kb-entry{background:transparent;color:inherit;border:1px solid currentColor}
+#slc-launch .slc-kb-entry:is(:hover,:focus-visible){background:#ffe5bd;color:#102e42}

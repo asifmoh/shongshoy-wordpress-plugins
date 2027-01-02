@@ -3,7 +3,7 @@
  * Plugin Name: Shongshoy Knowledge Base
  * Plugin URI: https://www.shongshoy.com/
  * Description: Lightweight standalone knowledge base for Shongshoy. Reuses existing BasePress knowledgebase posts and categories with clean /kb URLs.
- * Version: 2.0.7
+ * Version: 2.0.9
  * Author: Shongshoy
  * Text Domain: shongshoy-kb
  * Domain Path: /languages
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SHONGSHOY_KB_VERSION', '2.0.7' );
+define( 'SHONGSHOY_KB_VERSION', '2.0.9' );
 define( 'SHONGSHOY_KB_FILE', __FILE__ );
 define( 'SHONGSHOY_KB_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SHONGSHOY_KB_URL', plugin_dir_url( __FILE__ ) );

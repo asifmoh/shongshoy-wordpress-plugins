@@ -113,7 +113,7 @@ trait ShongshoyKbSeo {
 			$index = is_array( $slugs ) ? array_search( $lang, $slugs, true ) : false;
 			if ( false !== $index && isset( $locales[ $index ] ) && is_string( $locales[ $index ] ) ) { return str_replace( '-', '_', $locales[ $index ] ); }
 		}
-		$locales = array( 'bn' => 'bn_BD', 'en' => 'en_US', 'hi' => 'hi_IN' );
+		$locales = array( 'bn' => 'bn_BD', 'en' => 'en_US', 'hi' => 'hi_IN', 'ar' => 'ar', 'de' => 'de_DE' );
 		return $locales[ $lang ] ?? get_locale();
 	}
 
@@ -121,8 +121,15 @@ trait ShongshoyKbSeo {
 		return $this->route ? $this->route_locale() : $locale;
 	}
 
+	private function noindex_route() {
+		if ( ! $this->route ) { return false; }
+		if ( in_array( $this->route['type'], array( 'search', 'not_found' ), true ) ) { return true; }
+		if ( 'section' !== $this->route['type'] || ! in_array( $this->route['lang'], array( 'ar', 'de' ), true ) ) { return false; }
+		return empty( $this->route['pagination']['ids'] ) && ! $this->child_terms( $this->route['term']->term_id, $this->route['lang'] );
+	}
+
 	public function kb_robots( $robots ) {
-		if ( $this->route && in_array( $this->route['type'], array( 'search', 'not_found' ), true ) ) {
+		if ( $this->noindex_route() ) {
 			unset( $robots['index'] );
 			$robots['noindex'] = true;
 		}
@@ -130,7 +137,7 @@ trait ShongshoyKbSeo {
 	}
 
 	public function rank_math_robots( $robots ) {
-		if ( $this->route && in_array( $this->route['type'], array( 'search', 'not_found' ), true ) ) { $robots['index'] = 'noindex'; }
+		if ( $this->noindex_route() ) { $robots['index'] = 'noindex'; }
 		return $robots;
 	}
 
@@ -167,7 +174,7 @@ trait ShongshoyKbSeo {
 			return $tags;
 		}
 		$this->jetpack_social = true;
-		$tags['og:locale'] = $this->route_locale();
+		$tags['og:locale'] = 'ar' === $this->route_locale() ? 'ar_AR' : $this->route_locale();
 		$category_image = esc_url_raw( $this->category_seo_value( 'social_image' ), array( 'http', 'https' ) );
 		if ( $category_image ) {
 			$tags['og:image'] = $category_image;
@@ -233,7 +240,7 @@ trait ShongshoyKbSeo {
 			$core = Shongshoy_Core::instance();
 			$image = method_exists( $core, 'resolve_social_image' ) ? $core->resolve_social_image() : '';
 		}
-		echo '<meta property="og:locale" content="' . esc_attr( $this->route_locale() ) . '">' . "\n";
+		echo '<meta property="og:locale" content="' . esc_attr( 'ar' === $this->route_locale() ? 'ar_AR' : $this->route_locale() ) . '">' . "\n";
 		echo '<meta property="og:type" content="' . esc_attr( 'article' === $this->route['type'] ? 'article' : 'website' ) . '">' . "\n";
 		echo '<meta property="og:title" content="' . esc_attr( $title ) . '">' . "\n";
 		echo '<meta property="og:url" content="' . esc_url( $this->route['canonical'] ) . '">' . "\n";
