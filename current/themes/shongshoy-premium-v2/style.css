@@ -2,7 +2,7 @@
 Theme Name: Shongshoy Premium
 Author: Asif Mohiuddin
 Description: Multilingual publishing for Shongshoy with a category and tag homepage builder, consistent article typography, dark mode and offline reading.
-Version: 2.3.8
+Version: 2.3.9
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
@@ -570,29 +570,12 @@ td,th { text-align:start; border:1px solid var(--sj-border); padding:.45em }
 @media print { .ss-ed-links { display:none } }
 .ss-kb-meta .ss-kb-meta-item { flex-wrap:wrap; max-width:100% }
 
-/* Independent artwork. Match source breakpoints to the header's navigation modes. */
-.sj-banner { background:#091c2a; width:100%; overflow:hidden }
-.sj-banner picture { display:block; width:100%; max-width:1920px; margin-inline:auto }
-.sj-banner img { display:block; width:100%; height:auto; aspect-ratio:4/1; object-fit:contain }
-#sj-masthead.sj-has-banner .sj-brand-row { min-height:84px; padding-block:8px }
-#sj-masthead.sj-has-banner .custom-logo { max-height:88px }
+/* Keep the existing logo column, size limits and mobile navigation intact. */
+.sj-identity .sj-wordmark { display:block; max-width:100%; line-height:0 }
+.sj-identity .sj-wordmark .custom-logo { height:auto; border-radius:8px; aspect-ratio:4/1 }
 @media (max-width:1020px) {
-	.sj-banner img { aspect-ratio:3/1 }
-	#sj-masthead.sj-has-banner { display:flex; flex-direction:column }
-	#sj-masthead.sj-has-banner > .sj-banner { order:1 }
-	#sj-masthead.sj-has-banner .sj-brand-row { min-height:74px }
-	#sj-masthead.sj-has-banner .custom-logo { max-height:70px }
+	.sj-identity .sj-wordmark .custom-logo { aspect-ratio:3/1 }
 }
 @media (max-width:700px) {
-	.sj-banner img { aspect-ratio:1200/376 }
-	#sj-masthead.sj-has-banner .sj-brand-row { min-height:64px }
-	#sj-masthead.sj-has-banner .custom-logo { max-height:58px }
+	.sj-identity .sj-wordmark .custom-logo { aspect-ratio:1200/376; border-radius:5px }
 }
-/* The app has its own sticky toolbar. Only the artwork scrolls with the page. */
-@media screen {
-	.ss-pwa-mode #sj-masthead.sj-has-banner { display:block!important; z-index:auto; background:none; box-shadow:none }
-	.ss-pwa-mode #sj-masthead.sj-has-banner:before,
-	.ss-pwa-mode #sj-masthead.sj-has-banner > :not(.sj-banner) { display:none!important }
-	.ss-pwa-mode #sj-masthead.sj-has-banner > .sj-banner { width:min(calc(100% - 24px),820px); margin:12px auto 0; border-radius:14px }
-}
-@media print { .sj-banner { display:none!important } }

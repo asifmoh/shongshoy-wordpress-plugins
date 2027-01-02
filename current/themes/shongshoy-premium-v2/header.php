@@ -22,8 +22,7 @@ try {
 <?php wp_body_open(); ?>
 <a class="screen-reader-text sj-skip" href="#sj-content"><?php esc_html_e( 'Skip to content', 'shongshoy-premium' ); ?></a>
 <?php do_action( 'shongshoy_before_header' ); ?>
-<?php $sj_show_banner = shongshoy_has_header_banner(); ?>
-<header id="sj-masthead"<?php if ( $sj_show_banner ) echo ' class="sj-has-banner"'; ?>>
+<header id="sj-masthead">
 	<div class="sj-wrap sj-brand-row">
 		<div class="sj-identity">
 			<?php if ( $shongshoy_logo = get_custom_logo() ) : ?>
@@ -43,7 +42,6 @@ try {
 	<?php if ( get_theme_mod( 'sj_header_extra', false ) && is_active_sidebar( 'shongshoy_header_extra' ) ) : ?>
 		<div class="sj-wrap"><?php dynamic_sidebar( 'shongshoy_header_extra' ); ?></div>
 	<?php endif; ?>
-	<?php if ( $sj_show_banner ) shongshoy_header_banner(); ?>
 	<nav id="sj-nav" aria-label="<?php esc_attr_e( 'Main navigation', 'shongshoy-premium' ); ?>">
 		<div class="sj-wrap sj-nav-row">
 			<div class="sj-nav-main"><?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'menu_class' => 'sj-menu', 'fallback_cb' => 'shongshoy_nav_fallback' ) ); ?></div>

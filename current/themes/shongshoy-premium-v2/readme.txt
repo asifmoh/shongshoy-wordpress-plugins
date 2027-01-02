@@ -2,7 +2,7 @@
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 2.3.8
+Stable tag: 2.3.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,6 +44,10 @@ Copyright 2026 Asif Mohiuddin / Shongshoy. PHP, JavaScript, CSS, translations an
 The Reading list keeps at most 50 article titles and links in local browser storage, only on explicit bookmark clicks. These links can be removed in the reading list dialog. Saved links do not guarantee offline storage. Text size is a preference in this browser. The progress bar does not log the reading history. Preview uses the same browser storage as the site. No worker registration or installation is attempted in the Customizer. Do not select Publish while testing. The desktop Install app action appears in the header navigation. On a phone expand the header menu first.
 
 == Changelog ==
+
+= 2.3.9 =
+* Remove the separate banner row and the introductory home banner hook. The existing header logo link now displays one responsive image on editions using the original Bengali or English wordmark.
+* Appearance → Customize → Header logo images controls the three URLs and can restore the original logo. Site icon and standalone app navigation are unchanged.
 
 = 2.3.8 =
 * Add responsive header artwork with separate desktop, tablet and phone URLs in Appearance → Customize → Header banner.

@@ -1,5 +1,11 @@
 # Shongshoy WordPress Plugins and Theme
 
+## Header logo correction · 2 January 2027
+
+[Shongshoy Premium 2.3.9](backups/2027-01-02-header-logo/shongshoy-premium-v2-2.3.9.zip) · [SHA-256 checksum](backups/2027-01-02-header-logo/SHA256SUMS)
+
+Replaces the original wordmark in its existing header link with the responsive R2 images. Removes the extra 2.3.8 banner row. The site favicon, PWA icons, language home links and text-only editions retain their previous behavior. To restore the original image, turn off the setting in Appearance → Customize → Header logo images.
+
 ## Responsive header banner · 2 January 2027
 
 [Shongshoy Premium 2.3.8](backups/2027-01-02-header/shongshoy-premium-v2-2.3.8.zip) · [SHA-256 checksum](backups/2027-01-02-header/SHA256SUMS)
